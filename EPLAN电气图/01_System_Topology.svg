@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420.0 297.0" width="420mm" height="297mm">
+<rect x="0" y="0" width="420.0" height="297.0" fill="#FFFFFF"/>
+<line x1="0.00" y1="297.00" x2="420.00" y2="297.00" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="420.00" y1="297.00" x2="420.00" y2="0.00" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="420.00" y1="0.00" x2="0.00" y2="0.00" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="0.00" y1="0.00" x2="0.00" y2="297.00" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="25.00" y1="292.00" x2="415.00" y2="292.00" stroke="#111111" stroke-width="0.50" stroke-linecap="round"/>
+<line x1="415.00" y1="292.00" x2="415.00" y2="5.00" stroke="#111111" stroke-width="0.50" stroke-linecap="round"/>
+<line x1="415.00" y1="5.00" x2="25.00" y2="5.00" stroke="#111111" stroke-width="0.50" stroke-linecap="round"/>
+<line x1="25.00" y1="5.00" x2="25.00" y2="292.00" stroke="#111111" stroke-width="0.50" stroke-linecap="round"/>
+<line x1="73.75" y1="5.00" x2="73.75" y2="1.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="73.75" y1="292.00" x2="73.75" y2="295.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="122.50" y1="5.00" x2="122.50" y2="1.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="122.50" y1="292.00" x2="122.50" y2="295.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="171.25" y1="5.00" x2="171.25" y2="1.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="171.25" y1="292.00" x2="171.25" y2="295.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="220.00" y1="5.00" x2="220.00" y2="1.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="220.00" y1="292.00" x2="220.00" y2="295.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="268.75" y1="5.00" x2="268.75" y2="1.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="268.75" y1="292.00" x2="268.75" y2="295.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="317.50" y1="5.00" x2="317.50" y2="1.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="317.50" y1="292.00" x2="317.50" y2="295.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="366.25" y1="5.00" x2="366.25" y2="1.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="366.25" y1="292.00" x2="366.25" y2="295.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<text x="49.38" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">1</text>
+<text x="49.38" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">1</text>
+<text x="98.12" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">2</text>
+<text x="98.12" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">2</text>
+<text x="146.88" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">3</text>
+<text x="146.88" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">3</text>
+<text x="195.62" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">4</text>
+<text x="195.62" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">4</text>
+<text x="244.38" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">5</text>
+<text x="244.38" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">5</text>
+<text x="293.12" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">6</text>
+<text x="293.12" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">6</text>
+<text x="341.88" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">7</text>
+<text x="341.88" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">7</text>
+<text x="390.62" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">8</text>
+<text x="390.62" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">8</text>
+<line x1="21.00" y1="52.83" x2="25.00" y2="52.83" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="415.00" y1="52.83" x2="418.50" y2="52.83" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="21.00" y1="100.67" x2="25.00" y2="100.67" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="415.00" y1="100.67" x2="418.50" y2="100.67" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="21.00" y1="148.50" x2="25.00" y2="148.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="415.00" y1="148.50" x2="418.50" y2="148.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="21.00" y1="196.33" x2="25.00" y2="196.33" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="415.00" y1="196.33" x2="418.50" y2="196.33" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="21.00" y1="244.17" x2="25.00" y2="244.17" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<line x1="415.00" y1="244.17" x2="418.50" y2="244.17" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
+<text x="23.00" y="28.92" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">A</text>
+<text x="417.00" y="28.92" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">A</text>
+<text x="23.00" y="76.75" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">B</text>
+<text x="417.00" y="76.75" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">B</text>
+<text x="23.00" y="124.58" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">C</text>
+<text x="417.00" y="124.58" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">C</text>
+<text x="23.00" y="172.42" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">D</text>
+<text x="417.00" y="172.42" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">D</text>
+<text x="23.00" y="220.25" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">E</text>
+<text x="417.00" y="220.25" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">E</text>
+<text x="23.00" y="268.08" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">F</text>
+<text x="417.00" y="268.08" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">F</text>
+<rect x="265.00" y="256.00" width="150.00" height="36.00" fill="#FAFAFA" stroke="none"/>
+<line x1="265.00" y1="292.00" x2="415.00" y2="292.00" stroke="#111111" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="415.00" y1="292.00" x2="415.00" y2="256.00" stroke="#111111" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="415.00" y1="256.00" x2="265.00" y2="256.00" stroke="#111111" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="265.00" y1="256.00" x2="265.00" y2="292.00" stroke="#111111" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="265.00" y1="283.00" x2="415.00" y2="283.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="265.00" y1="274.00" x2="415.00" y2="274.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="265.00" y1="265.00" x2="415.00" y2="265.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="287.00" y1="292.00" x2="287.00" y2="265.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="327.00" y1="292.00" x2="327.00" y2="265.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="349.00" y1="292.00" x2="349.00" y2="265.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="387.00" y1="292.00" x2="387.00" y2="274.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
+<text x="340.00" y="260.50" font-size="4.01" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">基于PLC和组态王的花园浇灌控制系统设计</text>
+<text x="276.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  名</text>
+<text x="307.00" y="269.50" font-size="3.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">系统总体拓扑与网络架构图</text>
+<text x="338.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  号</text>
+<text x="382.00" y="269.50" font-size="3.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">EPLAN-01</text>
+<text x="276.00" y="278.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">设  计</text>
+<text x="307.00" y="278.50" font-size="2.83" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">赵昌焊 (2023b14053)</text>
+<text x="338.00" y="278.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">指  导</text>
+<text x="368.00" y="278.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">杨启尧</text>
+<text x="401.00" y="278.50" font-size="2.60" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">标准: GB/T4728</text>
+<text x="276.00" y="287.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">控  制</text>
+<text x="307.00" y="287.50" font-size="2.71" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">S7-1200 / EPLAN P8</text>
+<text x="338.00" y="287.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">日  期</text>
+<text x="368.00" y="287.50" font-size="2.83" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">2026-12</text>
+<text x="401.00" y="287.50" font-size="2.83" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">第 1 页 / 共 6 页</text>
+<rect x="35.00" y="17.00" width="370.00" height="68.00" fill="#F4F8FB" stroke="none"/>
+<line x1="35.00" y1="85.00" x2="405.00" y2="85.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="405.00" y1="85.00" x2="405.00" y2="17.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="405.00" y1="17.00" x2="35.00" y2="17.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="35.00" y1="17.00" x2="35.00" y2="85.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<text x="40.00" y="23.00" font-size="4.01" fill="#1565C0" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">一、上位机监控层 (组态王 KingView，后期联调扩展)</text>
+<rect x="35.00" y="97.00" width="370.00" height="82.00" fill="#F8FAF4" stroke="none"/>
+<line x1="35.00" y1="179.00" x2="405.00" y2="179.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="405.00" y1="179.00" x2="405.00" y2="97.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="405.00" y1="97.00" x2="35.00" y2="97.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="35.00" y1="97.00" x2="35.00" y2="179.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<text x="40.00" y="103.00" font-size="4.01" fill="#2E7D32" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">二、PLC 控制与低压配电层 (核心控制柜)</text>
+<rect x="35.00" y="189.00" width="370.00" height="62.00" fill="#FFFBF4" stroke="none"/>
+<line x1="35.00" y1="251.00" x2="405.00" y2="251.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="405.00" y1="251.00" x2="405.00" y2="189.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="405.00" y1="189.00" x2="35.00" y2="189.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="35.00" y1="189.00" x2="35.00" y2="251.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<text x="40.00" y="195.00" font-size="4.01" fill="#C62828" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">三、现场传感器与执行器层 (3 分区花园灌区)</text>
+<rect x="145.00" y="33.00" width="150.00" height="40.00" fill="#FFFFFF" stroke="none"/>
+<line x1="145.00" y1="73.00" x2="295.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="295.00" y1="73.00" x2="295.00" y2="33.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="295.00" y1="33.00" x2="145.00" y2="33.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="145.00" y1="33.00" x2="145.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<text x="220.00" y="42.00" font-size="4.01" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">上位监控计算机 (-PC)</text>
+<text x="220.00" y="51.00" font-size="3.07" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">运行组态王 KingView (HMI_DB DB1)</text>
+<text x="220.00" y="59.00" font-size="2.95" fill="#1565C0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">IP: 192.168.0.10 / PUT-GET S7协议</text>
+<text x="220.00" y="67.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">功能: 流程动画 / 参数 / 报警 / 曲线 / 报表</text>
+<line x1="220.00" y1="73.00" x2="220.00" y2="111.00" stroke="#1565C0" stroke-width="0.55" stroke-linecap="round"/>
+<text x="225.00" y="91.00" font-size="3.07" fill="#1565C0" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">PROFINET 以太网 (TCP/IP S7协议, 192.168.0.1)</text>
+<rect x="45.00" y="111.00" width="78.00" height="56.00" fill="#FFFFFF" stroke="none"/>
+<line x1="45.00" y1="167.00" x2="123.00" y2="167.00" stroke="#C62828" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="123.00" y1="167.00" x2="123.00" y2="111.00" stroke="#C62828" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="123.00" y1="111.00" x2="45.00" y2="111.00" stroke="#C62828" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="45.00" y1="111.00" x2="45.00" y2="167.00" stroke="#C62828" stroke-width="0.40" stroke-linecap="round"/>
+<text x="84.00" y="119.00" font-size="3.54" fill="#C62828" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">配电与直流电源</text>
+<text x="84.00" y="129.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">QF0: NXBLE-32 C16 30mA</text>
+<text x="84.00" y="137.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">QF1: NXB-63 D10 (水泵)</text>
+<text x="84.00" y="145.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">QF2: NXB-63 C6  (电源)</text>
+<text x="84.00" y="153.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">U1: NDR-120-24 (24V 5A)</text>
+<text x="84.00" y="161.00" font-size="2.60" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">FU1(3A)+FU2(6A) 分路保护</text>
+<rect x="140.00" y="111.00" width="130.00" height="56.00" fill="#FFFFFF" stroke="none"/>
+<line x1="140.00" y1="167.00" x2="270.00" y2="167.00" stroke="#1B2631" stroke-width="0.48" stroke-linecap="round"/>
+<line x1="270.00" y1="167.00" x2="270.00" y2="111.00" stroke="#1B2631" stroke-width="0.48" stroke-linecap="round"/>
+<line x1="270.00" y1="111.00" x2="140.00" y2="111.00" stroke="#1B2631" stroke-width="0.48" stroke-linecap="round"/>
+<line x1="140.00" y1="111.00" x2="140.00" y2="167.00" stroke="#1B2631" stroke-width="0.48" stroke-linecap="round"/>
+<text x="205.00" y="119.00" font-size="3.78" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">西门子 S7-1200 PLC (-K1)</text>
+<text x="205.00" y="128.00" font-size="2.83" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">CPU 1214C DC/DC/DC (6ES7 214-1AG40-0XB0)</text>
+<text x="205.00" y="137.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">14DI (用9点:%I0.0~%I1.0, 余35.7%)</text>
+<text x="205.00" y="145.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">10DO (用7点:%Q0.0~%Q0.6, 余30.0%)</text>
+<text x="205.00" y="153.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">2AI 0-10V (AI0=%IW64 接压力)</text>
+<text x="205.00" y="161.00" font-size="2.71" fill="#1565C0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">内置 Sim_Mode 仿真 + 滞环轮灌算法</text>
+<rect x="282.00" y="111.00" width="112.00" height="56.00" fill="#FFFFFF" stroke="none"/>
+<line x1="282.00" y1="167.00" x2="394.00" y2="167.00" stroke="#1B2631" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="394.00" y1="167.00" x2="394.00" y2="111.00" stroke="#1B2631" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="394.00" y1="111.00" x2="282.00" y2="111.00" stroke="#1B2631" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="282.00" y1="111.00" x2="282.00" y2="167.00" stroke="#1B2631" stroke-width="0.40" stroke-linecap="round"/>
+<text x="338.00" y="119.00" font-size="3.54" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">模拟量扩展模块 (-K2)</text>
+<text x="338.00" y="128.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">SM1231 AI4 (6ES7 231-4HD32-0XB0)</text>
+<text x="338.00" y="137.00" font-size="2.60" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">CH0~CH2 (%IW96~100): 4-20mA 湿度x3</text>
+<text x="338.00" y="145.00" font-size="2.60" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">CH3 (%IW102): 4-20mA 环境温度</text>
+<text x="338.00" y="153.00" font-size="2.60" fill="#C62828" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">硬安全链: FR1(95-96)+SB3(2NC)+KA1</text>
+<text x="338.00" y="161.00" font-size="2.48" fill="#2E7D32" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">无模块兼容: Sim_Mode=1 可直接演示</text>
+<line x1="123.00" y1="139.00" x2="140.00" y2="139.00" stroke="#1565C0" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="270.00" y1="139.00" x2="282.00" y2="139.00" stroke="#1B2631" stroke-width="0.60" stroke-linecap="round"/>
+<rect x="45.00" y="201.00" width="78.00" height="42.00" fill="#FFFFFF" stroke="none"/>
+<line x1="45.00" y1="243.00" x2="123.00" y2="243.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="123.00" y1="243.00" x2="123.00" y2="201.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="123.00" y1="201.00" x2="45.00" y2="201.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="45.00" y1="201.00" x2="45.00" y2="243.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<text x="84.00" y="208.00" font-size="3.19" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">面板按钮与状态指示</text>
+<text x="84.00" y="218.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">SB1启动/SB2停/SB3双常闭急停</text>
+<text x="84.00" y="227.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">SA1手自动/SB4复位</text>
+<text x="84.00" y="236.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">HL1运行/HL2故障/HA1蜂鸣</text>
+<rect x="132.00" y="201.00" width="86.00" height="42.00" fill="#FFFFFF" stroke="none"/>
+<line x1="132.00" y1="243.00" x2="218.00" y2="243.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="218.00" y1="243.00" x2="218.00" y2="201.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="218.00" y1="201.00" x2="132.00" y2="201.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="132.00" y1="201.00" x2="132.00" y2="243.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<text x="175.00" y="208.00" font-size="3.19" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">水泵动力与总管监测</text>
+<text x="175.00" y="218.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">M1 单相增压泵 0.75kW (5.46A)</text>
+<text x="175.00" y="227.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">KM1(DC24V)+FR1(5.5A) 驱动</text>
+<text x="175.00" y="236.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">BP1 压力(0-10V) + SL1 液位</text>
+<rect x="227.00" y="201.00" width="82.00" height="42.00" fill="#FFFFFF" stroke="none"/>
+<line x1="227.00" y1="243.00" x2="309.00" y2="243.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="309.00" y1="243.00" x2="309.00" y2="201.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="309.00" y1="201.00" x2="227.00" y2="201.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="227.00" y1="201.00" x2="227.00" y2="243.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<text x="268.00" y="208.00" font-size="3.19" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">3 分区电磁阀执行</text>
+<text x="268.00" y="218.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">YV1~YV3 (DC24V 18W DN25)</text>
+<text x="268.00" y="227.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">KA2~KA4 继电器隔离驱动</text>
+<text x="268.00" y="236.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">VD1~VD3 (1N4007) 续流保护</text>
+<rect x="318.00" y="201.00" width="76.00" height="42.00" fill="#FFFFFF" stroke="none"/>
+<line x1="318.00" y1="243.00" x2="394.00" y2="243.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="394.00" y1="243.00" x2="394.00" y2="201.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="394.00" y1="201.00" x2="318.00" y2="201.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="318.00" y1="201.00" x2="318.00" y2="243.00" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<text x="356.00" y="208.00" font-size="3.19" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">环境与土壤湿度传感</text>
+<text x="356.00" y="218.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">BM1~BM3: FDR 4-20mA (IP68)</text>
+<text x="356.00" y="227.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">BT1: PT100 温度 4-20mA</text>
+<text x="356.00" y="236.00" font-size="2.48" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">BR1: 雨滴开关 + RVVP屏蔽</text>
+<line x1="165.00" y1="167.00" x2="165.00" y2="185.00" stroke="#1565C0" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="165.00" y1="185.00" x2="84.00" y2="185.00" stroke="#1565C0" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="84.00" y1="185.00" x2="84.00" y2="201.00" stroke="#1565C0" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="84.00" y1="167.00" x2="84.00" y2="182.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="84.00" y1="182.00" x2="175.00" y2="182.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="175.00" y1="182.00" x2="175.00" y2="201.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="245.00" y1="167.00" x2="245.00" y2="185.00" stroke="#1565C0" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="245.00" y1="185.00" x2="268.00" y2="185.00" stroke="#1565C0" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="268.00" y1="185.00" x2="268.00" y2="201.00" stroke="#1565C0" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="356.00" y1="167.00" x2="356.00" y2="201.00" stroke="#2E7D32" stroke-width="0.40" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<text x="40.00" y="273.00" font-size="2.83" fill="#111111" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">设计要点：1) 同一时间仅开 1 个分区电磁阀轮灌，水泵功率由 2.2kW 降至 0.75kW；2) 全控制与安全联锁采用 DC24V SELV 安全电压，强弱电完全隔离。</text>
+</svg>

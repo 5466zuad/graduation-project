@@ -1,0 +1,980 @@
+﻿// =====================================================================
+//  基于PLC和组态王的花园浇灌控制系统  —— S7-1200 完整程序（外部源文件）
+//  CPU 1214C DC/DC/DC + SM1231 AI4      TIA Portal V17
+//  导入方法：项目树 → PLC_1 → 外部源文件 → 添加新的外部文件 → 选本文件
+//            → 右键 "从源生成块"。导入前请先导入变量表 PLCTags.xlsx。
+//  块清单：
+//    DB1  HMI_DB      与组态王交换数据（非优化，绝对地址）
+//    FC1  AI_Scale    模拟量工程量转换 + 断线检测
+//    FC2  ParamCheck  参数限幅（防止上位机输错参数）
+//    FB1  Safety      安全联锁与报警
+//    FB2  ModeCtrl    启停与运行模式、定时触发
+//    FB3  ZoneCtrl    滞环控制 + 分区轮灌调度 + 降雨/高温联动 + 超时保护
+//    FB4  OutputCtrl  执行器顺序控制（先开阀后启泵、换区重叠、先停泵后关阀）
+//    FB5  Statistic   运行时间与浇灌次数统计
+//    FB6  PlantSim    内置对象仿真模型（Sim_Mode=1 时代替传感器，便于演示）
+//    OB100 Startup    启动初始化
+//    OB1   Main       主程序
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// DB1 HMI_DB：与组态王交换的数据区（非优化访问，偏移地址见 04_组态王方案.md）
+// ---------------------------------------------------------------------
+DATA_BLOCK "HMI_DB"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+NON_RETAIN
+   STRUCT 
+      Cmd_Start : Bool;   // 0.0 上位启动（脉冲，PLC 处理后自动清零）
+      Cmd_Stop : Bool;   // 0.1 上位停止（脉冲）
+      Cmd_Reset : Bool;   // 0.2 故障复位（脉冲）
+      Mode_Timer : Bool;   // 0.3 1=定时模式 0=湿度自动模式
+      Man_Pump : Bool;   // 0.4 手动-水泵
+      Man_Valve1 : Bool;   // 0.5 手动-阀1
+      Man_Valve2 : Bool;   // 0.6 手动-阀2
+      Man_Valve3 : Bool;   // 0.7 手动-阀3
+      Moist_Low : Array[1..3] of Real;   // 2   湿度下限 %RH
+      Moist_High : Array[1..3] of Real;   // 14  湿度上限 %RH
+      Temp_High : Real;   // 26  高温阈值 ℃
+      Temp_Comp : Real;   // 30  高温时下限提高量 %RH
+      MaxTime_s : DInt;   // 34  单区最长浇灌时间 s
+      Timer_Hour : Int;   // 38  定时浇灌-时
+      Timer_Min : Int;   // 40  定时浇灌-分
+      Moist : Array[1..3] of Real;   // 42  实测湿度 %RH
+      Temp : Real;   // 54  环境温度 ℃
+      Pressure : Real;   // 58  管道压力 MPa
+      St_Running : Bool;   // 62.0 系统自动运行中
+      St_Auto : Bool;   // 62.1 自动档
+      St_Pump : Bool;   // 62.2 水泵运行
+      St_Valve1 : Bool;   // 62.3
+      St_Valve2 : Bool;   // 62.4
+      St_Valve3 : Bool;   // 62.5
+      St_Rain : Bool;   // 62.6 降雨
+      St_Fault : Bool;   // 62.7 停机级故障
+      ActiveZone : Int;   // 64  当前浇灌分区 0=无
+      AlarmWord : Word;   // 66  报警字
+      PumpRunTime_s : DInt;   // 68  水泵累计运行 s
+      WaterCount : Array[1..3] of DInt;   // 72  各区浇灌次数
+      Sim_Mode : Bool;   // 84.0 1=仿真模式（使用内置对象模型）
+      ZoneRemain_s : DInt;   // 86  当前区剩余最长时间 s
+      Sim_Temp : Real;   // 90  仿真模式下的温度 ℃
+   END_STRUCT;
+
+BEGIN
+   Moist_Low[1] := 35.0;
+   Moist_Low[2] := 35.0;
+   Moist_Low[3] := 35.0;
+   Moist_High[1] := 60.0;
+   Moist_High[2] := 60.0;
+   Moist_High[3] := 60.0;
+   Temp_High := 32.0;
+   Temp_Comp := 5.0;
+   MaxTime_s := 900;
+   Timer_Hour := 6;
+   Timer_Min := 0;
+   Sim_Temp := 25.0;
+   Sim_Mode := TRUE;   // 默认仿真模式：无传感器、无扩展模块也能直接演示；接真实传感器后改为 FALSE
+END_DATA_BLOCK
+
+
+// ---------------------------------------------------------------------
+// FC1 AI_Scale：0~27648 → 工程量；4-20mA 断线检测
+//   低于 3.6mA 对应原始值约 -691；SM1231 开启断线诊断时断线值为 32767
+// ---------------------------------------------------------------------
+FUNCTION "AI_Scale" : Real
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Raw : Int;   // 模拟量原始值
+      LoLim : Real;   // 量程下限
+      HiLim : Real;   // 量程上限
+      CheckBreak : Bool;   // 1=4-20mA 信号，做断线判断
+   END_VAR
+
+   VAR_OUTPUT 
+      Broken : Bool;   // 断线/超下限
+   END_VAR
+
+   VAR_TEMP 
+      tmp : Int;
+   END_VAR
+
+
+BEGIN
+	#Broken := #CheckBreak AND ((#Raw < -691) OR (#Raw = 32767));
+	
+	#tmp := #Raw;
+	IF #tmp < 0 THEN
+	    #tmp := 0;
+	ELSIF #tmp > 27648 THEN
+	    #tmp := 27648;
+	END_IF;
+	
+	#AI_Scale := #LoLim + INT_TO_REAL(#tmp) / 27648.0 * (#HiLim - #LoLim);
+END_FUNCTION
+
+
+// ---------------------------------------------------------------------
+// FC2 ParamCheck：参数限幅，保证 下限 < 上限 且都在合理范围
+// ---------------------------------------------------------------------
+FUNCTION "ParamCheck" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP 
+      i : Int;
+   END_VAR
+
+
+BEGIN
+	FOR #i := 1 TO 3 DO
+	    IF "HMI_DB".Moist_Low[#i] < 5.0 THEN
+	        "HMI_DB".Moist_Low[#i] := 5.0;
+	    ELSIF "HMI_DB".Moist_Low[#i] > 90.0 THEN
+	        "HMI_DB".Moist_Low[#i] := 90.0;
+	    END_IF;
+	    // 上限至少比下限大 5%RH（滞环回差）
+	    IF "HMI_DB".Moist_High[#i] < "HMI_DB".Moist_Low[#i] + 5.0 THEN
+	        "HMI_DB".Moist_High[#i] := "HMI_DB".Moist_Low[#i] + 5.0;
+	    END_IF;
+	    IF "HMI_DB".Moist_High[#i] > 100.0 THEN
+	        "HMI_DB".Moist_High[#i] := 100.0;
+	    END_IF;
+	END_FOR;
+	
+	IF "HMI_DB".Temp_High < 0.0 THEN
+	    "HMI_DB".Temp_High := 0.0;
+	ELSIF "HMI_DB".Temp_High > 60.0 THEN
+	    "HMI_DB".Temp_High := 60.0;
+	END_IF;
+	
+	IF "HMI_DB".Temp_Comp < 0.0 THEN
+	    "HMI_DB".Temp_Comp := 0.0;
+	ELSIF "HMI_DB".Temp_Comp > 20.0 THEN
+	    "HMI_DB".Temp_Comp := 20.0;
+	END_IF;
+	
+	IF "HMI_DB".MaxTime_s < 60 THEN
+	    "HMI_DB".MaxTime_s := 60;
+	ELSIF "HMI_DB".MaxTime_s > 3600 THEN
+	    "HMI_DB".MaxTime_s := 3600;
+	END_IF;
+	
+	IF ("HMI_DB".Timer_Hour < 0) OR ("HMI_DB".Timer_Hour > 23) THEN
+	    "HMI_DB".Timer_Hour := 6;
+	END_IF;
+	IF ("HMI_DB".Timer_Min < 0) OR ("HMI_DB".Timer_Min > 59) THEN
+	    "HMI_DB".Timer_Min := 0;
+	END_IF;
+END_FUNCTION
+
+
+// ---------------------------------------------------------------------
+// FB1 Safety：安全联锁、报警锁存、复位
+//   停机级故障（锁存，条件消失后按复位才清除）：
+//     bit0 急停  bit1 水泵过载  bit2 水箱缺水  bit3 压力过高
+//     bit4 压力过低(干转)  bit5 水泵启动无反馈
+//   警告（不停机，只屏蔽对应分区）：bit6 湿度传感器断线
+// ---------------------------------------------------------------------
+FUNCTION_BLOCK "Safety"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      EStop_OK : Bool;   // I0.2 急停（常闭）1=正常
+      Overload_OK : Bool;   // I0.4 热继电器（常闭）1=正常
+      Tank_OK : Bool;   // I0.5 水箱液位 1=正常
+      PumpCmd : Bool;   // 水泵输出命令
+      PumpFB : Bool;   // I0.7 接触器反馈
+      Pressure : Real;   // 管道压力 MPa
+      SensorBad1 : Bool;
+      SensorBad2 : Bool;
+      SensorBad3 : Bool;
+      Reset : Bool;   // 复位
+      PressHigh : Real := 0.8;   // 超压阈值 MPa
+      PressLow : Real := 0.05;   // 干转阈值 MPa
+   END_VAR
+
+   VAR_OUTPUT 
+      Fault : Bool;   // 停机级故障
+      Warning : Bool;   // 警告
+      Buzzer : Bool;   // 蜂鸣器
+      AlarmWord : Word;   // 报警字（送上位机）
+   END_VAR
+
+   VAR 
+      Alm_EStop : Bool;
+      Alm_Overload : Bool;
+      Alm_TankLow : Bool;
+      Alm_PressHigh : Bool;
+      Alm_PressLow : Bool;
+      Alm_NoFB : Bool;
+      tTank : TON_TIME;   // 液位防抖 3 s
+      tPressHigh : TON_TIME;   // 超压确认 2 s
+      tPressLow : TON_TIME;   // 干转确认 8 s
+      tNoFB : TON_TIME;   // 启动无反馈 3 s
+      rFault : R_TRIG;
+   END_VAR
+
+
+BEGIN
+	// ---- 1. 延时确认（防抖、防误报）----
+	#tTank(IN := NOT #Tank_OK, PT := T#3S);
+	#tPressHigh(IN := #PumpCmd AND (#Pressure > #PressHigh), PT := T#2S);
+	#tPressLow(IN := #PumpCmd AND (#Pressure < #PressLow), PT := T#8S);
+	#tNoFB(IN := #PumpCmd AND NOT #PumpFB, PT := T#3S);
+	
+	// ---- 2. 报警锁存 ----
+	IF NOT #EStop_OK THEN
+	    #Alm_EStop := TRUE;
+	END_IF;
+	IF NOT #Overload_OK THEN
+	    #Alm_Overload := TRUE;
+	END_IF;
+	IF #tTank.Q THEN
+	    #Alm_TankLow := TRUE;
+	END_IF;
+	IF #tPressHigh.Q THEN
+	    #Alm_PressHigh := TRUE;
+	END_IF;
+	IF #tPressLow.Q THEN
+	    #Alm_PressLow := TRUE;
+	END_IF;
+	IF #tNoFB.Q THEN
+	    #Alm_NoFB := TRUE;
+	END_IF;
+	
+	// ---- 3. 复位：故障条件消失后才能清除 ----
+	IF #Reset THEN
+	    IF #EStop_OK THEN
+	        #Alm_EStop := FALSE;
+	    END_IF;
+	    IF #Overload_OK THEN
+	        #Alm_Overload := FALSE;
+	    END_IF;
+	    IF #Tank_OK THEN
+	        #Alm_TankLow := FALSE;
+	    END_IF;
+	    #Alm_PressHigh := FALSE;   // 水泵已停，压力类故障可直接复位
+	    #Alm_PressLow := FALSE;
+	    #Alm_NoFB := FALSE;
+	    #Buzzer := FALSE;          // 复位同时消音
+	END_IF;
+	
+	// ---- 4. 输出 ----
+	#Fault := #Alm_EStop OR #Alm_Overload OR #Alm_TankLow
+	          OR #Alm_PressHigh OR #Alm_PressLow OR #Alm_NoFB;
+	#Warning := #SensorBad1 OR #SensorBad2 OR #SensorBad3;
+	
+	#rFault(CLK := #Fault);
+	IF #rFault.Q THEN
+	    #Buzzer := TRUE;           // 新故障出现时响铃
+	END_IF;
+	IF NOT #Fault THEN
+	    #Buzzer := FALSE;
+	END_IF;
+	
+	#AlarmWord := 16#0000;
+	#AlarmWord.%X0 := #Alm_EStop;
+	#AlarmWord.%X1 := #Alm_Overload;
+	#AlarmWord.%X2 := #Alm_TankLow;
+	#AlarmWord.%X3 := #Alm_PressHigh;
+	#AlarmWord.%X4 := #Alm_PressLow;
+	#AlarmWord.%X5 := #Alm_NoFB;
+	#AlarmWord.%X6 := #Warning;
+END_FUNCTION_BLOCK
+
+
+// ---------------------------------------------------------------------
+// FB2 ModeCtrl：启停与模式
+//   自动档(SA_Auto=1) + 启动 → Running；停止/故障/切手动 → 复位
+//   定时模式：每天 Timer_Hour:Timer_Min 触发一轮；按启动时也立即执行一轮
+// ---------------------------------------------------------------------
+FUNCTION_BLOCK "ModeCtrl"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      BtnStart : Bool;   // I0.0 启动（常开）
+      BtnStop_NC : Bool;   // I0.1 停止（常闭）1=未按
+      HmiStart : Bool;
+      HmiStop : Bool;
+      AutoSw : Bool;   // I0.3 1=自动档
+      TimerMode : Bool;
+      Fault : Bool;
+      TimerHour : Int;
+      TimerMin : Int;
+   END_VAR
+
+   VAR_OUTPUT 
+      Running : Bool;   // 自动运行中
+      RoundStart : Bool;   // 定时一轮开始（脉冲）
+   END_VAR
+
+   VAR 
+      rStart : R_TRIG;
+      LastMatch : Bool;
+      Now : DTL;
+      RetVal : Int;
+   END_VAR
+
+   VAR_TEMP 
+      match : Bool;
+   END_VAR
+
+
+BEGIN
+	#rStart(CLK := #BtnStart OR #HmiStart);
+	
+	// 停止优先
+	IF (NOT #BtnStop_NC) OR #HmiStop OR #Fault OR (NOT #AutoSw) THEN
+	    #Running := FALSE;
+	ELSIF #rStart.Q THEN
+	    #Running := TRUE;
+	END_IF;
+	
+	// 读取 CPU 本地时间
+	#RetVal := RD_LOC_T(OUT => #Now);
+	#match := (USINT_TO_INT(#Now.HOUR) = #TimerHour) AND (USINT_TO_INT(#Now.MINUTE) = #TimerMin);
+	
+	#RoundStart := #Running AND #TimerMode AND ((#match AND NOT #LastMatch) OR #rStart.Q);
+	#LastMatch := #match;
+END_FUNCTION_BLOCK
+
+
+// ---------------------------------------------------------------------
+// FB3 ZoneCtrl：核心控制算法
+//   ① 湿度自动模式：滞环控制  湿度<下限 → 请求；湿度≥上限 → 撤销
+//   ② 高温补偿：温度>阈值时下限提高 TempComp（不超过 上限-5）
+//   ③ 降雨或不允许运行 → 立即撤销全部请求
+//   ④ 轮灌调度：同一时间只浇 1 区，优先选"缺水量(上限-湿度)最大"的区
+//   ⑤ 超时保护：单区浇灌超过 MaxTime_s 强制结束，该区休息 Rest_s 秒
+//      （防止传感器卡死、管道漏水导致一直浇）
+//   ⑥ 定时模式：触发时湿度未达上限的分区各浇一轮，浇完即停
+// ---------------------------------------------------------------------
+FUNCTION_BLOCK "ZoneCtrl"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Enable : Bool;   // 自动运行允许
+      TimerMode : Bool;
+      RoundStart : Bool;
+      Rain : Bool;
+      Temp : Real;
+      TempHigh : Real;
+      TempComp : Real;
+      Moist : Array[1..3] of Real;
+      MoistLow : Array[1..3] of Real;
+      MoistHigh : Array[1..3] of Real;
+      SensorBad : Array[1..3] of Bool;
+      MaxTime_s : DInt;
+      Rest_s : DInt := 1800;   // 超时后休息时间 s
+   END_VAR
+
+   VAR_OUTPUT 
+      ActiveZone : Int;   // 0=不浇灌，1~3=当前分区
+      Remain_s : DInt;   // 当前区剩余最长时间
+      Request : Array[1..3] of Bool;   // 各区浇灌请求
+      TimeoutFlag : Array[1..3] of Bool;   // 各区超时休息中
+      RoundActive : Bool;   // 定时轮次进行中
+   END_VAR
+
+   VAR 
+      tTick : TON_TIME;
+      Pulse : Bool;
+      ZoneCnt : DInt;   // 当前区已浇灌 s
+      RestCnt : Array[1..3] of DInt;   // 休息剩余 s
+      i : Int;
+   END_VAR
+
+   VAR_TEMP 
+      low : Real;
+      deficit : Real;
+      best : Real;
+      sel : Int;
+   END_VAR
+
+
+BEGIN
+	// ---- 1 s 时基 ----
+	#tTick(IN := NOT #tTick.Q, PT := T#1S);
+	#Pulse := #tTick.Q;
+	
+	IF #Pulse THEN
+	    FOR #i := 1 TO 3 DO
+	        IF #RestCnt[#i] > 0 THEN
+	            #RestCnt[#i] := #RestCnt[#i] - 1;
+	        END_IF;
+	    END_FOR;
+	END_IF;
+	FOR #i := 1 TO 3 DO
+	    #TimeoutFlag[#i] := #RestCnt[#i] > 0;
+	END_FOR;
+	
+	// ---- ③ 不允许 / 降雨：全部撤销 ----
+	IF NOT #Enable OR #Rain THEN
+	    #ActiveZone := 0;
+	    #ZoneCnt := 0;
+	    #Remain_s := 0;
+	    #RoundActive := FALSE;
+	    FOR #i := 1 TO 3 DO
+	        #Request[#i] := FALSE;
+	    END_FOR;
+	    RETURN;
+	END_IF;
+	
+	// ---- 生成浇灌请求 ----
+	IF #TimerMode THEN
+	    // ⑥ 定时模式
+	    IF #RoundStart THEN
+	        FOR #i := 1 TO 3 DO
+	            #Request[#i] := NOT #SensorBad[#i] AND (#Moist[#i] < #MoistHigh[#i]);
+	        END_FOR;
+	        #RoundActive := TRUE;
+	    END_IF;
+	    FOR #i := 1 TO 3 DO
+	        IF #SensorBad[#i] OR (#Moist[#i] >= #MoistHigh[#i]) THEN
+	            #Request[#i] := FALSE;
+	        END_IF;
+	    END_FOR;
+	ELSE
+	    // ① 湿度自动模式：滞环
+	    #RoundActive := FALSE;
+	    FOR #i := 1 TO 3 DO
+	        #low := #MoistLow[#i];
+	        // ② 高温补偿
+	        IF #Temp > #TempHigh THEN
+	            #low := #low + #TempComp;
+	            IF #low > #MoistHigh[#i] - 5.0 THEN
+	                #low := #MoistHigh[#i] - 5.0;
+	            END_IF;
+	            IF #low < #MoistLow[#i] THEN
+	                #low := #MoistLow[#i];
+	            END_IF;
+	        END_IF;
+	        
+	        IF #SensorBad[#i] THEN
+	            #Request[#i] := FALSE;
+	        ELSIF (#Moist[#i] < #low) AND (#RestCnt[#i] = 0) THEN
+	            #Request[#i] := TRUE;
+	        ELSIF #Moist[#i] >= #MoistHigh[#i] THEN
+	            #Request[#i] := FALSE;
+	        END_IF;
+	        // 介于下限和上限之间：保持原状态（滞环）
+	    END_FOR;
+	END_IF;
+	
+	// ---- 当前区结束判断 ----
+	IF #ActiveZone <> 0 THEN
+	    IF #Pulse THEN
+	        #ZoneCnt := #ZoneCnt + 1;
+	    END_IF;
+	    IF NOT #Request[#ActiveZone] THEN
+	        // 正常结束：湿度达到上限
+	        #ActiveZone := 0;
+	        #ZoneCnt := 0;
+	    ELSIF #ZoneCnt >= #MaxTime_s THEN
+	        // ⑤ 超时强制结束
+	        #Request[#ActiveZone] := FALSE;
+	        #RestCnt[#ActiveZone] := #Rest_s;
+	        #ActiveZone := 0;
+	        #ZoneCnt := 0;
+	    END_IF;
+	END_IF;
+	
+	// ---- ④ 轮灌调度：缺水量最大优先 ----
+	IF #ActiveZone = 0 THEN
+	    #sel := 0;
+	    #best := -1000.0;
+	    FOR #i := 1 TO 3 DO
+	        IF #Request[#i] THEN
+	            #deficit := #MoistHigh[#i] - #Moist[#i];
+	            IF #deficit > #best THEN
+	                #best := #deficit;
+	                #sel := #i;
+	            END_IF;
+	        END_IF;
+	    END_FOR;
+	    #ActiveZone := #sel;
+	    #ZoneCnt := 0;
+	END_IF;
+	
+	IF #TimerMode AND #RoundActive AND (#ActiveZone = 0) THEN
+	    #RoundActive := FALSE;   // 本轮全部浇完
+	END_IF;
+	
+	IF #ActiveZone <> 0 THEN
+	    #Remain_s := #MaxTime_s - #ZoneCnt;
+	ELSE
+	    #Remain_s := 0;
+	END_IF;
+END_FUNCTION_BLOCK
+
+
+// ---------------------------------------------------------------------
+// FB4 OutputCtrl：执行器顺序控制（状态机）
+//   State 0 空闲 → 1 开阀等待(2s, 且满足水泵最小停机间隔) → 2 运行
+//   2 运行中换区 → 4 换区：新阀先开、泵不停，2s 后关旧阀 → 2
+//   停止/故障 → 3 先停泵，2s 后关阀泄压 → 0
+//   手动模式：阀直接由上位机控制；水泵必须在有阀打开 2s 后才允许启动
+// ---------------------------------------------------------------------
+FUNCTION_BLOCK "OutputCtrl"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      AutoEnable : Bool;
+      ManualMode : Bool;
+      Fault : Bool;
+      ActiveZone : Int;
+      ManPump : Bool;
+      ManValve1 : Bool;
+      ManValve2 : Bool;
+      ManValve3 : Bool;
+      ValveDelay : Time := T#2S;   // 开阀→启泵、停泵→关阀、换区重叠时间
+      PumpMinOff : Time := T#60S;   // 水泵最小停机间隔（防频繁启停）
+   END_VAR
+
+   VAR_OUTPUT 
+      Pump : Bool;
+      Valve : Array[1..3] of Bool;
+      Step : Int;   // 当前状态（调试/上位机显示）
+   END_VAR
+
+   VAR 
+      State : Int;
+      LastState : Int;
+      CurZone : Int;
+      NewZone : Int;
+      tStep : TON_TIME;
+      tPumpOff : TON_TIME;
+      tManDelay : TON_TIME;
+      PumpEverRun : Bool;
+      i : Int;
+   END_VAR
+
+   VAR_TEMP 
+      target : Int;
+      pumpOffOK : Bool;
+   END_VAR
+
+
+BEGIN
+	// 步进定时器：状态改变后自动重新计时
+	#tStep(IN := (#State = #LastState), PT := #ValveDelay);
+	#LastState := #State;
+	
+	// 水泵最小停机间隔（首次启动不受限）
+	#tPumpOff(IN := NOT #Pump, PT := #PumpMinOff);
+	#pumpOffOK := #tPumpOff.Q OR NOT #PumpEverRun;
+	
+	IF #ManualMode THEN
+	    // ================= 手动模式 =================
+	    #State := 0;
+	    #CurZone := 0;
+	    #Valve[1] := #ManValve1 AND NOT #Fault;
+	    #Valve[2] := #ManValve2 AND NOT #Fault;
+	    #Valve[3] := #ManValve3 AND NOT #Fault;
+	    #tManDelay(IN := #Valve[1] OR #Valve[2] OR #Valve[3], PT := #ValveDelay);
+	    #Pump := #ManPump AND #tManDelay.Q AND NOT #Fault;   // 无阀打开禁止启泵（防憋压）
+	ELSE
+	    // ================= 自动模式 =================
+	    #tManDelay(IN := FALSE, PT := #ValveDelay);
+	    
+	    IF #Fault OR NOT #AutoEnable THEN
+	        #target := 0;
+	    ELSE
+	        #target := #ActiveZone;
+	    END_IF;
+	    
+	    // 防御：分区号非法时回到空闲
+	    IF (#State = 1 OR #State = 2 OR #State = 4) AND ((#CurZone < 1) OR (#CurZone > 3)) THEN
+	        #State := 0;
+	    END_IF;
+	    
+	    CASE #State OF
+	        0:  // 空闲
+	            #Pump := FALSE;
+	            FOR #i := 1 TO 3 DO
+	                #Valve[#i] := FALSE;
+	            END_FOR;
+	            IF #target <> 0 THEN
+	                #CurZone := #target;
+	                #State := 1;
+	            END_IF;
+	            
+	        1:  // 开阀等待
+	            #Pump := FALSE;
+	            FOR #i := 1 TO 3 DO
+	                #Valve[#i] := FALSE;
+	            END_FOR;
+	            #Valve[#CurZone] := TRUE;
+	            IF #target = 0 THEN
+	                #Valve[#CurZone] := FALSE;   // 泵还没启动，直接关阀
+	                #CurZone := 0;
+	                #State := 0;
+	            ELSIF #target <> #CurZone THEN
+	                #CurZone := #target;           // 泵还没启动，直接换阀并重新计时
+	                #LastState := -1;
+	            ELSIF #tStep.Q AND #pumpOffOK THEN
+	                #State := 2;
+	            END_IF;
+	            
+	        2:  // 运行
+	            FOR #i := 1 TO 3 DO
+	                #Valve[#i] := FALSE;
+	            END_FOR;
+	            #Valve[#CurZone] := TRUE;
+	            #Pump := TRUE;
+	            #PumpEverRun := TRUE;
+	            IF #target = 0 THEN
+	                #Pump := FALSE;                // 先停泵
+	                #State := 3;
+	            ELSIF #target <> #CurZone THEN
+	                #NewZone := #target;
+	                #State := 4;
+	            END_IF;
+	            
+	        3:  // 停泵后延时关阀（泄压、防水锤）
+	            #Pump := FALSE;
+	            IF #tStep.Q THEN
+	                FOR #i := 1 TO 3 DO
+	                    #Valve[#i] := FALSE;
+	                END_FOR;
+	                #CurZone := 0;
+	                #State := 0;
+	            END_IF;
+	            
+	        4:  // 换区：新阀先开，旧阀延时关，水泵不停（避免憋压和频繁启停）
+	            #Pump := TRUE;
+	            #Valve[#CurZone] := TRUE;
+	            #Valve[#NewZone] := TRUE;
+	            IF #target = 0 THEN
+	                #Pump := FALSE;
+	                #State := 3;
+	            ELSIF #tStep.Q THEN
+	                #Valve[#CurZone] := FALSE;
+	                #CurZone := #NewZone;
+	                #State := 2;
+	            END_IF;
+	            
+	        ELSE
+	            #State := 0;
+	    END_CASE;
+	END_IF;
+	
+	#Pump := #Pump AND NOT #Fault;   // 最终软件联锁
+	#Step := #State;
+END_FUNCTION_BLOCK
+
+
+// ---------------------------------------------------------------------
+// FB5 Statistic：水泵累计运行时间、各区浇灌次数
+// ---------------------------------------------------------------------
+FUNCTION_BLOCK "Statistic"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Pump : Bool;
+      Valve : Array[1..3] of Bool;
+   END_VAR
+
+   VAR_IN_OUT 
+      PumpRun_s : DInt;
+      Count : Array[1..3] of DInt;
+   END_VAR
+
+   VAR 
+      tTick : TON_TIME;
+      LastValve : Array[1..3] of Bool;
+      i : Int;
+   END_VAR
+
+
+BEGIN
+	#tTick(IN := #Pump AND NOT #tTick.Q, PT := T#1S);
+	IF #tTick.Q THEN
+	    #PumpRun_s := #PumpRun_s + 1;
+	END_IF;
+	
+	FOR #i := 1 TO 3 DO
+	    IF #Valve[#i] AND NOT #LastValve[#i] THEN
+	        #Count[#i] := #Count[#i] + 1;
+	    END_IF;
+	    #LastValve[#i] := #Valve[#i];
+	END_FOR;
+END_FUNCTION_BLOCK
+
+
+// ---------------------------------------------------------------------
+// FB6 PlantSim：内置对象模型（仅 Sim_Mode=1 时调用）
+//   浇灌中湿度 +0.5 %RH/s，未浇灌 -0.05 %RH/s（加速演示用）
+//   压力：泵运行且有阀打开 0.30 MPa；泵运行无阀打开 0.90 MPa（憋压）
+// ---------------------------------------------------------------------
+FUNCTION_BLOCK "PlantSim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Pump : Bool;
+      Valve : Array[1..3] of Bool;
+   END_VAR
+
+   VAR_OUTPUT 
+      Moist : Array[1..3] of Real;
+      Pressure : Real;
+      PumpFB : Bool;
+   END_VAR
+
+   VAR 
+      tTick : TON_TIME;
+      SimM : Array[1..3] of Real := [50.0, 42.0, 38.0];
+      i : Int;
+   END_VAR
+
+
+BEGIN
+	#tTick(IN := NOT #tTick.Q, PT := T#100MS);
+	IF #tTick.Q THEN
+	    FOR #i := 1 TO 3 DO
+	        IF #Pump AND #Valve[#i] THEN
+	            #SimM[#i] := #SimM[#i] + 0.05;
+	        ELSE
+	            #SimM[#i] := #SimM[#i] - 0.005;
+	        END_IF;
+	        IF #SimM[#i] > 100.0 THEN
+	            #SimM[#i] := 100.0;
+	        ELSIF #SimM[#i] < 0.0 THEN
+	            #SimM[#i] := 0.0;
+	        END_IF;
+	    END_FOR;
+	END_IF;
+	
+	FOR #i := 1 TO 3 DO
+	    #Moist[#i] := #SimM[#i];
+	END_FOR;
+	
+	IF #Pump AND (#Valve[1] OR #Valve[2] OR #Valve[3]) THEN
+	    #Pressure := 0.30;
+	ELSIF #Pump THEN
+	    #Pressure := 0.90;
+	ELSE
+	    #Pressure := 0.0;
+	END_IF;
+	#PumpFB := #Pump;
+END_FUNCTION_BLOCK
+
+
+// ---------------------------------------------------------------------
+// 背景数据块
+// ---------------------------------------------------------------------
+DATA_BLOCK "IDB_Safety"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"Safety"
+BEGIN
+END_DATA_BLOCK
+
+DATA_BLOCK "IDB_ModeCtrl"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"ModeCtrl"
+BEGIN
+END_DATA_BLOCK
+
+DATA_BLOCK "IDB_ZoneCtrl"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"ZoneCtrl"
+BEGIN
+END_DATA_BLOCK
+
+DATA_BLOCK "IDB_OutputCtrl"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"OutputCtrl"
+BEGIN
+END_DATA_BLOCK
+
+DATA_BLOCK "IDB_Statistic"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"Statistic"
+BEGIN
+END_DATA_BLOCK
+
+DATA_BLOCK "IDB_PlantSim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"PlantSim"
+BEGIN
+END_DATA_BLOCK
+
+
+// ---------------------------------------------------------------------
+// OB100 Startup：启动初始化
+// ---------------------------------------------------------------------
+ORGANIZATION_BLOCK "Startup"
+TITLE = "Complete Restart"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      LostRetentive : Bool;
+      LostRTC : Bool;
+   END_VAR
+
+
+BEGIN
+	// 清除上位机命令，防止上电误动作
+	"HMI_DB".Cmd_Start := FALSE;
+	"HMI_DB".Cmd_Stop := FALSE;
+	"HMI_DB".Cmd_Reset := FALSE;
+	"HMI_DB".Man_Pump := FALSE;
+	"HMI_DB".Man_Valve1 := FALSE;
+	"HMI_DB".Man_Valve2 := FALSE;
+	"HMI_DB".Man_Valve3 := FALSE;
+	"ParamCheck"();
+END_ORGANIZATION_BLOCK
+
+
+// ---------------------------------------------------------------------
+// OB1 Main：主程序（扫描顺序：采集 → 联锁 → 模式 → 算法 → 输出 → 统计 → 上位机）
+// ---------------------------------------------------------------------
+ORGANIZATION_BLOCK "Main"
+TITLE = "Main Program Sweep (Cycle)"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Initial_Call : Bool;
+      Remanence : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      Bad : Array[1..3] of Bool;   // 湿度传感器断线
+      TempBad : Bool;
+      PressDummy : Bool;
+      PumpFB : Bool;
+      Fault : Bool;
+      AutoRun : Bool;
+   END_VAR
+
+
+BEGIN
+	// ===== 0. 参数限幅 =====
+	"ParamCheck"();
+	
+	// ===== 1. 现场信号采集 =====
+	IF "HMI_DB".Sim_Mode THEN
+	    // 仿真模式：内置对象模型代替传感器
+	    "IDB_PlantSim"(Pump := "IDB_OutputCtrl".Pump,
+	                   Valve := "IDB_OutputCtrl".Valve);
+	    "HMI_DB".Moist[1] := "IDB_PlantSim".Moist[1];
+	    "HMI_DB".Moist[2] := "IDB_PlantSim".Moist[2];
+	    "HMI_DB".Moist[3] := "IDB_PlantSim".Moist[3];
+	    "HMI_DB".Temp := "HMI_DB".Sim_Temp;
+	    "HMI_DB".Pressure := "IDB_PlantSim".Pressure;
+	    #PumpFB := "IDB_PlantSim".PumpFB;
+	    #Bad[1] := FALSE;
+	    #Bad[2] := FALSE;
+	    #Bad[3] := FALSE;
+	ELSE
+	    "HMI_DB".Moist[1] := "AI_Scale"(Raw := "AI_Moist1", LoLim := 0.0, HiLim := 100.0, CheckBreak := TRUE, Broken => #Bad[1]);
+	    "HMI_DB".Moist[2] := "AI_Scale"(Raw := "AI_Moist2", LoLim := 0.0, HiLim := 100.0, CheckBreak := TRUE, Broken => #Bad[2]);
+	    "HMI_DB".Moist[3] := "AI_Scale"(Raw := "AI_Moist3", LoLim := 0.0, HiLim := 100.0, CheckBreak := TRUE, Broken => #Bad[3]);
+	    "HMI_DB".Temp := "AI_Scale"(Raw := "AI_Temp", LoLim := -20.0, HiLim := 80.0, CheckBreak := TRUE, Broken => #TempBad);
+	    "HMI_DB".Pressure := "AI_Scale"(Raw := "AI_Pressure", LoLim := 0.0, HiLim := 1.0, CheckBreak := FALSE, Broken => #PressDummy);
+	    #PumpFB := "KM1_FB";
+	    // 合理性检查：原始值 < 100（约 0.4%RH）视为信号异常
+	    // （传感器故障，或 SM1231 未安装时读数为 0，防止误判为"极度缺水"而一直浇水）
+	    #Bad[1] := #Bad[1] OR ("AI_Moist1" < 100);
+	    #Bad[2] := #Bad[2] OR ("AI_Moist2" < 100);
+	    #Bad[3] := #Bad[3] OR ("AI_Moist3" < 100);
+	    IF #TempBad THEN
+	        "HMI_DB".Temp := 25.0;   // 温度传感器故障时取常温，不做高温补偿
+	    END_IF;
+	END_IF;
+	
+	// ===== 2. 安全联锁 =====
+	"IDB_Safety"(EStop_OK := "SB_EStop",
+	             Overload_OK := "FR_Pump",
+	             Tank_OK := "LS_TankOK",
+	             PumpCmd := "IDB_OutputCtrl".Pump,
+	             PumpFB := #PumpFB,
+	             Pressure := "HMI_DB".Pressure,
+	             SensorBad1 := #Bad[1],
+	             SensorBad2 := #Bad[2],
+	             SensorBad3 := #Bad[3],
+	             Reset := "SB_Reset" OR "HMI_DB".Cmd_Reset);
+	#Fault := "IDB_Safety".Fault;
+	
+	// ===== 3. 启停与模式 =====
+	"IDB_ModeCtrl"(BtnStart := "SB_Start",
+	               BtnStop_NC := "SB_Stop",
+	               HmiStart := "HMI_DB".Cmd_Start,
+	               HmiStop := "HMI_DB".Cmd_Stop,
+	               AutoSw := "SA_Auto",
+	               TimerMode := "HMI_DB".Mode_Timer,
+	               Fault := #Fault,
+	               TimerHour := "HMI_DB".Timer_Hour,
+	               TimerMin := "HMI_DB".Timer_Min);
+	#AutoRun := "IDB_ModeCtrl".Running AND "SA_Auto" AND NOT #Fault;
+	
+	// ===== 4. 分区控制算法 =====
+	"IDB_ZoneCtrl"(Enable := #AutoRun,
+	               TimerMode := "HMI_DB".Mode_Timer,
+	               RoundStart := "IDB_ModeCtrl".RoundStart,
+	               Rain := "RS_Rain",
+	               Temp := "HMI_DB".Temp,
+	               TempHigh := "HMI_DB".Temp_High,
+	               TempComp := "HMI_DB".Temp_Comp,
+	               Moist := "HMI_DB".Moist,
+	               MoistLow := "HMI_DB".Moist_Low,
+	               MoistHigh := "HMI_DB".Moist_High,
+	               SensorBad := #Bad,
+	               MaxTime_s := "HMI_DB".MaxTime_s);
+	
+	// ===== 5. 执行器顺序控制 =====
+	"IDB_OutputCtrl"(AutoEnable := #AutoRun,
+	                 ManualMode := NOT "SA_Auto",
+	                 Fault := #Fault,
+	                 ActiveZone := "IDB_ZoneCtrl".ActiveZone,
+	                 ManPump := "HMI_DB".Man_Pump,
+	                 ManValve1 := "HMI_DB".Man_Valve1,
+	                 ManValve2 := "HMI_DB".Man_Valve2,
+	                 ManValve3 := "HMI_DB".Man_Valve3);
+	
+	// ===== 6. 输出映射 =====
+	"KM_Pump" := "IDB_OutputCtrl".Pump AND "SB_EStop";
+	"YV_Zone1" := "IDB_OutputCtrl".Valve[1];
+	"YV_Zone2" := "IDB_OutputCtrl".Valve[2];
+	"YV_Zone3" := "IDB_OutputCtrl".Valve[3];
+	"HL_Run" := "IDB_ModeCtrl".Running OR "IDB_OutputCtrl".Pump;
+	"HL_Fault" := #Fault OR "IDB_Safety".Warning;
+	"HA_Alarm" := "IDB_Safety".Buzzer;
+	
+	// ===== 7. 统计 =====
+	"IDB_Statistic"(Pump := "IDB_OutputCtrl".Pump,
+	                Valve := "IDB_OutputCtrl".Valve,
+	                PumpRun_s := "HMI_DB".PumpRunTime_s,
+	                Count := "HMI_DB".WaterCount);
+	
+	// ===== 8. 上位机状态 =====
+	"HMI_DB".St_Running := "IDB_ModeCtrl".Running;
+	"HMI_DB".St_Auto := "SA_Auto";
+	"HMI_DB".St_Pump := "IDB_OutputCtrl".Pump;
+	"HMI_DB".St_Valve1 := "IDB_OutputCtrl".Valve[1];
+	"HMI_DB".St_Valve2 := "IDB_OutputCtrl".Valve[2];
+	"HMI_DB".St_Valve3 := "IDB_OutputCtrl".Valve[3];
+	"HMI_DB".St_Rain := "RS_Rain";
+	"HMI_DB".St_Fault := #Fault;
+	"HMI_DB".ActiveZone := "IDB_ZoneCtrl".ActiveZone;
+	"HMI_DB".AlarmWord := "IDB_Safety".AlarmWord;
+	"HMI_DB".ZoneRemain_s := "IDB_ZoneCtrl".Remain_s;
+	
+	// ===== 9. 上位机脉冲命令处理后清零 =====
+	"HMI_DB".Cmd_Start := FALSE;
+	"HMI_DB".Cmd_Stop := FALSE;
+	"HMI_DB".Cmd_Reset := FALSE;
+END_ORGANIZATION_BLOCK

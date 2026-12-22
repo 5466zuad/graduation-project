@@ -1,0 +1,1222 @@
+# -*- coding: utf-8 -*-
+"""
+基于PLC和组态王的花园浇灌控制系统 —— 标准 A3 电气原理图生成引擎
+同时输出：
+  1. AutoCAD R12 (AC1009, ANSI_936/GBK) 标准 .dxf 文件（1:1 mm，EPLAN 2024 / AutoCAD 2025 直接导入）
+  2. 高清矢量 .svg 文件（白底工程图，坐标与 DXF 100% 一致）
+  3. 电气原理图总览_可打印PDF.html（A3 横向分页，浏览器 Ctrl+P 一键导出工程 PDF）
+  4. EPLAN_Parts_BOM.csv & EPLAN_Terminal_List.csv（EPLAN 部件与端子排辅助导入数据）
+仅使用 Python 3.12 标准库。
+"""
+
+import os
+import math
+import csv
+import html
+
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
+W, H = 420.0, 297.0  # 标准 A3 横向图幅 (mm)
+
+# 图层颜色定义: (ACI颜色号, SVG颜色, SVG线宽mm, 线型)
+LAYERS = {
+    '0_FRAME':    (7, '#111111', 0.35, 'CONTINUOUS'),
+    '0_GRID':     (8, '#777777', 0.18, 'CONTINUOUS'),
+    '1_POWER_AC': (1, '#C62828', 0.45, 'CONTINUOUS'),
+    '2_CTRL_24V': (5, '#1565C0', 0.30, 'CONTINUOUS'),
+    '3_PLC_BOX':  (7, '#1B2631', 0.35, 'CONTINUOUS'),
+    '4_SYMBOLS':  (7, '#111111', 0.30, 'CONTINUOUS'),
+    '5_TEXT':     (7, '#111111', 0.22, 'CONTINUOUS'),
+    '6_WIRENO':   (4, '#00838F', 0.20, 'CONTINUOUS'),
+    '7_PE':       (3, '#2E7D32', 0.30, 'DASHED'),
+    '8_DASH':     (8, '#555555', 0.22, 'DASHED'),
+}
+
+
+class Canvas:
+    """统一矢量画布：左下角(0,0)到右上角(420,297)，同时导出 R12 DXF 与 SVG"""
+
+    def __init__(self, page_no: int, title: str, drawing_no: str):
+        self.page_no = page_no
+        self.title = title
+        self.drawing_no = drawing_no
+        self.dxf_entities = []
+        self.svg_elems = []
+        self._draw_a3_frame_and_title()
+
+    def _linfo(self, layer: str):
+        return LAYERS.get(layer, LAYERS['4_SYMBOLS'])
+
+    def line(self, x1, y1, x2, y2, layer='4_SYMBOLS', lw=None, dashed=False):
+        aci, col, dlw, ltype = self._linfo(layer)
+        if dashed:
+            ltype = 'DASHED'
+        w = lw if lw is not None else dlw
+        # DXF LINE
+        self.dxf_entities.append(
+            f"0\nLINE\n8\n{layer}\n6\n{ltype}\n62\n{aci}\n"
+            f"10\n{x1:.3f}\n20\n{y1:.3f}\n30\n0.0\n"
+            f"11\n{x2:.3f}\n21\n{y2:.3f}\n31\n0.0\n"
+        )
+        # SVG LINE (y 翻转)
+        da = ' stroke-dasharray="2.5,1.5"' if ltype == 'DASHED' else ''
+        self.svg_elems.append(
+            f'<line x1="{x1:.2f}" y1="{H - y1:.2f}" x2="{x2:.2f}" y2="{H - y2:.2f}" '
+            f'stroke="{col}" stroke-width="{w:.2f}" stroke-linecap="round"{da}/>'
+        )
+
+    def polyline(self, pts, layer='4_SYMBOLS', lw=None, dashed=False, closed=False):
+        for i in range(len(pts) - 1):
+            self.line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], layer, lw, dashed)
+        if closed and len(pts) > 2:
+            self.line(pts[-1][0], pts[-1][1], pts[0][0], pts[0][1], layer, lw, dashed)
+
+    def rect(self, x, y, w, h, layer='4_SYMBOLS', lw=None, dashed=False, fill=None):
+        if fill:
+            self.svg_elems.append(
+                f'<rect x="{x:.2f}" y="{H - (y + h):.2f}" width="{w:.2f}" height="{h:.2f}" '
+                f'fill="{fill}" stroke="none"/>'
+            )
+        self.polyline([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], layer, lw, dashed, closed=True)
+
+    def circle(self, cx, cy, r, layer='4_SYMBOLS', lw=None, fill=None, dashed=False):
+        aci, col, dlw, ltype = self._linfo(layer)
+        if dashed:
+            ltype = 'DASHED'
+        w = lw if lw is not None else dlw
+        self.dxf_entities.append(
+            f"0\nCIRCLE\n8\n{layer}\n6\n{ltype}\n62\n{aci}\n"
+            f"10\n{cx:.3f}\n20\n{cy:.3f}\n30\n0.0\n40\n{r:.3f}\n"
+        )
+        fstr = fill if fill else 'none'
+        da = ' stroke-dasharray="2.5,1.5"' if ltype == 'DASHED' else ''
+        self.svg_elems.append(
+            f'<circle cx="{cx:.2f}" cy="{H - cy:.2f}" r="{r:.2f}" '
+            f'fill="{fstr}" stroke="{col}" stroke-width="{w:.2f}"{da}/>'
+        )
+
+    def arc(self, cx, cy, r, a1_deg, a2_deg, layer='4_SYMBOLS', lw=None):
+        aci, col, dlw, ltype = self._linfo(layer)
+        w = lw if lw is not None else dlw
+        self.dxf_entities.append(
+            f"0\nARC\n8\n{layer}\n6\n{ltype}\n62\n{aci}\n"
+            f"10\n{cx:.3f}\n20\n{cy:.3f}\n30\n0.0\n40\n{r:.3f}\n"
+            f"50\n{a1_deg:.2f}\n51\n{a2_deg:.2f}\n"
+        )
+        # SVG 弧近似折线（稳定兼容任何缩放）
+        pts = []
+        a1, a2 = a1_deg, a2_deg
+        while a2 < a1:
+            a2 += 360.0
+        steps = max(8, int((a2 - a1) / 10.0))
+        for i in range(steps + 1):
+            ang = math.radians(a1 + (a2 - a1) * i / steps)
+            pts.append(f"{cx + r * math.cos(ang):.2f},{H - (cy + r * math.sin(ang)):.2f}")
+        self.svg_elems.append(
+            f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="{w:.2f}"/>'
+        )
+
+    def dot(self, x, y, layer='2_CTRL_24V', r=0.65):
+        aci, col, _, _ = self._linfo(layer)
+        # DXF 用同心小圆模拟实心焊点，确保 R12 100%兼容
+        self.circle(x, y, r, layer, lw=0.30, fill=col)
+        self.circle(x, y, r * 0.45, layer, lw=0.30, fill=col)
+
+    def text(self, x, y, s, h=2.8, layer='5_TEXT', align='L', valign='B', color=None, bold=False, rot=0.0):
+        aci, col, _, _ = self._linfo(layer)
+        if color:
+            col = color
+        s_clean = str(s).replace('\n', ' ')
+        # DXF 对齐码
+        hmap = {'L': 0, 'C': 1, 'R': 2}
+        vmap = {'B': 0, 'M': 2, 'T': 3}
+        hc = hmap.get(align, 0)
+        vc = vmap.get(valign, 0)
+        if hc == 0 and vc == 0:
+            self.dxf_entities.append(
+                f"0\nTEXT\n8\n{layer}\n62\n{aci}\n7\nHZ\n"
+                f"10\n{x:.3f}\n20\n{y:.3f}\n30\n0.0\n40\n{h:.2f}\n50\n{rot:.1f}\n1\n{s_clean}\n"
+            )
+        else:
+            self.dxf_entities.append(
+                f"0\nTEXT\n8\n{layer}\n62\n{aci}\n7\nHZ\n"
+                f"10\n{x:.3f}\n20\n{y:.3f}\n30\n0.0\n40\n{h:.2f}\n50\n{rot:.1f}\n"
+                f"72\n{hc}\n73\n{vc}\n"
+                f"11\n{x:.3f}\n21\n{y:.3f}\n31\n0.0\n1\n{s_clean}\n"
+            )
+        anchor = {'L': 'start', 'C': 'middle', 'R': 'end'}.get(align, 'start')
+        svg_y = H - y
+        if valign == 'M':
+            dy_attr = ' dominant-baseline="central"'
+        elif valign == 'T':
+            dy_attr = ' dominant-baseline="hanging"'
+        else:
+            dy_attr = ''
+        fw = ' font-weight="bold"' if bold else ''
+        tr = f' transform="rotate({-rot:.1f} {x:.2f} {svg_y:.2f})"' if abs(rot) > 0.1 else ''
+        esc = html.escape(s_clean)
+        self.svg_elems.append(
+            f'<text x="{x:.2f}" y="{svg_y:.2f}" font-size="{h * 1.18:.2f}" '
+            f'fill="{col}" text-anchor="{anchor}"{dy_attr}{fw}{tr} '
+            f'font-family="Microsoft YaHei, SimHei, sans-serif">{esc}</text>'
+        )
+
+    def _draw_a3_frame_and_title(self):
+        # 外图框 420x297，内图框 左25 上5 右5 下5 -> (25,5)到(415,292)
+        self.rect(0, 0, W, H, '0_GRID', lw=0.20)
+        self.rect(25, 5, 390, 287, '0_FRAME', lw=0.50)
+        # 分区格线：外框内缩5mm分区带
+        # 水平 8 区 (25..415) -> 390/8 = 48.75mm
+        for i in range(1, 8):
+            xi = 25 + i * 48.75
+            self.line(xi, 292, xi, 295.5, '0_GRID', lw=0.20)
+            self.line(xi, 5, xi, 1.5, '0_GRID', lw=0.20)
+        for i in range(8):
+            xm = 25 + (i + 0.5) * 48.75
+            self.text(xm, 293.5, str(i + 1), h=2.2, layer='0_GRID', align='C', valign='M')
+            self.text(xm, 3.0, str(i + 1), h=2.2, layer='0_GRID', align='C', valign='M')
+        # 垂直 6 区 A..F (5..292) -> 287/6 = 47.83mm
+        rows = ['A', 'B', 'C', 'D', 'E', 'F']
+        for i in range(1, 6):
+            yi = 292 - i * (287.0 / 6.0)
+            self.line(21, yi, 25, yi, '0_GRID', lw=0.20)
+            self.line(415, yi, 418.5, yi, '0_GRID', lw=0.20)
+        for i, lb in enumerate(rows):
+            ym = 292 - (i + 0.5) * (287.0 / 6.0)
+            self.text(23, ym, lb, h=2.2, layer='0_GRID', align='C', valign='M')
+            self.text(417, ym, lb, h=2.2, layer='0_GRID', align='C', valign='M')
+
+        # 国标右下角标题栏：x=[265..415] (宽150), y=[5..41] (高36)
+        tx, ty, tw, th = 265, 5, 150, 36
+        self.rect(tx, ty, tw, th, '0_FRAME', lw=0.45, fill='#FAFAFA')
+        # 横线
+        self.line(tx, ty + 9, tx + tw, ty + 9, '0_FRAME', lw=0.25)
+        self.line(tx, ty + 18, tx + tw, ty + 18, '0_FRAME', lw=0.25)
+        self.line(tx, ty + 27, tx + tw, ty + 27, '0_FRAME', lw=0.25)
+        # 竖线
+        self.line(tx + 22, ty, tx + 22, ty + 27, '0_FRAME', lw=0.25)
+        self.line(tx + 62, ty, tx + 62, ty + 27, '0_FRAME', lw=0.25)
+        self.line(tx + 84, ty, tx + 84, ty + 27, '0_FRAME', lw=0.25)
+        self.line(tx + 122, ty, tx + 122, ty + 18, '0_FRAME', lw=0.25)
+
+        self.text(tx + 75, ty + 31.5, '基于PLC和组态王的花园浇灌控制系统设计', h=3.4, align='C', valign='M', bold=True)
+        self.text(tx + 11, ty + 22.5, '图  名', h=2.5, align='C', valign='M')
+        self.text(tx + 42, ty + 22.5, self.title, h=2.6, align='C', valign='M', bold=True)
+        self.text(tx + 73, ty + 22.5, '图  号', h=2.5, align='C', valign='M')
+        self.text(tx + 117, ty + 22.5, self.drawing_no, h=2.6, align='C', valign='M')
+
+        self.text(tx + 11, ty + 13.5, '设  计', h=2.5, align='C', valign='M')
+        self.text(tx + 42, ty + 13.5, '赵昌焊 (2023b14053)', h=2.4, align='C', valign='M')
+        self.text(tx + 73, ty + 13.5, '指  导', h=2.5, align='C', valign='M')
+        self.text(tx + 103, ty + 13.5, '杨启尧', h=2.5, align='C', valign='M')
+        self.text(tx + 136, ty + 13.5, '标准: GB/T4728', h=2.2, align='C', valign='M')
+
+        self.text(tx + 11, ty + 4.5, '控  制', h=2.5, align='C', valign='M')
+        self.text(tx + 42, ty + 4.5, 'S7-1200 / EPLAN P8', h=2.3, align='C', valign='M')
+        self.text(tx + 73, ty + 4.5, '日  期', h=2.5, align='C', valign='M')
+        self.text(tx + 103, ty + 4.5, '2026-12', h=2.4, align='C', valign='M')
+        self.text(tx + 136, ty + 4.5, f'第 {self.page_no} 页 / 共 6 页', h=2.4, align='C', valign='M')
+
+    # ---------------- 标准 GB/T 4728 电气符号库 ----------------
+    def terminal(self, x, y, label='', layer='4_SYMBOLS', lx=2.5, ly=0.0, align='L'):
+        self.circle(x, y, 0.85, layer, lw=0.30, fill='#FFFFFF')
+        if label:
+            self.text(x + lx, y + ly, label, h=2.1, layer='6_WIRENO', align=align, valign='M')
+
+    def ground(self, x, y, layer='7_PE'):
+        self.line(x, y, x, y - 3.5, layer, lw=0.32, dashed=False)
+        self.line(x - 3.2, y - 3.5, x + 3.2, y - 3.5, layer, lw=0.35, dashed=False)
+        self.line(x - 2.1, y - 4.7, x + 2.1, y - 4.7, layer, lw=0.35, dashed=False)
+        self.line(x - 1.0, y - 5.9, x + 1.0, y - 5.9, layer, lw=0.35, dashed=False)
+
+    def breaker_2p(self, x1, x2, yc, tag='', spec='', rcd=False, layer='1_POWER_AC'):
+        """2极断路器，竖直方向连接 y=yc+6 到 y=yc-6"""
+        for x in (x1, x2):
+            self.line(x, yc + 6, x, yc + 3, layer)
+            self.line(x - 1.1, yc + 4.1, x + 1.1, yc + 1.9, layer)  # 动触点斜叉
+            self.line(x + 1.1, yc + 4.1, x - 1.1, yc + 1.9, layer)
+            self.line(x, yc + 3, x - 2.2, yc - 2.5, layer, lw=0.42)  # 断路器摆杆
+            self.line(x, yc - 3, x, yc - 6, layer)
+        # 机械联动虚线
+        xm = (x1 + x2) / 2.0
+        self.line(x1 - 1.1, yc + 0.3, x2 - 1.1, yc + 0.3, '8_DASH', dashed=True)
+        if rcd:
+            self.circle(xm, yc - 4.2, 1.5, layer, lw=0.25)
+            self.line(x1 - 1.2, yc - 4.2, xm - 1.5, yc - 4.2, '8_DASH', dashed=True)
+        if tag:
+            self.text(x1 - 4.0, yc + 1.5, tag, h=2.6, align='R', valign='M', bold=True)
+        if spec:
+            self.text(x1 - 4.0, yc - 2.0, spec, h=2.0, align='R', valign='M')
+
+    def contactor_2p(self, x1, x2, yc, tag='', spec='', layer='1_POWER_AC'):
+        for x in (x1, x2):
+            self.line(x, yc + 6, x, yc + 3, layer)
+            self.line(x, yc + 3, x - 2.0, yc - 2.5, layer, lw=0.40)
+            self.line(x, yc - 3, x, yc - 6, layer)
+        self.line(x1 - 1.0, yc + 0.3, x2 - 1.0, yc + 0.3, '8_DASH', dashed=True)
+        if tag:
+            self.text(x1 - 4.0, yc + 1.5, tag, h=2.6, align='R', valign='M', bold=True)
+        if spec:
+            self.text(x1 - 4.0, yc - 2.0, spec, h=2.0, align='R', valign='M')
+
+    def thermal_2p(self, x1, x2, yc, tag='', spec='', layer='1_POWER_AC'):
+        for x in (x1, x2):
+            self.line(x, yc + 6, x, yc + 3, layer)
+            self.polyline([(x, yc + 3), (x - 1.8, yc + 3), (x - 1.8, yc + 1), (x + 1.8, yc + 1),
+                           (x + 1.8, yc - 1), (x - 1.8, yc - 1), (x - 1.8, yc - 3), (x, yc - 3)], layer)
+            self.line(x, yc - 3, x, yc - 6, layer)
+        self.line(x1, yc, x2, yc, '8_DASH', dashed=True)
+        if tag:
+            self.text(x1 - 4.0, yc + 1.5, tag, h=2.6, align='R', valign='M', bold=True)
+        if spec:
+            self.text(x1 - 4.0, yc - 2.0, spec, h=2.0, align='R', valign='M')
+
+    def fuse_v(self, x, yc, tag='', spec='', layer='2_CTRL_24V'):
+        self.line(x, yc + 6, x, yc - 6, layer)
+        self.rect(x - 1.8, yc - 4.0, 3.6, 8.0, layer, fill=None)
+        if tag:
+            self.text(x + 2.8, yc + 1.5, tag, h=2.4, align='L', valign='M', bold=True)
+        if spec:
+            self.text(x + 2.8, yc - 1.8, spec, h=1.9, align='L', valign='M')
+
+    def contact_v(self, x, yc, nc=False, kind='NO', tag='', pin1='', pin2='', layer='2_CTRL_24V'):
+        """垂直放置触点：y=yc+6 到 y=yc-6"""
+        self.line(x, yc + 6, x, yc + 2.8, layer)
+        self.line(x, yc - 2.8, x, yc - 6, layer)
+        if nc:
+            self.line(x, yc + 2.8, x + 2.0, yc + 2.8, layer)
+            self.line(x + 1.4, yc + 3.4, x - 0.6, yc - 2.8, layer, lw=0.38)
+        else:
+            self.line(x - 2.2, yc + 2.6, x, yc - 2.8, layer, lw=0.38)
+        # 操纵机构小标识
+        if kind == 'PB_NO':
+            self.line(x - 4.5, yc, x - 1.1, yc, '8_DASH', dashed=True)
+            self.polyline([(x - 4.5, yc + 1.8), (x - 5.5, yc + 1.8), (x - 5.5, yc - 1.8), (x - 4.5, yc - 1.8)], '4_SYMBOLS')
+        elif kind == 'PB_NC':
+            self.line(x - 4.5, yc, x + 0.4, yc, '8_DASH', dashed=True)
+            self.polyline([(x - 4.5, yc + 1.8), (x - 5.5, yc + 1.8), (x - 5.5, yc - 1.8), (x - 4.5, yc - 1.8)], '4_SYMBOLS')
+        elif kind == 'ESTOP':
+            self.line(x - 4.5, yc, x + 0.4, yc, '8_DASH', dashed=True)
+            self.arc(x - 4.5, yc, 2.2, 90, 270, '1_POWER_AC', lw=0.38)
+            self.line(x - 4.5, yc + 2.2, x - 4.5, yc - 2.2, '1_POWER_AC', lw=0.38)
+        elif kind == 'SEL':
+            self.line(x - 4.5, yc, x - 1.1, yc, '8_DASH', dashed=True)
+            self.polyline([(x - 5.5, yc + 1.5), (x - 4.5, yc), (x - 5.5, yc - 1.5)], '4_SYMBOLS')
+        elif kind == 'FLOAT':
+            self.line(x - 4.2, yc, x - 1.1, yc, '8_DASH', dashed=True)
+            self.circle(x - 5.5, yc, 1.3, '4_SYMBOLS')
+        if pin1:
+            self.text(x + 1.5, yc + 4.3, pin1, h=1.8, layer='6_WIRENO', align='L', valign='M')
+        if pin2:
+            self.text(x + 1.5, yc - 4.3, pin2, h=1.8, layer='6_WIRENO', align='L', valign='M')
+        if tag:
+            self.text(x - 6.8 if kind != 'NO' and kind != 'NC' else x - 3.2, yc, tag, h=2.3, align='R', valign='M', bold=True)
+
+    def contact_h(self, xc, y, nc=False, tag='', pin1='', pin2='', layer='2_CTRL_24V'):
+        """水平放置触点：x=xc-6 到 x=xc+6"""
+        self.line(xc - 6, y, xc - 2.8, y, layer)
+        self.line(xc + 2.8, y, xc + 6, y, layer)
+        if nc:
+            self.line(xc + 2.8, y, xc + 2.8, y + 2.0, layer)
+            self.line(xc + 3.4, y + 1.4, xc - 2.8, y - 0.6, layer, lw=0.38)
+        else:
+            self.line(xc - 2.8, y, xc + 2.6, y + 2.2, layer, lw=0.38)
+        if pin1:
+            self.text(xc - 4.2, y + 2.0, pin1, h=1.8, layer='6_WIRENO', align='C', valign='B')
+        if pin2:
+            self.text(xc + 4.2, y + 2.0, pin2, h=1.8, layer='6_WIRENO', align='C', valign='B')
+        if tag:
+            self.text(xc, y - 2.8, tag, h=2.2, align='C', valign='T', bold=True)
+
+    def coil_v(self, x, yc, tag='', desc='', layer='2_CTRL_24V'):
+        """垂直继电器/接触器线圈：y=yc+6 到 y=yc-6"""
+        self.line(x, yc + 6, x, yc + 3.0, layer)
+        self.line(x, yc - 3.0, x, yc - 6, layer)
+        self.rect(x - 4.0, yc - 3.0, 8.0, 6.0, '4_SYMBOLS', fill='#FFFFFF')
+        self.text(x + 1.2, yc + 4.5, 'A1', h=1.7, layer='6_WIRENO', align='L', valign='M')
+        self.text(x + 1.2, yc - 4.5, 'A2', h=1.7, layer='6_WIRENO', align='L', valign='M')
+        if tag:
+            self.text(x, yc, tag, h=2.3, align='C', valign='M', bold=True)
+        if desc:
+            self.text(x + 5.0, yc, desc, h=2.0, align='L', valign='M')
+
+    def lamp_v(self, x, yc, tag='', desc='', layer='2_CTRL_24V'):
+        self.line(x, yc + 6, x, yc + 3.2, layer)
+        self.line(x, yc - 3.2, x, yc - 6, layer)
+        self.circle(x, yc, 3.2, '4_SYMBOLS', fill='#FFFFFF')
+        d = 3.2 * 0.707
+        self.line(x - d, yc - d, x + d, yc + d, '4_SYMBOLS')
+        self.line(x - d, yc + d, x + d, yc - d, '4_SYMBOLS')
+        if tag:
+            self.text(x + 4.2, yc + 1.2, tag, h=2.3, align='L', valign='M', bold=True)
+        if desc:
+            self.text(x + 4.2, yc - 1.5, desc, h=2.0, align='L', valign='M')
+
+    def buzzer_v(self, x, yc, tag='', desc='', layer='2_CTRL_24V'):
+        self.line(x, yc + 6, x, yc + 2.5, layer)
+        self.line(x, yc - 2.5, x, yc - 6, layer)
+        self.rect(x - 3.5, yc - 2.5, 7.0, 5.0, '4_SYMBOLS', fill='#FFFFFF')
+        self.arc(x, yc - 2.5, 2.8, 0, 180, '4_SYMBOLS')
+        if tag:
+            self.text(x + 4.2, yc + 1.2, tag, h=2.3, align='L', valign='M', bold=True)
+        if desc:
+            self.text(x + 4.2, yc - 1.5, desc, h=2.0, align='L', valign='M')
+
+    def valve_v(self, x, yc, tag='', desc='', layer='2_CTRL_24V'):
+        """电磁阀符号：电磁线圈+阀体"""
+        self.line(x, yc + 7, x, yc + 3.5, layer)
+        self.line(x, yc - 3.5, x, yc - 7, layer)
+        self.rect(x - 4.0, yc - 3.5, 8.0, 7.0, '4_SYMBOLS', fill='#FFFFFF')
+        self.line(x - 4.0, yc - 3.5, x + 4.0, yc + 3.5, '4_SYMBOLS')
+        # 左侧阀体三角形领结
+        self.line(x - 4.0, yc, x - 6.5, yc, '8_DASH', dashed=True)
+        self.polyline([(x - 9.5, yc + 2.5), (x - 6.5, yc - 2.5), (x - 9.5, yc - 2.5), (x - 6.5, yc + 2.5)], '4_SYMBOLS', closed=True)
+        if tag:
+            self.text(x + 5.0, yc + 1.5, tag, h=2.4, align='L', valign='M', bold=True)
+        if desc:
+            self.text(x + 5.0, yc - 1.5, desc, h=1.9, align='L', valign='M')
+
+    def freewheel_diode(self, x_coil, y_top, y_bot, tag='', layer='2_CTRL_24V'):
+        """在 x_coil 右侧并联反向续流二极管 (阴极接正 y_top, 阳极接负 y_bot)"""
+        xd = x_coil + 13.0
+        ym = (y_top + y_bot) / 2.0
+        self.line(x_coil, y_top, xd, y_top, layer)
+        self.line(x_coil, y_bot, xd, y_bot, layer)
+        self.dot(x_coil, y_top, layer)
+        self.dot(x_coil, y_bot, layer)
+        self.line(xd, y_top, xd, ym + 1.8, layer)
+        self.line(xd, ym - 1.8, xd, y_bot, layer)
+        # 阴极横杠在上方
+        self.line(xd - 1.8, ym + 1.8, xd + 1.8, ym + 1.8, '4_SYMBOLS', lw=0.38)
+        # 三角尖向上
+        self.polyline([(xd - 1.8, ym - 1.5), (xd + 1.8, ym - 1.5), (xd, ym + 1.8)], '4_SYMBOLS', closed=True)
+        if tag:
+            self.text(xd + 2.3, ym + 0.8, tag, h=1.9, align='L', valign='M')
+            self.text(xd + 2.3, ym - 1.4, '1N4007', h=1.7, align='L', valign='M')
+
+    def shield_ring(self, x1, x2, y, pe_x=None):
+        """屏蔽层虚线椭圆环并引出至 PE"""
+        xm = (x1 + x2) / 2.0
+        rx = (x2 - x1) / 2.0 + 1.5
+        # 画上下半椭圆近似
+        pts_top = []
+        pts_bot = []
+        for i in range(17):
+            ang = math.pi * i / 16.0
+            px = xm + rx * math.cos(ang)
+            py1 = y + 2.0 * math.sin(ang)
+            py2 = y - 2.0 * math.sin(ang)
+            pts_top.append((px, py1))
+            pts_bot.append((px, py2))
+        self.polyline(pts_top, '7_PE', dashed=True)
+        self.polyline(pts_bot, '7_PE', dashed=True)
+        if pe_x is not None:
+            self.line(x2 + 1.5, y, pe_x, y, '7_PE', dashed=True)
+            self.dot(pe_x, y, '7_PE')
+
+    def save(self, basename: str):
+        dxf_path = os.path.join(OUT_DIR, f"{basename}.dxf")
+        svg_path = os.path.join(OUT_DIR, f"{basename}.svg")
+
+        # 1. 写 AutoCAD R12 DXF (GBK 编码)
+        dxf_layers = []
+        for lname, (aci, _, _, ltype) in LAYERS.items():
+            dxf_layers.append(
+                f"0\nLAYER\n2\n{lname}\n70\n0\n62\n{aci}\n6\n{ltype}\n"
+            )
+        dxf_content = (
+            "0\nSECTION\n2\nHEADER\n"
+            "9\n$ACADVER\n1\nAC1009\n"
+            "9\n$DWGCODEPAGE\n3\nANSI_936\n"
+            "9\n$INSUNITS\n70\n4\n"
+            "9\n$LIMMIN\n10\n0.0\n20\n0.0\n"
+            "9\n$LIMMAX\n10\n420.0\n20\n297.0\n"
+            "0\nENDSEC\n"
+            "0\nSECTION\n2\nTABLES\n"
+            "0\nTABLE\n2\nLTYPE\n70\n2\n"
+            "0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0.0\n"
+            "0\nLTYPE\n2\nDASHED\n70\n0\n3\nDashed __ __ __\n72\n65\n73\n2\n40\n4.0\n49\n2.5\n49\n-1.5\n"
+            "0\nENDTAB\n"
+            f"0\nTABLE\n2\nLAYER\n70\n{len(LAYERS)}\n" + "".join(dxf_layers) + "0\nENDTAB\n"
+            "0\nTABLE\n2\nSTYLE\n70\n1\n"
+            "0\nSTYLE\n2\nHZ\n70\n0\n40\n0.0\n41\n0.85\n50\n0.0\n71\n0\n42\n3.0\n3\nsimhei.ttf\n4\n\n"
+            "0\nENDTAB\n"
+            "0\nENDSEC\n"
+            "0\nSECTION\n2\nENTITIES\n" + "".join(self.dxf_entities) + "0\nENDSEC\n0\nEOF\n"
+        )
+        with open(dxf_path, 'w', encoding='gbk', errors='replace') as f:
+            f.write(dxf_content)
+
+        # 2. 写矢量 SVG
+        svg_content = (
+            f'<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="420mm" height="297mm">\n'
+            f'<rect x="0" y="0" width="{W}" height="{H}" fill="#FFFFFF"/>\n'
+            + "\n".join(self.svg_elems) + "\n</svg>\n"
+        )
+        with open(svg_path, 'w', encoding='utf-8') as f:
+            f.write(svg_content)
+        return dxf_path, svg_path
+
+
+# =====================================================================
+# 图纸 1: 系统总体拓扑与网络架构图
+# =====================================================================
+def draw_page1():
+    c = Canvas(1, '系统总体拓扑与网络架构图', 'EPLAN-01')
+    # 三层分区框
+    c.rect(35, 212, 370, 68, '8_DASH', dashed=True, fill='#F4F8FB')
+    c.text(40, 274, '一、上位机监控层 (组态王 KingView，后期联调扩展)', h=3.4, bold=True, color='#1565C0')
+
+    c.rect(35, 118, 370, 82, '8_DASH', dashed=True, fill='#F8FAF4')
+    c.text(40, 194, '二、PLC 控制与低压配电层 (核心控制柜)', h=3.4, bold=True, color='#2E7D32')
+
+    c.rect(35, 46, 370, 62, '8_DASH', dashed=True, fill='#FFFBF4')
+    c.text(40, 102, '三、现场传感器与执行器层 (3 分区花园灌区)', h=3.4, bold=True, color='#C62828')
+
+    # 监控层方框
+    c.rect(145, 224, 150, 40, '3_PLC_BOX', lw=0.45, fill='#FFFFFF')
+    c.text(220, 255, '上位监控计算机 (-PC)', h=3.4, align='C', bold=True)
+    c.text(220, 246, '运行组态王 KingView (HMI_DB DB1)', h=2.6, align='C')
+    c.text(220, 238, 'IP: 192.168.0.10 / PUT-GET S7协议', h=2.5, align='C', color='#1565C0')
+    c.text(220, 230, '功能: 流程动画 / 参数 / 报警 / 曲线 / 报表', h=2.3, align='C')
+
+    # PROFINET 连接线
+    c.line(220, 224, 220, 186, '2_CTRL_24V', lw=0.55)
+    c.text(225, 206, 'PROFINET 以太网 (TCP/IP S7协议, 192.168.0.1)', h=2.6, align='L', color='#1565C0', bold=True)
+
+    # 控制层方框：左侧电源保护，中间CPU，右侧SM1231，最右继电器接触器
+    c.rect(45, 130, 78, 56, '1_POWER_AC', lw=0.40, fill='#FFFFFF')
+    c.text(84, 178, '配电与直流电源', h=3.0, align='C', bold=True, color='#C62828')
+    c.text(84, 168, 'QF0: NXBLE-32 C16 30mA', h=2.3, align='C')
+    c.text(84, 160, 'QF1: NXB-63 D10 (水泵)', h=2.3, align='C')
+    c.text(84, 152, 'QF2: NXB-63 C6  (电源)', h=2.3, align='C')
+    c.text(84, 144, 'U1: NDR-120-24 (24V 5A)', h=2.3, align='C')
+    c.text(84, 136, 'FU1(3A)+FU2(6A) 分路保护', h=2.2, align='C')
+
+    c.rect(140, 130, 130, 56, '3_PLC_BOX', lw=0.48, fill='#FFFFFF')
+    c.text(205, 178, '西门子 S7-1200 PLC (-K1)', h=3.2, align='C', bold=True)
+    c.text(205, 169, 'CPU 1214C DC/DC/DC (6ES7 214-1AG40-0XB0)', h=2.4, align='C')
+    c.text(205, 160, '14DI (用9点:%I0.0~%I1.0, 余35.7%)', h=2.3, align='C')
+    c.text(205, 152, '10DO (用7点:%Q0.0~%Q0.6, 余30.0%)', h=2.3, align='C')
+    c.text(205, 144, '2AI 0-10V (AI0=%IW64 接压力)', h=2.3, align='C')
+    c.text(205, 136, '内置 Sim_Mode 仿真 + 滞环轮灌算法', h=2.3, align='C', color='#1565C0')
+
+    c.rect(282, 130, 112, 56, '3_PLC_BOX', lw=0.40, fill='#FFFFFF')
+    c.text(338, 178, '模拟量扩展模块 (-K2)', h=3.0, align='C', bold=True)
+    c.text(338, 169, 'SM1231 AI4 (6ES7 231-4HD32-0XB0)', h=2.3, align='C')
+    c.text(338, 160, 'CH0~CH2 (%IW96~100): 4-20mA 湿度x3', h=2.2, align='C')
+    c.text(338, 152, 'CH3 (%IW102): 4-20mA 环境温度', h=2.2, align='C')
+    c.text(338, 144, '硬安全链: FR1(95-96)+SB3(2NC)+KA1', h=2.2, align='C', color='#C62828')
+    c.text(338, 136, '无模块兼容: Sim_Mode=1 可直接演示', h=2.1, align='C', color='#2E7D32')
+
+    # 控制层横向连线
+    c.line(123, 158, 140, 158, '2_CTRL_24V', lw=0.45)
+    c.line(270, 158, 282, 158, '3_PLC_BOX', lw=0.60)
+
+    # 现场层 4 个方块
+    boxes = [
+        (45, 54, 78, '面板按钮与状态指示', 'SB1启动/SB2停/SB3双常闭急停', 'SA1手自动/SB4复位', 'HL1运行/HL2故障/HA1蜂鸣'),
+        (132, 54, 86, '水泵动力与总管监测', 'M1 单相增压泵 0.75kW (5.46A)', 'KM1(DC24V)+FR1(5.5A) 驱动', 'BP1 压力(0-10V) + SL1 液位'),
+        (227, 54, 82, '3 分区电磁阀执行', 'YV1~YV3 (DC24V 18W DN25)', 'KA2~KA4 继电器隔离驱动', 'VD1~VD3 (1N4007) 续流保护'),
+        (318, 54, 76, '环境与土壤湿度传感', 'BM1~BM3: FDR 4-20mA (IP68)', 'BT1: PT100 温度 4-20mA', 'BR1: 雨滴开关 + RVVP屏蔽'),
+    ]
+    for bx, by, bw, t1, t2, t3, t4 in boxes:
+        c.rect(bx, by, bw, 42, '4_SYMBOLS', lw=0.35, fill='#FFFFFF')
+        cx = bx + bw / 2.0
+        c.text(cx, by + 35, t1, h=2.7, align='C', bold=True)
+        c.text(cx, by + 25, t2, h=2.1, align='C')
+        c.text(cx, by + 16, t3, h=2.1, align='C')
+        c.text(cx, by + 7, t4, h=2.1, align='C')
+
+    # 控制层到现场层连线
+    c.line(165, 130, 165, 112, '2_CTRL_24V', lw=0.4)
+    c.line(165, 112, 84, 112, '2_CTRL_24V', lw=0.4)
+    c.line(84, 112, 84, 96, '2_CTRL_24V', lw=0.4)
+
+    c.line(84, 130, 84, 115, '1_POWER_AC', lw=0.45)
+    c.line(84, 115, 175, 115, '1_POWER_AC', lw=0.45)
+    c.line(175, 115, 175, 96, '1_POWER_AC', lw=0.45)
+
+    c.line(245, 130, 245, 112, '2_CTRL_24V', lw=0.4)
+    c.line(245, 112, 268, 112, '2_CTRL_24V', lw=0.4)
+    c.line(268, 112, 268, 96, '2_CTRL_24V', lw=0.4)
+
+    c.line(356, 130, 356, 96, '7_PE', lw=0.4)
+
+    c.text(40, 24, '设计要点：1) 同一时间仅开 1 个分区电磁阀轮灌，水泵功率由 2.2kW 降至 0.75kW；'
+                   '2) 全控制与安全联锁采用 DC24V SELV 安全电压，强弱电完全隔离。', h=2.4)
+    return c.save('01_System_Topology')
+
+
+# =====================================================================
+# 图纸 2: 主电路与控制电源配电原理图
+# =====================================================================
+def draw_page2():
+    c = Canvas(2, '主电路与控制电源配电原理图', 'EPLAN-02')
+
+    # 顶部交流电源进线 L / N / PE
+    c.text(38, 272, 'AC220V / 50Hz', h=3.0, color='#C62828', bold=True)
+    c.text(38, 265, 'L', h=2.8, color='#C62828', bold=True)
+    c.text(38, 255, 'N', h=2.8, color='#1565C0', bold=True)
+    c.text(38, 245, 'PE', h=2.8, color='#2E7D32', bold=True)
+
+    c.line(48, 265, 360, 265, '1_POWER_AC', lw=0.50)
+    c.line(48, 255, 360, 255, '2_CTRL_24V', lw=0.50)
+    c.line(48, 245, 360, 245, '7_PE', lw=0.45, dashed=True)
+
+    # X0 进线端子
+    c.terminal(60, 265, 'X0:L', ly=3.0, lx=0, align='C')
+    c.terminal(60, 255, 'X0:N', ly=3.0, lx=0, align='C')
+    c.terminal(60, 245, 'X0:PE', ly=3.0, lx=0, align='C')
+
+    # 总漏电保护 QF0
+    qx1, qx2 = 95, 115
+    c.dot(qx1, 265, '1_POWER_AC')
+    c.dot(qx2, 255, '2_CTRL_24V')
+    c.line(qx1, 265, qx1, 232, '1_POWER_AC')
+    c.line(qx2, 255, qx2, 232, '2_CTRL_24V')
+    c.breaker_2p(qx1, qx2, 226, 'QF0', 'NXBLE-32 2P C16 30mA', rcd=True, layer='1_POWER_AC')
+    # QF0 出线总母线
+    c.line(qx1, 220, qx1, 206, '1_POWER_AC')
+    c.line(qx2, 220, qx2, 198, '2_CTRL_24V')
+    c.line(qx1, 206, 260, 206, '1_POWER_AC', lw=0.45)
+    c.line(qx2, 198, 280, 198, '2_CTRL_24V', lw=0.45)
+    c.text(122, 208.5, 'L1 (经QF0漏保)', h=2.1, layer='6_WIRENO')
+    c.text(122, 200.5, 'N1 (经QF0漏保)', h=2.1, layer='6_WIRENO')
+
+    # -------- 左侧支路 1: 水泵主回路 --------
+    mx1, mx2 = 135, 160
+    c.dot(mx1, 206, '1_POWER_AC')
+    c.dot(mx2, 198, '2_CTRL_24V')
+    c.line(mx1, 206, mx1, 186, '1_POWER_AC')
+    c.line(mx2, 198, mx2, 186, '1_POWER_AC')
+
+    c.breaker_2p(mx1, mx2, 180, 'QF1', 'NXB-63 2P D10 (动力曲线)', layer='1_POWER_AC')
+    c.line(mx1, 174, mx1, 158, '1_POWER_AC')
+    c.line(mx2, 174, mx2, 158, '1_POWER_AC')
+    c.text(mx1 - 2, 166, 'L11', h=2.0, layer='6_WIRENO', align='R')
+    c.text(mx2 + 2, 166, 'N11', h=2.0, layer='6_WIRENO', align='L')
+
+    c.contactor_2p(mx1, mx2, 152, 'KM1', 'NC1-1210Z (DC24V线圈)', layer='1_POWER_AC')
+    c.line(mx1, 146, mx1, 130, '1_POWER_AC')
+    c.line(mx2, 146, mx2, 130, '1_POWER_AC')
+    c.text(mx1 - 2, 138, 'L12', h=2.0, layer='6_WIRENO', align='R')
+    c.text(mx2 + 2, 138, 'N12', h=2.0, layer='6_WIRENO', align='L')
+
+    c.thermal_2p(mx1, mx2, 124, 'FR1', 'NR2-25 (4-6A,整定5.5A)', layer='1_POWER_AC')
+    c.line(mx1, 118, mx1, 95, '1_POWER_AC')
+    c.line(mx2, 118, mx2, 95, '1_POWER_AC')
+    c.terminal(mx1, 102, 'X0:1', lx=-2.5, align='R')
+    c.terminal(mx2, 102, 'X0:2', lx=2.5, align='L')
+    c.text(mx1 - 2, 96, 'U1', h=2.1, layer='6_WIRENO', align='R')
+    c.text(mx2 + 2, 96, 'V1', h=2.1, layer='6_WIRENO', align='L')
+
+    # 单相水泵电机 M1
+    mcx, mcy = 147.5, 78
+    c.line(mx1, 95, mcx - 6, 86, '1_POWER_AC')
+    c.line(mx2, 95, mcx + 6, 86, '1_POWER_AC')
+    c.circle(mcx, mcy, 11.0, '4_SYMBOLS', lw=0.45, fill='#FFFFFF')
+    c.text(mcx, mcy + 2.5, 'M1', h=3.6, align='C', bold=True)
+    c.text(mcx, mcy - 3.5, '1~ AC220V', h=2.4, align='C')
+    c.text(mcx + 14, mcy + 3, '单相增压水泵', h=2.6, align='L', bold=True)
+    c.text(mcx + 14, mcy - 2, '0.75kW, In≈5.46A', h=2.3, align='L')
+    c.text(mcx + 14, mcy - 7, 'H=28m, Q=2.5m³/h', h=2.2, align='L')
+    # 电机 PE 接地
+    c.line(mcx, mcy - 11, mcx, 56, '7_PE', dashed=True)
+    c.terminal(mcx, 62, 'X0:PE', lx=2.5, align='L')
+    c.ground(mcx, 56)
+
+    # -------- 右侧支路 2: DC24V 控制电源 --------
+    px1, px2 = 260, 280
+    c.dot(px1, 206, '1_POWER_AC')
+    c.dot(px2, 198, '2_CTRL_24V')
+    c.line(px1, 206, px1, 186, '1_POWER_AC')
+    c.line(px2, 198, px2, 186, '1_POWER_AC')
+    c.breaker_2p(px1, px2, 180, 'QF2', 'NXB-63 2P C6 (控制)', layer='1_POWER_AC')
+    c.line(px1, 174, px1, 152, '1_POWER_AC')
+    c.line(px2, 174, px2, 152, '1_POWER_AC')
+
+    # 开关电源 U1 (NDR-120-24)
+    c.rect(246, 118, 66, 34, '3_PLC_BOX', lw=0.45, fill='#F8FBFF')
+    c.text(279, 145, 'U1: 明纬 NDR-120-24', h=2.8, align='C', bold=True)
+    c.text(279, 137, 'AC 220V → DC 24V / 5A (120W)', h=2.2, align='C')
+    c.text(279, 129, '最大峰值 2.64A (余量1.89倍)', h=2.1, align='C', color='#2E7D32')
+    c.text(px1, 149, 'L', h=2.0, align='C')
+    c.text(px2, 149, 'N', h=2.0, align='C')
+    c.text(298, 149, 'PE', h=2.0, align='C')
+    c.line(298, 152, 298, 245, '7_PE', dashed=True)
+    c.dot(298, 245, '7_PE')
+
+    c.text(258, 121, '+V', h=2.1, align='C', color='#C62828', bold=True)
+    c.text(298, 121, '-V', h=2.1, align='C', color='#1565C0', bold=True)
+
+    # 输出熔断器 FU1 (3A 逻辑控制) & FU2 (6A 执行功率)
+    c.line(258, 118, 258, 106, '2_CTRL_24V')
+    c.line(258, 106, 238, 106, '2_CTRL_24V')
+    c.line(258, 106, 278, 106, '2_CTRL_24V')
+    c.dot(258, 106, '2_CTRL_24V')
+
+    c.fuse_v(238, 92, 'FU1', 'RT28N 3A (控制逻辑)')
+    c.line(238, 106, 238, 98, '2_CTRL_24V')
+    c.line(238, 86, 238, 76, '2_CTRL_24V')
+    c.line(238, 76, 385, 76, '2_CTRL_24V', lw=0.45)
+    c.text(382, 78.5, '+24V_C (去 EPLAN-03/04/05 PLC及传感)', h=2.3, align='R', color='#1565C0', bold=True)
+
+    c.fuse_v(278, 92, 'FU2', 'RT28N 6A (执行负载)')
+    c.line(278, 106, 278, 98, '2_CTRL_24V')
+    c.line(278, 86, 278, 66, '2_CTRL_24V')
+    c.line(278, 66, 385, 66, '2_CTRL_24V', lw=0.45)
+    c.text(382, 68.5, '+24V_P (去 EPLAN-04 继电器与电磁阀)', h=2.3, align='R', color='#1565C0', bold=True)
+
+    c.line(298, 118, 298, 56, '2_CTRL_24V')
+    c.line(298, 56, 385, 56, '2_CTRL_24V', lw=0.45)
+    c.text(382, 58.5, '0V (直流公共负极, 去 EPLAN-03/04/05)', h=2.3, align='R', color='#1565C0', bold=True)
+
+    c.text(38, 16, '说明：1) 主回路导线 BVR 1.5mm²，PE 线 BVR 2.5mm²；2) 接触器 KM1 选用 DC24V 线圈型号，彻底实现强弱电隔离。', h=2.4)
+    return c.save('02_Main_Power_Circuit')
+
+
+# =====================================================================
+# 图纸 3: PLC 数字量输入 (DI) 接线原理图
+# =====================================================================
+def draw_page3():
+    c = Canvas(3, 'PLC 数字量输入 (DI) 接线原理图', 'EPLAN-03')
+
+    # 顶部母线 +24V_C (y=270) 与 底部母线 0V (y=56)
+    c.line(35, 270, 395, 270, '2_CTRL_24V', lw=0.50)
+    c.text(37, 273, '+24V_C (来自 EPLAN-02 FU1)', h=2.5, color='#1565C0', bold=True)
+    c.line(35, 56, 260, 56, '2_CTRL_24V', lw=0.50)
+    c.text(37, 58.5, '0V (直流公共负极)', h=2.5, color='#1565C0', bold=True)
+
+    # PLC CPU 方框 (-K1) 在下方 y=[72..145]
+    px0, py0, pw, ph = 35, 74, 360, 68
+    c.rect(px0, py0, pw, ph, '3_PLC_BOX', lw=0.48, fill='#F9FBFD')
+    c.text(px0 + pw / 2.0, py0 + 28, '-K1 : 西门子 S7-1200 CPU 1214C DC/DC/DC (6ES7 214-1AG40-0XB0)', h=3.2, align='C', bold=True)
+    c.text(px0 + pw / 2.0, py0 + 18, '数字量输入单元 (24VDC 源型输入：1M 接 0V，高电平有效；共14点，已用9点，余5点)', h=2.4, align='C')
+    c.text(px0 + pw / 2.0, py0 + 9, '以太网口 PROFINET X1 (192.168.0.1) —— 允许 PUT/GET 远程通信', h=2.3, align='C', color='#1565C0')
+
+    # CPU 电源引脚 L+ / M / PE / 1M (左侧)
+    # x=48 L+, x=64 M, x=80 PE, x=96 1M
+    pwr_pins = [(48, 'L+', True), (64, 'M', False), (80, 'PE', 'PE'), (96, '1M', False)]
+    for x, lbl, kind in pwr_pins:
+        c.circle(x, py0 + ph, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+        c.text(x, py0 + ph - 4.0, lbl, h=2.3, align='C', bold=True)
+        if kind is True:
+            c.line(x, py0 + ph + 1, x, 270, '2_CTRL_24V')
+            c.dot(x, 270, '2_CTRL_24V')
+        elif kind is False:
+            c.line(x, py0, x, 56, '2_CTRL_24V')
+            c.line(x, py0 + ph + 1, x, py0 + ph + 8, '2_CTRL_24V')  # 内部示意直接连到底部0V
+            c.dot(x, 56, '2_CTRL_24V')
+            c.text(x, py0 + 3.5, lbl, h=2.1, align='C')
+        else:
+            c.line(x, py0, x, 46, '7_PE', dashed=True)
+            c.ground(x, 46)
+            c.text(x, py0 + 3.5, 'PE', h=2.1, align='C')
+
+    # 9 路 DI 输入列 (x 从 128 起，步距 28)
+    di_items = [
+        (128, '.0', '%I0.0', 'SB_Start',  'SB1',        'PB_NO', False, '启动按钮',   'DI00', '13', '14', False),
+        (156, '.1', '%I0.1', 'SB_Stop',   'SB2',        'PB_NC', True,  '停止(常闭)', 'DI01', '11', '12', False),
+        (184, '.2', '%I0.2', 'SB_EStop',  'SB3(1/2)',   'ESTOP', True,  '急停第1组',  'DI02', '11', '12', False),
+        (212, '.3', '%I0.3', 'SA_Auto',   'SA1',        'SEL',   False, '手/自动开关','DI03', '13', '14', False),
+        (240, '.4', '%I0.4', 'FR_Pump',   'FR1',        'NC',    True,  '泵过载常闭', 'DI04', '95', '96', False),
+        (268, '.5', '%I0.5', 'LS_TankOK', 'SL1',        'FLOAT', False, '水箱液位',   'DI05', '1',  '2',  'X1:1-2'),
+        (296, '.6', '%I0.6', 'RS_Rain',   'BR1',        'NO',    False, '雨滴传感器', 'DI06', '3',  '4',  'X1:3-4'),
+        (324, '.7', '%I0.7', 'KM1_FB',    'KM1',        'NO',    False, '接触器反馈', 'DI07', '13', '14', False),
+        (352, '1.0','%I1.0', 'SB_Reset',  'SB4',        'PB_NO', False, '故障复位',   'DI10', '13', '14', False),
+    ]
+
+    for x, pin_lbl, addr, sym, tag, kind, nc, desc, wno, p1, p2, term in di_items:
+        # 顶母线往下连到开关
+        c.dot(x, 270, '2_CTRL_24V')
+        c.line(x, 270, x, 224, '2_CTRL_24V')
+        if term:
+            t1, t2 = term.split(':')[0] + ':' + term.split(':')[1].split('-')[0], term.split(':')[0] + ':' + term.split(':')[1].split('-')[1]
+            c.terminal(x, 245, t1, lx=2.0)
+            c.terminal(x, 182, t2, lx=2.0)
+        # 触点符号中心 y=210
+        c.contact_v(x, 210, nc=nc, kind=kind, tag=tag, pin1=p1, pin2=p2)
+        c.line(x, 204, x, py0 + ph + 1, '2_CTRL_24V')
+        c.text(x + 1.5, 165, wno, h=2.0, layer='6_WIRENO', align='L')
+
+        # 特殊标注：DI04 引去 EPLAN-04 硬件联锁链
+        if wno == 'DI04':
+            c.dot(x, 175, '2_CTRL_24V')
+            c.line(x, 175, x + 11, 175, '1_POWER_AC', lw=0.4)
+            c.text(x + 12, 175, '→ 去 EPLAN-04 串接 SB3(21-22) 硬联锁', h=2.0, color='#C62828', align='L', valign='M')
+
+        # PLC 引脚圆圈及内部注释
+        c.circle(x, py0 + ph, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+        c.text(x, py0 + ph - 4.0, pin_lbl, h=2.1, align='C', bold=True)
+        c.text(x, py0 + ph - 9.0, addr, h=2.0, align='C', color='#1565C0')
+        c.text(x, py0 + ph - 14.5, sym, h=1.8, align='C')
+        c.text(x, py0 + ph - 20.5, desc, h=1.8, align='C', color='#444444')
+
+    # 预留输入点示意
+    c.circle(380, py0 + ph, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+    c.text(380, py0 + ph - 4.0, '.1~.5', h=2.0, align='C')
+    c.text(380, py0 + ph - 10.0, '备用(5点)', h=1.9, align='C', color='#666666')
+
+    c.text(38, 20, '关键安全说明：1) SB2、SB3、FR1、SL1 均采用失效安全逻辑(断线=0=停止/故障)；'
+                   '2) 急停 SB3 与过载 FR1 独立进 PLC 点，报警字互不混淆。', h=2.4)
+    return c.save('03_PLC_DI_Wiring')
+
+
+# =====================================================================
+# 图纸 4: PLC 数字量输出 (DO) 及硬件联锁驱动原理图
+# =====================================================================
+def draw_page4():
+    c = Canvas(4, 'PLC 数字量输出 (DO) 及联锁驱动图', 'EPLAN-04')
+
+    # 上半部分：PLC DO 驱动继电器线圈与指示灯 (y=158..272)
+    c.line(35, 274, 395, 274, '2_CTRL_24V', lw=0.45)
+    c.text(37, 277, '+24V_P (来自 EPLAN-02 FU2)', h=2.4, color='#1565C0', bold=True)
+
+    c.rect(35, 224, 360, 42, '3_PLC_BOX', lw=0.45, fill='#F9FBFD')
+    c.text(215, 256, '-K1 : CPU 1214C 数字量输出单元 (24VDC 晶体管输出，单点最大 0.5A；已用 7 点，余 3 点)', h=2.8, align='C', bold=True)
+
+    # 3L+ / 3M 引脚
+    c.circle(55, 266, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+    c.text(55, 261, '3L+', h=2.2, align='C', bold=True)
+    c.line(55, 267, 55, 274, '2_CTRL_24V')
+    c.dot(55, 274, '2_CTRL_24V')
+
+    c.circle(75, 224, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+    c.text(75, 228, '3M', h=2.2, align='C', bold=True)
+    c.line(75, 223, 75, 162, '2_CTRL_24V')
+    c.line(75, 162, 395, 162, '2_CTRL_24V', lw=0.45)
+    c.text(38, 164.5, '0V (控制负极)', h=2.3, color='#1565C0', bold=True)
+
+    do_items = [
+        (110, '.0', '%Q0.0', 'KM_Pump',  'COIL',   'KA1', '水泵驱动继电器', 'DO00'),
+        (152, '.1', '%Q0.1', 'YV_Zone1', 'COIL',   'KA2', '1区阀继电器',    'DO01'),
+        (194, '.2', '%Q0.2', 'YV_Zone2', 'COIL',   'KA3', '2区阀继电器',    'DO02'),
+        (236, '.3', '%Q0.3', 'YV_Zone3', 'COIL',   'KA4', '3区阀继电器',    'DO03'),
+        (278, '.4', '%Q0.4', 'HL_Run',   'LAMP',   'HL1', '运行绿灯',       'DO04'),
+        (320, '.5', '%Q0.5', 'HL_Fault', 'LAMP',   'HL2', '故障红灯',       'DO05'),
+        (362, '.6', '%Q0.6', 'HA_Alarm', 'BUZZER', 'HA1', '报警蜂鸣器',     'DO06'),
+    ]
+    for x, pin, addr, sym, kind, tag, desc, wno in do_items:
+        c.circle(x, 224, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+        c.text(x, 230, pin, h=2.1, align='C', bold=True)
+        c.text(x, 237, addr, h=2.0, align='C', color='#1565C0')
+        c.text(x, 244, sym, h=1.9, align='C')
+
+        c.line(x, 223, x, 198, '2_CTRL_24V')
+        c.text(x + 1.5, 212, wno, h=1.9, layer='6_WIRENO')
+        if kind == 'COIL':
+            c.coil_v(x, 192, tag=tag, desc=desc)
+        elif kind == 'LAMP':
+            c.lamp_v(x, 192, tag=tag, desc=desc)
+        else:
+            c.buzzer_v(x, 192, tag=tag, desc=desc)
+        c.line(x, 186, x, 162, '2_CTRL_24V')
+        c.dot(x, 162, '2_CTRL_24V')
+
+    # -------- 下半部分：受控功率驱动回路 + 硬联锁链 (y=50..150) --------
+    c.text(37, 148, '二、继电器触点驱动与硬件安全联锁回路 (全 DC24V 安全特低电压)', h=3.0, bold=True, color='#C62828')
+
+    # 电源母线
+    c.line(35, 138, 395, 138, '2_CTRL_24V', lw=0.45)
+    c.text(37, 140.5, '+24V_P (来自 FU2 6A)', h=2.3, color='#1565C0', bold=True)
+    c.line(35, 56, 395, 56, '2_CTRL_24V', lw=0.45)
+    c.text(37, 58.5, '0V', h=2.3, color='#1565C0', bold=True)
+
+    # 支路 1: 水泵硬件安全联锁链 DI04(来自FR1常闭) -> SB3(21-22 NC) -> KA1(13-14 NO) -> KM1线圈 + VD0
+    c.rect(40, 112, 34, 18, '8_DASH', dashed=True, fill='#FFF5F5')
+    c.text(57, 123, 'DI04 节点', h=2.1, align='C', color='#C62828', bold=True)
+    c.text(57, 116, '经 FR1(95-96)', h=1.9, align='C')
+
+    # SB3 第二组常闭 21-22 水平串接 (x=95..115? 竖直排布更好看)
+    # 改用水平从 DI04 引到 x=92, 竖直过 SB3(21-22), 过 KA1(13-14), 过 KM1 线圈
+    c.line(74, 128, 102, 128, '1_POWER_AC', lw=0.42)
+    c.contact_v(102, 116, nc=True, kind='ESTOP', tag='SB3(2/2)', pin1='21', pin2='22', layer='1_POWER_AC')
+    c.line(102, 128, 102, 122, '1_POWER_AC')
+    c.line(102, 110, 102, 104, '1_POWER_AC')
+    c.contact_v(102, 98, nc=False, kind='NO', tag='KA1', pin1='13', pin2='14', layer='2_CTRL_24V')
+    c.line(102, 92, 102, 84, '2_CTRL_24V')
+    c.coil_v(102, 76, tag='KM1', desc='水泵接触器(DC24V)')
+    c.line(102, 70, 102, 56, '2_CTRL_24V')
+    c.dot(102, 56, '2_CTRL_24V')
+    c.freewheel_diode(102, 86, 65, tag='VD0')
+
+    # 支路 2~4: 1~3区电磁阀 YV1~YV3 (x=195, 268, 341)
+    valves = [
+        (195, 'KA2', 'YV1', '1区电磁阀(18W)', 'X2:1', 'X2:2', 'VD1'),
+        (268, 'KA3', 'YV2', '2区电磁阀(18W)', 'X2:3', 'X2:4', 'VD2'),
+        (341, 'KA4', 'YV3', '3区电磁阀(18W)', 'X2:5', 'X2:6', 'VD3'),
+    ]
+    for xv, ka, yv, desc, t1, t2, vd in valves:
+        c.dot(xv, 138, '2_CTRL_24V')
+        c.line(xv, 138, xv, 124, '2_CTRL_24V')
+        c.contact_v(xv, 118, nc=False, kind='NO', tag=ka, pin1='13', pin2='14')
+        c.line(xv, 112, xv, 104, '2_CTRL_24V')
+        c.terminal(xv, 104, t1, lx=-2.2, align='R')
+        c.line(xv, 103, xv, 87, '2_CTRL_24V')
+        c.valve_v(xv, 80, tag=yv, desc=desc)
+        c.line(xv, 73, xv, 64, '2_CTRL_24V')
+        c.terminal(xv, 64, t2, lx=-2.2, align='R')
+        c.line(xv, 63, xv, 56, '2_CTRL_24V')
+        c.dot(xv, 56, '2_CTRL_24V')
+        c.freewheel_diode(xv, 95, 68, tag=vd)
+
+    c.text(38, 22, '设计亮点：1) 水泵支路在 PLC 死机时仍受 FR1(95-96) 与 SB3(21-22) 双重硬件直断；'
+                   '2) 全部电磁阀(0.75A)经中间继电器隔离并在阀端并联 1N4007 续流二极管。', h=2.4)
+    return c.save('04_PLC_DO_Wiring')
+
+
+# =====================================================================
+# 图纸 5: 模拟量输入 (AI) 接线原理图
+# =====================================================================
+def draw_page5():
+    c = Canvas(5, '模拟量输入 (AI) 接线原理图', 'EPLAN-05')
+
+    # 电源母线
+    c.line(35, 272, 395, 272, '2_CTRL_24V', lw=0.45)
+    c.text(37, 275, '+24V_C (来自 EPLAN-02 FU1)', h=2.4, color='#1565C0', bold=True)
+    c.line(35, 258, 395, 258, '2_CTRL_24V', lw=0.45)
+    c.text(37, 261, '0V (直流负极)', h=2.4, color='#1565C0', bold=True)
+
+    # -------- 左侧：CPU 板载 AI0 (0-10V 压力变送器 BP1) --------
+    c.rect(38, 86, 108, 48, '3_PLC_BOX', lw=0.45, fill='#F9FBFD')
+    c.text(92, 124, '-K1 板载模拟量输入', h=2.9, align='C', bold=True)
+    c.text(92, 115, 'CPU 1214C 内置 2AI (0-10V, 10bit)', h=2.2, align='C')
+    c.text(92, 106, 'AI0 = %IW64 (AI_Pressure)', h=2.3, align='C', color='#1565C0', bold=True)
+    c.text(92, 97, 'AI1 闲置短接 2M 防悬空干扰', h=2.1, align='C', color='#666666')
+
+    # 引脚 AI0(x=62), 2M(x=92), AI1(x=122)
+    for x, lb in [(62, 'AI0'), (92, '2M'), (122, 'AI1')]:
+        c.circle(x, 134, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+        c.text(x, 129, lb, h=2.1, align='C', bold=True)
+
+    # AI1 短接至 2M
+    c.line(122, 135, 122, 146, '2_CTRL_24V')
+    c.line(122, 146, 92, 146, '2_CTRL_24V')
+    c.dot(92, 146, '2_CTRL_24V')
+
+    # 端子 X3:1, 2, 3
+    c.line(62, 135, 62, 178, '2_CTRL_24V')
+    c.line(92, 135, 92, 178, '2_CTRL_24V')
+    c.terminal(62, 168, 'X3:2', lx=-2.2, align='R')
+    c.terminal(92, 168, 'X3:3', lx=2.2, align='L')
+
+    # 三线制压力变送器 BP1 框 (y=198..232)
+    c.rect(46, 198, 72, 34, '4_SYMBOLS', lw=0.40, fill='#FFFFFF')
+    c.text(82, 223, 'BP1 压力变送器', h=2.7, align='C', bold=True)
+    c.text(82, 214, '0~1.0 MPa / 0-10V 三线制', h=2.1, align='C')
+    c.text(82, 205, 'V+    Vo    GND', h=2.1, align='C', color='#1565C0')
+
+    # V+ 接 +24V_C (x=54)
+    c.line(54, 232, 54, 272, '2_CTRL_24V')
+    c.terminal(54, 242, 'X3:1', lx=-2.2, align='R')
+    c.dot(54, 272, '2_CTRL_24V')
+    # Vo -> AI0 (x=62), GND -> 2M & 0V (x=92)
+    c.line(62, 198, 62, 178, '2_CTRL_24V')
+    c.line(92, 198, 92, 178, '2_CTRL_24V')
+    c.line(92, 232, 92, 258, '2_CTRL_24V')
+    c.dot(92, 258, '2_CTRL_24V')
+
+    # 屏蔽环单端接地
+    c.shield_ring(56, 98, 182, pe_x=136)
+    c.line(136, 182, 136, 70, '7_PE', dashed=True)
+
+    # -------- 右侧：SM1231 AI4 (-K2) --------
+    c.rect(168, 86, 224, 48, '3_PLC_BOX', lw=0.48, fill='#F9FBFD')
+    c.text(280, 124, '-K2 : 西门子 SM1231 AI 4×13bit (6ES7 231-4HD32-0XB0)', h=3.0, align='C', bold=True)
+    c.text(280, 115, '2号槽扩展模块；TIA 组态：电流 4-20mA，启用断路诊断', h=2.2, align='C')
+    c.text(280, 106, '默认输入地址 %IW96 ~ %IW102 (0~27648；<3.6mA 或 <100 判故障)', h=2.2, align='C', color='#1565C0')
+    c.text(280, 96, '【实验室无此模块预案】TIA硬件删除2号槽，SCL默认 Sim_Mode=TRUE 直接仿真演示', h=2.1, align='C', color='#2E7D32', bold=True)
+
+    # SM1231 供电 L+ / M / PE
+    for x, lb, mode in [(178, 'L+', '24V'), (192, 'M', '0V'), (206, 'PE', 'PE')]:
+        c.circle(x, 134, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+        c.text(x, 129, lb, h=2.0, align='C', bold=True)
+        if mode == '24V':
+            c.line(x, 135, x, 272, '2_CTRL_24V')
+            c.dot(x, 272, '2_CTRL_24V')
+        elif mode == '0V':
+            c.line(x, 135, x, 258, '2_CTRL_24V')
+            c.dot(x, 258, '2_CTRL_24V')
+        else:
+            c.line(x, 86, x, 70, '7_PE', dashed=True)
+            c.dot(x, 70, '7_PE')
+            c.line(x, 135, x, 135, '7_PE')
+
+    # 4 路两线制 4-20mA 变送器
+    chans = [
+        (228, '0+', '0-', '%IW96',  'BM1', '1区湿度', '0~100%RH', 'X3:4',  'X3:5'),
+        (274, '1+', '1-', '%IW98',  'BM2', '2区湿度', '0~100%RH', 'X3:6',  'X3:7'),
+        (320, '2+', '2-', '%IW100', 'BM3', '3区湿度', '0~100%RH', 'X3:8',  'X3:9'),
+        (366, '3+', '3-', '%IW102', 'BT1', '环境温度','-20~80℃', 'X3:10', 'X3:11'),
+    ]
+    for xc, pp, pn, addr, tag, name, rng, t1, t2 in chans:
+        xp, xn = xc - 7, xc + 7
+        # 通道引脚
+        c.circle(xp, 134, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+        c.circle(xn, 134, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+        c.text(xp, 129, pp, h=1.9, align='C', bold=True)
+        c.text(xn, 129, pn, h=1.9, align='C', bold=True)
+        c.text(xc, 138, addr, h=1.9, align='C', color='#1565C0')
+
+        # 两线制环路: +24V_C -> 传感器(+) -> 传感器(-) -> 通道(+) -> 内部采样电阻 -> 通道(-) -> 0V
+        c.line(xp, 272, xp, 232, '2_CTRL_24V')
+        c.dot(xp, 272, '2_CTRL_24V')
+        c.line(xp, 198, xp, 135, '2_CTRL_24V')
+        c.line(xn, 135, xn, 152, '2_CTRL_24V')
+        c.line(xn, 152, xc + 18, 152, '2_CTRL_24V')
+        c.line(xc + 18, 152, xc + 18, 258, '2_CTRL_24V')
+        c.dot(xc + 18, 258, '2_CTRL_24V')
+
+        # 端子
+        c.terminal(xp, 244, t1, lx=-1.8, align='R')
+        c.terminal(xp, 168, t2, lx=-1.8, align='R')
+
+        # 变送器小方框
+        c.rect(xc - 15, 198, 30, 34, '4_SYMBOLS', lw=0.38, fill='#FFFFFF')
+        c.text(xc, 224, tag, h=2.6, align='C', bold=True)
+        c.text(xc, 215, name, h=2.0, align='C')
+        c.text(xc, 206, rng, h=1.8, align='C')
+        c.text(xp, 234.5, '+', h=2.2, align='C', color='#C62828', bold=True)
+        c.text(xp, 194.5, '-', h=2.2, align='C', color='#1565C0', bold=True)
+
+        c.shield_ring(xp - 3, xp + 3, 182, pe_x=390)
+
+    # 底部柜内 PE 铜排汇流
+    c.line(136, 70, 390, 70, '7_PE', lw=0.50, dashed=True)
+    c.line(390, 182, 390, 70, '7_PE', dashed=True)
+    c.ground(260, 70)
+    c.text(266, 65, 'RVVP 屏蔽电缆屏蔽层仅在控制柜内 PE 铜排单端接地（严禁两端接地形成地环路）', h=2.3, color='#2E7D32', bold=True)
+
+    return c.save('05_PLC_AI_Wiring')
+
+
+# =====================================================================
+# 图纸 6: 控制柜盘面与柜内元件布置图
+# =====================================================================
+def draw_page6():
+    c = Canvas(6, '控制柜盘面与柜内元件布置图', 'EPLAN-06')
+
+    # -------- 左侧：柜门盘面布置图 (600x500mm 按 0.35 缩放 -> 210x175? 用0.26缩放 -> 156x130) --------
+    s = 0.27
+    dx, dy = 42, 82  # 左下角
+    dw, dh = 600 * s, 500 * s  # 162 x 135
+    c.text(dx + dw / 2, dy + dh + 16, '一、控制柜柜门面板布置图 (IP54 防尘防水柜 600×500×200mm)', h=3.0, align='C', bold=True)
+    c.rect(dx, dy, dw, dh, '3_PLC_BOX', lw=0.55, fill='#F5F7F9')
+    c.rect(dx + 4, dy + 4, dw - 8, dh - 8, '0_GRID', lw=0.25)
+
+    # 门锁与铰链示意
+    c.rect(dx + dw - 10, dy + dh / 2 - 6, 4, 12, '4_SYMBOLS', fill='#CFD8DC')
+    c.text(dx + dw / 2, dy + dh - 14, '花园自动浇灌控制柜', h=3.0, align='C', bold=True)
+
+    # 第一排指示与蜂鸣 (y_rel = 370mm)
+    panel_row1 = [
+        (150, 360, 'HL1', '运行指示(绿)', '#2E7D32'),
+        (300, 360, 'HL2', '故障指示(红)', '#C62828'),
+        (450, 360, 'HA1', '报警蜂鸣器',   '#F57C00'),
+    ]
+    for rx, ry, tag, desc, col in panel_row1:
+        cx, cy = dx + rx * s, dy + ry * s
+        c.circle(cx, cy, 4.5, '4_SYMBOLS', fill=col)
+        c.text(cx, cy - 8, f'{tag} {desc}', h=2.1, align='C', bold=True)
+
+    # 第二排操作按钮 (y_rel = 220mm)
+    panel_row2 = [
+        (120, 220, 'SB1', '启动(绿)',     '#43A047'),
+        (240, 220, 'SB2', '停止(红)',     '#E53935'),
+        (360, 220, 'SA1', '手/自动旋钮',  '#37474F'),
+        (480, 220, 'SB4', '故障复位(蓝)', '#1E88E5'),
+    ]
+    for rx, ry, tag, desc, col in panel_row2:
+        cx, cy = dx + rx * s, dy + ry * s
+        c.circle(cx, cy, 4.5, '4_SYMBOLS', fill=col)
+        if tag == 'SA1':
+            c.line(cx - 2.5, cy - 2.5, cx + 2.5, cy + 2.5, '0_FRAME', lw=0.6)
+        c.text(cx, cy - 8, f'{tag} {desc}', h=2.1, align='C', bold=True)
+
+    # 第三排急停蘑菇头 (底部居中避开误触)
+    ex, ey = dx + 300 * s, dy + 95 * s
+    c.circle(ex, ey, 8.0, '4_SYMBOLS', fill='#FDD835')  # 黄色急停底牌
+    c.circle(ex, ey, 5.2, '1_POWER_AC', fill='#D32F2F')
+    c.text(ex, ey - 11.5, 'SB3 急停开关 (双常闭 2NC, 拍下自锁)', h=2.2, align='C', bold=True, color='#C62828')
+
+    # 尺寸标注
+    c.line(dx, dy - 8, dx + dw, dy - 8, '0_GRID')
+    c.text(dx + dw / 2, dy - 13, '宽 W = 600 mm', h=2.4, align='C')
+    c.line(dx - 8, dy, dx - 8, dy + dh, '0_GRID')
+    c.text(dx - 11, dy + dh / 2, '高 H = 500 mm', h=2.4, align='C', rot=90)
+
+    # -------- 右侧：柜内安装板元件布置图 --------
+    ix, iy = 232, 82
+    iw, ih = 162, 135
+    c.text(ix + iw / 2, iy + ih + 16, '二、柜内安装底板布局图 (三层导轨 + 线槽 + PE铜排)', h=3.0, align='C', bold=True)
+    c.rect(ix, iy, iw, ih, '3_PLC_BOX', lw=0.55, fill='#FAFAFA')
+
+    # 线槽 (水平 4 条)
+    for yd in (iy + ih - 9, iy + ih - 48, iy + ih - 88, iy + 14):
+        c.rect(ix + 4, yd, iw - 8, 6, '0_GRID', dashed=True, fill='#ECEFF1')
+
+    # 第 1 排导轨: PLC + SM1231 + U1电源
+    r1y = iy + ih - 40
+    c.line(ix + 8, r1y + 13, ix + iw - 8, r1y + 13, '0_GRID', lw=0.6)
+    comps_r1 = [
+        (ix + 12, 42, 26, '-K1 CPU 1214C', 'DC/DC/DC', '#E3F2FD'),
+        (ix + 56, 22, 26, '-K2 SM1231',    'AI4(2槽)', '#E8F5E9'),
+        (ix + 104, 44, 26, 'U1 开关电源',  'NDR-120-24', '#FFF3E0'),
+    ]
+    for cx, cw, ch, t1, t2, fl in comps_r1:
+        c.rect(cx, r1y, cw, ch, '3_PLC_BOX', lw=0.38, fill=fl)
+        c.text(cx + cw / 2, r1y + 15, t1, h=2.1, align='C', bold=True)
+        c.text(cx + cw / 2, r1y + 7, t2, h=1.8, align='C')
+
+    # 第 2 排导轨: 断路器组 + 熔断器 + 中间继电器
+    r2y = iy + ih - 80
+    c.line(ix + 8, r2y + 12, ix + iw - 8, r2y + 12, '0_GRID', lw=0.6)
+    comps_r2 = [
+        (ix + 10, 18, 24, 'QF0', '漏保C16', '#FFEBEE'),
+        (ix + 30, 16, 24, 'QF1', '动力D10', '#FFEBEE'),
+        (ix + 48, 16, 24, 'QF2', '控制C6',  '#FFEBEE'),
+        (ix + 68, 18, 24, 'FU1/2', '3A/6A', '#FFFDE7'),
+        (ix + 92, 14, 24, 'KA1', '泵',      '#E3F2FD'),
+        (ix + 108, 14, 24, 'KA2', '阀1',    '#E3F2FD'),
+        (ix + 124, 14, 24, 'KA3', '阀2',    '#E3F2FD'),
+        (ix + 140, 14, 24, 'KA4', '阀3',    '#E3F2FD'),
+    ]
+    for cx, cw, ch, t1, t2, fl in comps_r2:
+        c.rect(cx, r2y, cw, ch, '4_SYMBOLS', lw=0.32, fill=fl)
+        c.text(cx + cw / 2, r2y + 14, t1, h=2.0, align='C', bold=True)
+        c.text(cx + cw / 2, r2y + 6, t2, h=1.6, align='C')
+
+    # 第 3 排导轨: 接触器热继 + 端子排 X0~X3
+    r3y = iy + 24
+    c.line(ix + 8, r3y + 11, ix + iw - 8, r3y + 11, '0_GRID', lw=0.6)
+    c.rect(ix + 10, r3y, 34, 24, '1_POWER_AC', lw=0.38, fill='#FFEBEE')
+    c.text(ix + 27, r3y + 15, 'KM1 + FR1', h=2.2, align='C', bold=True)
+    c.text(ix + 27, r3y + 6, '接触器+热继(5.5A)', h=1.6, align='C')
+
+    terms = [
+        (ix + 54, 22, 'X0 (强电)'),
+        (ix + 78, 22, 'X1 (DI)'),
+        (ix + 102, 22, 'X2 (阀DO)'),
+        (ix + 126, 28, 'X3 (模拟量)'),
+    ]
+    for tx, tw, lb in terms:
+        c.rect(tx, r3y + 3, tw, 18, '4_SYMBOLS', lw=0.32, fill='#FFFFFF')
+        c.text(tx + tw / 2, r3y + 12, lb, h=1.8, align='C', bold=True)
+
+    # 底部 PE 接地铜排
+    c.rect(ix + 14, iy + 5, iw - 28, 6, '7_PE', lw=0.45, fill='#E8F5E9')
+    c.text(ix + iw / 2, iy + 8, 'PE 保护接地铜排 (含门板跨接 + 模拟量屏蔽层单端接地)', h=1.9, align='C', color='#2E7D32', bold=True)
+
+    c.text(38, 24, '布线隔离原则：左强电(AC220V进线、QF0/QF1、KM1/FR1)、右弱电(PLC、SM1231、AI端子)，'
+                   '柜底预留防水葛兰头(PG)进出线孔。', h=2.4)
+    return c.save('06_Cabinet_Layout')
+
+
+# =====================================================================
+# 生成总览 HTML + EPLAN BOM/端子排 CSV
+# =====================================================================
+def generate_html_and_csvs(svgs):
+    # 1. HTML (横向 A3 打印即可输出高清 PDF)
+    html_parts = [
+        '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">',
+        '<title>基于PLC和组态王的花园浇灌控制系统 - 电气原理图全集 (A3)</title>',
+        '<style>'
+        '@page { size: A3 landscape; margin: 0; }'
+        'body { margin: 0; padding: 16px; background: #e8ecef; font-family: "Microsoft YaHei", sans-serif; }'
+        '.bar { max-width: 1200px; margin: 0 auto 14px; background: #fff; padding: 12px 18px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.1); display:flex; justify-content:space-between; align-items:center; }'
+        '.btn { background:#1565c0; color:#fff; border:none; padding:8px 16px; border-radius:4px; cursor:pointer; font-size:14px; }'
+        '.sheet { background:#fff; margin: 0 auto 18px; box-shadow: 0 4px 12px rgba(0,0,0,.15); width: 420mm; height: 297mm; page-break-after: always; }'
+        '.sheet svg { width: 100%; height: 100%; display: block; }'
+        '@media print { body { padding:0; background:#fff; } .bar { display:none; } .sheet { margin:0; box-shadow:none; } }'
+        '</style></head><body>',
+        '<div class="bar"><div><b>花园浇灌控制系统 — 全套 A3 电气原理图 (6张)</b> &nbsp;|&nbsp; '
+        '点右侧按钮在打印窗口选“另存为 PDF”，纸张选 <b>A3 横向</b>、边距选 <b>无</b></div>'
+        '<button class="btn" onclick="window.print()">打印 / 导出 A3 PDF</button></div>'
+    ]
+    for sp in svgs:
+        with open(sp, 'r', encoding='utf-8') as f:
+            txt = f.read()
+        idx = txt.find('<svg')
+        html_parts.append(f'<div class="sheet">{txt[idx:]}</div>')
+    html_parts.append('</body></html>')
+    html_path = os.path.join(OUT_DIR, '电气原理图总览_可打印PDF.html')
+    with open(html_path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(html_parts))
+
+    # 2. EPLAN_Parts_BOM.csv (UTF-8 BOM 方便 Excel 和 EPLAN 部件导入)
+    bom_rows = [
+        ['设备代号', '名称', '制造商', '型号/订货号', '技术参数', '数量', '单位', '所在图纸'],
+        ['-K1', 'PLC CPU本体', 'SIEMENS', '6ES7 214-1AG40-0XB0', 'CPU 1214C DC/DC/DC, 14DI/10DO/2AI', '1', '台', 'EPLAN-03/04/05'],
+        ['-K2', '模拟量输入模块', 'SIEMENS', '6ES7 231-4HD32-0XB0', 'SM1231 AI 4x13bit', '1', '块', 'EPLAN-05'],
+        ['U1', '导轨开关电源', 'MEAN WELL', 'NDR-120-24', 'AC220V转DC24V 5A 120W', '1', '台', 'EPLAN-02'],
+        ['QF0', '漏电保护断路器', 'CHINT正泰', 'NXBLE-32 2P C16 30mA', 'AC230V 16A 30mA', '1', '台', 'EPLAN-02'],
+        ['QF1', '动力微型断路器', 'CHINT正泰', 'NXB-63 2P D10', 'D型脱扣 10A 保护水泵', '1', '台', 'EPLAN-02'],
+        ['QF2', '控制微型断路器', 'CHINT正泰', 'NXB-63 2P C6', 'C型 6A 保护开关电源', '1', '台', 'EPLAN-02'],
+        ['FU1', '直流逻辑熔断器', 'CHINT正泰', 'RT28N-32X 3A', 'DC24V 3A (+24V_C)', '1', '套', 'EPLAN-02'],
+        ['FU2', '直流功率熔断器', 'CHINT正泰', 'RT28N-32X 6A', 'DC24V 6A (+24V_P)', '1', '套', 'EPLAN-02'],
+        ['KM1', '直流线圈交流接触器', 'CHINT正泰', 'NC1-1210Z DC24V', 'AC-3 12A 线圈DC24V 1NO', '1', '台', 'EPLAN-02/04'],
+        ['FR1', '热过载继电器', 'CHINT正泰', 'NR2-25 4-6A', '整定5.5A 1NO+1NC', '1', '台', 'EPLAN-02/03'],
+        ['KA1~KA4', '中间继电器', 'CHINT正泰', 'JZX-22F(D)/2Z DC24V', '2组转换触点 含底座', '4', '套', 'EPLAN-04'],
+        ['VD0~VD3', '续流二极管', '通用', '1N4007', '1000V 1A 线圈反峰吸收', '4', '只', 'EPLAN-04'],
+        ['SB1,SB4', '常开按钮', 'CHINT正泰', 'NP2-EA31', '1NO 启动(绿)/复位(蓝)', '2', '只', 'EPLAN-03/06'],
+        ['SB2', '常闭停止按钮', 'CHINT正泰', 'NP2-EA42', '1NC 红', '1', '只', 'EPLAN-03/06'],
+        ['SB3', '急停按钮(双常闭)', 'CHINT正泰', 'NP2-BS542+2NC', '蘑菇头自锁 2NC', '1', '只', 'EPLAN-03/04/06'],
+        ['SA1', '选择开关', 'CHINT正泰', 'NP2-ED21', '两档自锁 1NO', '1', '只', 'EPLAN-03/06'],
+        ['HL1~2,HA1', '指示灯与蜂鸣器', 'CHINT正泰', 'AD16-22DS/SM DC24V', '绿灯/红灯/蜂鸣器', '3', '只', 'EPLAN-04/06'],
+        ['BM1~BM3', '土壤湿度变送器', '通用FDR', 'RS-WS-I20-TR', '0-100%RH 4-20mA IP68', '3', '支', 'EPLAN-05'],
+        ['BT1', '环境温度变送器', '通用PT100', 'SBWZ-PT100', '-20~80℃ 4-20mA', '1', '支', 'EPLAN-05'],
+        ['BP1', '管道压力变送器', '通用', '0-1.0MPa 0-10V', '三线制 24VDC供电', '1', '支', 'EPLAN-05'],
+        ['BR1', '雨滴传感器', '通用', '加热型开关量', '无源常开干触点', '1', '套', 'EPLAN-03'],
+        ['SL1', '浮球液位开关', '通用', '不锈钢浮球', '低液位断开(高=1)', '1', '套', 'EPLAN-03'],
+        ['M1', '单相增压水泵', '通用', 'AC220V 0.75kW', '扬程28m 流量2.5m³/h', '1', '台', 'EPLAN-02'],
+        ['YV1~YV3', '水用电磁阀', '通用', '2W-250-25 DC24V', 'DN25 常闭 18W', '3', '台', 'EPLAN-04'],
+    ]
+    with open(os.path.join(OUT_DIR, 'EPLAN_Parts_BOM.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        csv.writer(f).writerows(bom_rows)
+
+    # 3. EPLAN_Terminal_List.csv
+    term_rows = [
+        ['端子排', '端子号', '柜内连接目标', '柜外连接目标', '线号/信号', '线缆规格'],
+        ['X0', 'L', 'QF0(1)', 'AC220V火线进线', 'L', 'BVR 1.5mm²'],
+        ['X0', 'N', 'QF0(3)', 'AC220V零线进线', 'N', 'BVR 1.5mm²'],
+        ['X0', 'PE', 'PE铜排', '进线PE与水泵外壳', 'PE', 'BVR 2.5mm²'],
+        ['X0', '1', 'FR1(2)', '水泵 M1(U1)', 'U1', 'BVR 1.5mm²'],
+        ['X0', '2', 'FR1(4)', '水泵 M1(V1)', 'V1', 'BVR 1.5mm²'],
+        ['X1', '1', '+24V_C', '水箱液位 SL1(1)', '+24V_C', 'RV 0.75mm²'],
+        ['X1', '2', 'CPU %I0.5', '水箱液位 SL1(2)', 'DI05', 'RV 0.75mm²'],
+        ['X1', '3', '+24V_C', '雨滴传感器 BR1(3)', '+24V_C', 'RV 0.75mm²'],
+        ['X1', '4', 'CPU %I0.6', '雨滴传感器 BR1(4)', 'DI06', 'RV 0.75mm²'],
+        ['X2', '1', 'KA2(14)', '1区电磁阀 YV1(+)', 'YV1+', 'RV 0.75mm²'],
+        ['X2', '2', '0V', '1区电磁阀 YV1(-)', '0V', 'RV 0.75mm²'],
+        ['X2', '3', 'KA3(14)', '2区电磁阀 YV2(+)', 'YV2+', 'RV 0.75mm²'],
+        ['X2', '4', '0V', '2区电磁阀 YV2(-)', '0V', 'RV 0.75mm²'],
+        ['X2', '5', 'KA4(14)', '3区电磁阀 YV3(+)', 'YV3+', 'RV 0.75mm²'],
+        ['X2', '6', '0V', '3区电磁阀 YV3(-)', '0V', 'RV 0.75mm²'],
+        ['X3', '1', '+24V_C', '压力变送器 BP1(V+)', '+24V_C', 'RVVP 3x0.75'],
+        ['X3', '2', 'CPU AI0 (%IW64)', '压力变送器 BP1(Vo)', 'AI_P', 'RVVP 3x0.75'],
+        ['X3', '3', 'CPU 2M / 0V', '压力变送器 BP1(GND)', '0V', 'RVVP 3x0.75'],
+        ['X3', '4', '+24V_C', '1区湿度 BM1(+)', '+24V_C', 'RVVP 2x0.75'],
+        ['X3', '5', 'SM1231 0+(%IW96)', '1区湿度 BM1(-)', 'AI_M1', 'RVVP 2x0.75'],
+        ['X3', '6', '+24V_C', '2区湿度 BM2(+)', '+24V_C', 'RVVP 2x0.75'],
+        ['X3', '7', 'SM1231 1+(%IW98)', '2区湿度 BM2(-)', 'AI_M2', 'RVVP 2x0.75'],
+        ['X3', '8', '+24V_C', '3区湿度 BM3(+)', '+24V_C', 'RVVP 2x0.75'],
+        ['X3', '9', 'SM1231 2+(%IW100)', '3区湿度 BM3(-)', 'AI_M3', 'RVVP 2x0.75'],
+        ['X3', '10', '+24V_C', '温度变送器 BT1(+)', '+24V_C', 'RVVP 2x0.75'],
+        ['X3', '11', 'SM1231 3+(%IW102)', '温度变送器 BT1(-)', 'AI_T', 'RVVP 2x0.75'],
+    ]
+    with open(os.path.join(OUT_DIR, 'EPLAN_Terminal_List.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        csv.writer(f).writerows(term_rows)
+    return html_path
+
+
+def main():
+    results = [draw_page1(), draw_page2(), draw_page3(), draw_page4(), draw_page5(), draw_page6()]
+    dxfs = [r[0] for r in results]
+    svgs = [r[1] for r in results]
+    html_path = generate_html_and_csvs(svgs)
+    print(f"生成完成：{len(dxfs)} 个 DXF，{len(svgs)} 个 SVG，以及 {os.path.basename(html_path)}")
+
+
+if __name__ == '__main__':
+    main()
