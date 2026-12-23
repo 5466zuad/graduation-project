@@ -25,20 +25,20 @@
 <line x1="366.25" y1="292.00" x2="366.25" y2="295.50" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
 <text x="49.38" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">1</text>
 <text x="49.38" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">1</text>
-<text x="98.12" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">2</text>
-<text x="98.12" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">2</text>
+<text x="98.13" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">2</text>
+<text x="98.13" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">2</text>
 <text x="146.88" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">3</text>
 <text x="146.88" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">3</text>
-<text x="195.62" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">4</text>
-<text x="195.62" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">4</text>
+<text x="195.63" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">4</text>
+<text x="195.63" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">4</text>
 <text x="244.38" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">5</text>
 <text x="244.38" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">5</text>
-<text x="293.12" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">6</text>
-<text x="293.12" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">6</text>
+<text x="293.13" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">6</text>
+<text x="293.13" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">6</text>
 <text x="341.88" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">7</text>
 <text x="341.88" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">7</text>
-<text x="390.62" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">8</text>
-<text x="390.62" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">8</text>
+<text x="390.63" y="3.50" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">8</text>
+<text x="390.63" y="294.00" font-size="2.60" fill="#777777" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">8</text>
 <line x1="21.00" y1="52.83" x2="25.00" y2="52.83" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
 <line x1="415.00" y1="52.83" x2="418.50" y2="52.83" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
 <line x1="21.00" y1="100.67" x2="25.00" y2="100.67" stroke="#777777" stroke-width="0.20" stroke-linecap="round"/>
@@ -191,8 +191,8 @@
 <text x="132.50" y="195.00" font-size="2.48" fill="#00838F" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:1</text>
 <circle cx="160.00" cy="195.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="162.50" y="195.00" font-size="2.48" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:2</text>
-<text x="133.00" y="201.00" font-size="2.48" fill="#00838F" text-anchor="end" font-family="Microsoft YaHei, SimHei, sans-serif">U1</text>
-<text x="162.00" y="201.00" font-size="2.48" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">V1</text>
+<text x="133.00" y="201.00" font-size="2.48" fill="#00838F" text-anchor="end" font-family="Microsoft YaHei, SimHei, sans-serif">U11</text>
+<text x="162.00" y="201.00" font-size="2.48" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">V11</text>
 <line x1="135.00" y1="202.00" x2="141.50" y2="211.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
 <line x1="160.00" y1="202.00" x2="153.50" y2="211.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
 <circle cx="147.50" cy="219.00" r="11.00" fill="#FFFFFF" stroke="#111111" stroke-width="0.45"/>
@@ -256,22 +256,22 @@
 <line x1="239.80" y1="201.00" x2="236.20" y2="201.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="236.20" y1="201.00" x2="236.20" y2="209.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <text x="240.80" y="203.50" font-size="2.83" fill="#111111" text-anchor="start" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">FU1</text>
-<text x="240.80" y="206.80" font-size="2.24" fill="#111111" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">RT28N 3A (控制逻辑)</text>
+<text x="240.80" y="206.80" font-size="2.24" fill="#111111" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">RT28N 3A (逻辑/硬联锁)</text>
 <line x1="238.00" y1="191.00" x2="238.00" y2="199.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="238.00" y1="211.00" x2="238.00" y2="221.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="238.00" y1="221.00" x2="385.00" y2="221.00" stroke="#1565C0" stroke-width="0.45" stroke-linecap="round"/>
-<text x="382.00" y="218.50" font-size="2.71" fill="#1565C0" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">+24V_C (去 EPLAN-03/04/05 PLC及传感)</text>
+<text x="382.00" y="218.50" font-size="2.71" fill="#1565C0" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">+24V_C (去 EPLAN-03/04/05 PLC/传感/联锁)</text>
 <line x1="278.00" y1="199.00" x2="278.00" y2="211.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="276.20" y1="209.00" x2="279.80" y2="209.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="279.80" y1="209.00" x2="279.80" y2="201.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="279.80" y1="201.00" x2="276.20" y2="201.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="276.20" y1="201.00" x2="276.20" y2="209.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <text x="280.80" y="203.50" font-size="2.83" fill="#111111" text-anchor="start" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">FU2</text>
-<text x="280.80" y="206.80" font-size="2.24" fill="#111111" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">RT28N 6A (执行负载)</text>
+<text x="280.80" y="206.80" font-size="2.24" fill="#111111" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">RT28N 6A (阀功率回路)</text>
 <line x1="278.00" y1="191.00" x2="278.00" y2="199.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="278.00" y1="211.00" x2="278.00" y2="231.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="278.00" y1="231.00" x2="385.00" y2="231.00" stroke="#1565C0" stroke-width="0.45" stroke-linecap="round"/>
-<text x="382.00" y="228.50" font-size="2.71" fill="#1565C0" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">+24V_P (去 EPLAN-04 继电器与电磁阀)</text>
+<text x="382.00" y="228.50" font-size="2.71" fill="#1565C0" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">+24V_P (去 EPLAN-04 DO与户外电磁阀)</text>
 <line x1="298.00" y1="179.00" x2="298.00" y2="241.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="298.00" y1="241.00" x2="385.00" y2="241.00" stroke="#1565C0" stroke-width="0.45" stroke-linecap="round"/>
 <text x="382.00" y="238.50" font-size="2.71" fill="#1565C0" text-anchor="end" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">0V (直流公共负极, 去 EPLAN-03/04/05)</text>

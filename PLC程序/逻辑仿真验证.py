@@ -67,12 +67,15 @@ class ModeCtrl:
 class ZoneCtrl:
     def __init__(s):
         s.tick = TON()
+        s.pulse = False
         s.cnt, s.rest = 0, [0, 0, 0]
         s.req, s.active, s.round, s.remain = [False] * 3, 0, False, 0
 
     def __call__(s, enable, timer_mode, round_start, rain, temp, t_high, t_comp,
                  moist, low, high, bad, max_t, rest_s=1800):
-        pulse = s.tick(not s.tick.q, 1.0)
+        s.tick(not s.pulse, 1.0)
+        s.pulse = s.tick.q
+        pulse = s.pulse
         if pulse:
             s.rest = [r - 1 if r > 0 else 0 for r in s.rest]
         if not enable or rain:
@@ -120,17 +123,54 @@ class ZoneCtrl:
         s.remain = max_t - s.cnt if s.active else 0
 
 
+class TOF:
+    def __init__(s):
+        s.et, s.q, s.prev = 0.0, False, False
+
+    def __call__(s, IN, PT):
+        if IN:
+            s.et, s.q = 0.0, True
+        else:
+            if s.prev:
+                s.et = 0.0
+            if s.q:
+                s.et = min(s.et + DT, PT)
+                if s.et >= PT - 1e-9:
+                    s.q = False
+        s.prev = IN
+        return s.q
+
+
 class OutputCtrl:
     def __init__(s):
         s.state = s.last = s.cur = s.new = 0
-        s.tStep, s.tOff = TON(), TON()
+        s.tStep, s.tOff, s.tManDelay, s.tManHold = TON(), TON(), TON(), TOF()
+        s.hold_v = [False] * 3
         s.ever, s.pump, s.valve = False, False, [False] * 3
 
-    def __call__(s, auto_en, fault, active, vdelay=2.0, minoff=60.0):
+    def __call__(s, auto_en, fault, active, manual_mode=False, man_pump=False, man_v=(False, False, False),
+                 vdelay=2.0, minoff=60.0):
         s.tStep(s.state == s.last, vdelay)
         s.last = s.state
         s.tOff(not s.pump, minoff)
         off_ok = s.tOff.q or not s.ever
+        if manual_mode:
+            s.state = s.cur = 0
+            any_req = any(man_v) and not fault
+            s.tManDelay(any_req, vdelay)
+            if not s.pump:
+                s.pump = man_pump and s.tManDelay.q and off_ok and not fault
+            else:
+                s.pump = man_pump and any_req
+            if s.pump:
+                s.ever = True
+                s.hold_v = list(man_v)
+            s.tManHold(s.pump, vdelay)
+            s.valve = [(man_v[i] and not fault) or (s.tManHold.q and s.hold_v[i]) for i in range(3)]
+            s.pump = s.pump and not fault
+            return
+        s.tManDelay(False, vdelay)
+        s.tManHold(False, vdelay)
         target = 0 if (fault or not auto_en) else active
         if s.state in (1, 2, 4) and not (1 <= s.cur <= 3):
             s.state = 0
@@ -163,11 +203,14 @@ class OutputCtrl:
             if s.tStep.q:
                 s.valve, s.cur, s.state = [False] * 3, 0, 0
         elif st == 4:
+            s.valve = [False] * 3
             s.pump = True
             s.valve[s.cur - 1] = True
             s.valve[s.new - 1] = True
             if target == 0:
                 s.pump, s.state = False, 3
+            elif target != s.new and target != s.cur:
+                s.new, s.last = target, -1
             elif s.tStep.q:
                 s.valve[s.cur - 1] = False
                 s.cur, s.state = s.new, 2
@@ -177,7 +220,8 @@ class OutputCtrl:
 def run(name, secs, moist0, events=None, max_t=900, low=(35, 35, 35), high=(60, 60, 60),
         timer_mode=False, expect=None):
     io = dict(rain=False, temp=25.0, estop_ok=True, tank_ok=True, stuck=[False] * 3,
-              p_force=None, start=False, stop=False, reset=False, round=False, auto=True)
+              p_force=None, start=False, stop=False, reset=False, round=False, auto=True,
+              man_pump=False, man_v=[False, False, False])
     moist = list(moist0)
     saf, mode, zone, out = Safety(), ModeCtrl(), ZoneCtrl(), OutputCtrl()
     log, viol = [], []
@@ -205,7 +249,8 @@ def run(name, secs, moist0, events=None, max_t=900, low=(35, 35, 35), high=(60, 
         auto_run = running and io['auto'] and not fault
         zone(auto_run, timer_mode, round_start, io['rain'], io['temp'], 32, 5,
              moist, low, high, [False] * 3, max_t)
-        out(auto_run, fault, zone.active)
+        out(auto_run, fault, zone.active, manual_mode=not io['auto'],
+            man_pump=io['man_pump'], man_v=io['man_v'])
         # 对象模型
         for i in range(3):
             if out.pump and out.valve[i] and not io['stuck'][i]:
@@ -215,7 +260,7 @@ def run(name, secs, moist0, events=None, max_t=900, low=(35, 35, 35), high=(60, 
         # ---- 不变量检查 ----
         if out.pump and not any(out.valve):
             viol.append(f"{t:.2f}s 水泵运行但无阀门打开")
-        if sum(out.valve) > 1 and out.state not in (3, 4):
+        if sum(out.valve) > 1 and io['auto'] and out.state not in (3, 4):
             viol.append(f"{t:.2f}s 非换区状态下多个阀门同时打开")
         if out.pump and not prev_pump:
             if pump_started_once and t - pump_off_t < 60 - 0.05:
@@ -301,6 +346,26 @@ def main():
         io['estop_ok'] = not (20 <= t < 25)
     results.append(run("H 急停", 60, (25, 50, 50), ev_estop,
                        expect=lambda seq, m, s, o: (not o.pump and s.alm['estop'], "急停锁存，未复位前不能启动")))
+
+    # I 手动模式联锁（无阀禁启泵、停泵延时2s关阀防水锤、60s最小停机间隔）
+    def ev_manual(t, io):
+        io['auto'] = False
+        if 1 <= t < 5:
+            io['man_pump'] = True
+            io['man_v'] = [False, False, False]
+        elif 5 <= t < 20:
+            io['man_v'] = [True, False, False]
+            io['man_pump'] = t >= 6
+        elif 20 <= t < 40:
+            # 误直接关阀：应立即停泵且阀门延时 2s 关闭
+            io['man_v'] = [False, False, False]
+            io['man_pump'] = False
+        elif 40 <= t < 95:
+            # 停泵未满 60s 再次开阀启泵：必须等到满 60s 才真正启泵
+            io['man_v'] = [True, False, False]
+            io['man_pump'] = True
+    results.append(run("I 手动模式防憋压+防水锤+防频繁启停", 95, (50, 50, 50), ev_manual,
+                       expect=lambda seq, m, s, o: (o.pump and o.valve[0], "满60s停机间隔后水泵安全重启且全程零违规")))
 
     report = ["花园浇灌 PLC 控制逻辑仿真验证报告",
               "说明：Python 按 SCL 程序逻辑等价改写，扫描周期 20ms；"

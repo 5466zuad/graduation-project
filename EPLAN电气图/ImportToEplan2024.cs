@@ -12,13 +12,13 @@ using Eplan.EplApi.Scripting;
 
 public class GardenIrrigationEplanHelper
 {
-    private const string DxfDir = @"E:\AntigravityWorkspace\毕设_PLC组态王花园浇灌\EPLAN电气图";
+    private const string DefaultDxfDir = @"E:\AntigravityWorkspace\毕设_PLC组态王花园浇灌\EPLAN电气图";
 
     [DeclareMenu]
     public void CreateMenu()
     {
         Eplan.EplApi.Gui.Menu oMenu = new Eplan.EplApi.Gui.Menu();
-        uint menuId = oMenu.AddMainMenu("毕设工具", "帮助", "一键批量导入6张花园浇灌DXF", "BatchImportGardenDxf", "从 E:\\AntigravityWorkspace 导入全套电气图", 1);
+        uint menuId = oMenu.AddMainMenu("毕设工具", "帮助", "一键批量导入6张花园浇灌DXF", "BatchImportGardenDxf", "批量导入全套6张花园浇灌A3电气原理图DXF", 1);
     }
 
     [DeclareAction("BatchImportGardenDxf")]
@@ -34,10 +34,18 @@ public class GardenIrrigationEplanHelper
             "06_Cabinet_Layout.dxf"
         };
 
-        if (!Directory.Exists(DxfDir))
+        string dxfDir = DefaultDxfDir;
+        if (!Directory.Exists(dxfDir))
         {
-            MessageBox.Show("未找到目录：" + DxfDir, "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            return;
+            using (FolderBrowserDialog dlg = new FolderBrowserDialog())
+            {
+                dlg.Description = "请选择包含 01~06 DXF 文件的【EPLAN电气图】文件夹：";
+                if (dlg.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+                dxfDir = dlg.SelectedPath;
+            }
         }
 
         CommandLineInterpreter oCLI = new CommandLineInterpreter();
@@ -45,19 +53,21 @@ public class GardenIrrigationEplanHelper
 
         for (int i = 0; i < files.Length; i++)
         {
-            string fullPath = Path.Combine(DxfDir, files[i]);
+            string fullPath = Path.Combine(dxfDir, files[i]);
             if (!File.Exists(fullPath)) continue;
 
+            string pageName = "=" + (i + 1).ToString();
             // 先新建一页空白多线原理图 (页号 1..6)
             ActionCallingContext pageCtx = new ActionCallingContext();
             pageCtx.AddParameter("PAGENAME", (i + 1).ToString());
             pageCtx.AddParameter("PAGETYPE", "1");
             oCLI.Execute("XGedCreatePageAction", pageCtx);
 
-            // 导入对应 DXF 文件 (若当前版本动作参数名不同，请改用手册中的菜单【页 → 导入 → DXF/DWG】)
+            // EPLAN P8 标准 DXF 页面导入参数 TYPE=DXFDWGPAGE
             ActionCallingContext impCtx = new ActionCallingContext();
-            impCtx.AddParameter("TYPE", "DXF");
+            impCtx.AddParameter("TYPE", "DXFDWGPAGE");
             impCtx.AddParameter("FILENAME", fullPath);
+            impCtx.AddParameter("DESTINATIONPAGE", (i + 1).ToString());
             if (oCLI.Execute("import", impCtx))
             {
                 ok++;

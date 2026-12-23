@@ -327,7 +327,7 @@ class Canvas:
         if tag:
             self.text(xc, y - 2.8, tag, h=2.2, align='C', valign='T', bold=True)
 
-    def coil_v(self, x, yc, tag='', desc='', layer='2_CTRL_24V'):
+    def coil_v(self, x, yc, tag='', desc='', layer='2_CTRL_24V', text_side='R'):
         """垂直继电器/接触器线圈：y=yc+6 到 y=yc-6"""
         self.line(x, yc + 6, x, yc + 3.0, layer)
         self.line(x, yc - 3.0, x, yc - 6, layer)
@@ -337,7 +337,10 @@ class Canvas:
         if tag:
             self.text(x, yc, tag, h=2.3, align='C', valign='M', bold=True)
         if desc:
-            self.text(x + 5.0, yc, desc, h=2.0, align='L', valign='M')
+            if text_side == 'L':
+                self.text(x - 5.2, yc, desc, h=2.0, align='R', valign='M')
+            else:
+                self.text(x + 5.0, yc, desc, h=2.0, align='L', valign='M')
 
     def lamp_v(self, x, yc, tag='', desc='', layer='2_CTRL_24V'):
         self.line(x, yc + 6, x, yc + 3.2, layer)
@@ -361,7 +364,7 @@ class Canvas:
         if desc:
             self.text(x + 4.2, yc - 1.5, desc, h=2.0, align='L', valign='M')
 
-    def valve_v(self, x, yc, tag='', desc='', layer='2_CTRL_24V'):
+    def valve_v(self, x, yc, tag='', desc='', layer='2_CTRL_24V', text_side='R'):
         """电磁阀符号：电磁线圈+阀体"""
         self.line(x, yc + 7, x, yc + 3.5, layer)
         self.line(x, yc - 3.5, x, yc - 7, layer)
@@ -370,10 +373,16 @@ class Canvas:
         # 左侧阀体三角形领结
         self.line(x - 4.0, yc, x - 6.5, yc, '8_DASH', dashed=True)
         self.polyline([(x - 9.5, yc + 2.5), (x - 6.5, yc - 2.5), (x - 9.5, yc - 2.5), (x - 6.5, yc + 2.5)], '4_SYMBOLS', closed=True)
-        if tag:
-            self.text(x + 5.0, yc + 1.5, tag, h=2.4, align='L', valign='M', bold=True)
-        if desc:
-            self.text(x + 5.0, yc - 1.5, desc, h=1.9, align='L', valign='M')
+        if text_side == 'L':
+            if tag:
+                self.text(x - 11.0, yc + 1.6, tag, h=2.4, align='R', valign='M', bold=True)
+            if desc:
+                self.text(x - 11.0, yc - 1.6, desc, h=1.9, align='R', valign='M')
+        else:
+            if tag:
+                self.text(x + 5.0, yc + 1.5, tag, h=2.4, align='L', valign='M', bold=True)
+            if desc:
+                self.text(x + 5.0, yc - 1.5, desc, h=1.9, align='L', valign='M')
 
     def freewheel_diode(self, x_coil, y_top, y_bot, tag='', layer='2_CTRL_24V'):
         """在 x_coil 右侧并联反向续流二极管 (阴极接正 y_top, 阳极接负 y_bot)"""
@@ -608,8 +617,8 @@ def draw_page2():
     c.line(mx2, 118, mx2, 95, '1_POWER_AC')
     c.terminal(mx1, 102, 'X0:1', lx=-2.5, align='R')
     c.terminal(mx2, 102, 'X0:2', lx=2.5, align='L')
-    c.text(mx1 - 2, 96, 'U1', h=2.1, layer='6_WIRENO', align='R')
-    c.text(mx2 + 2, 96, 'V1', h=2.1, layer='6_WIRENO', align='L')
+    c.text(mx1 - 2, 96, 'U11', h=2.1, layer='6_WIRENO', align='R')
+    c.text(mx2 + 2, 96, 'V11', h=2.1, layer='6_WIRENO', align='L')
 
     # 单相水泵电机 M1
     mcx, mcy = 147.5, 78
@@ -656,17 +665,17 @@ def draw_page2():
     c.line(258, 106, 278, 106, '2_CTRL_24V')
     c.dot(258, 106, '2_CTRL_24V')
 
-    c.fuse_v(238, 92, 'FU1', 'RT28N 3A (控制逻辑)')
+    c.fuse_v(238, 92, 'FU1', 'RT28N 3A (逻辑/硬联锁)')
     c.line(238, 106, 238, 98, '2_CTRL_24V')
     c.line(238, 86, 238, 76, '2_CTRL_24V')
     c.line(238, 76, 385, 76, '2_CTRL_24V', lw=0.45)
-    c.text(382, 78.5, '+24V_C (去 EPLAN-03/04/05 PLC及传感)', h=2.3, align='R', color='#1565C0', bold=True)
+    c.text(382, 78.5, '+24V_C (去 EPLAN-03/04/05 PLC/传感/联锁)', h=2.3, align='R', color='#1565C0', bold=True)
 
-    c.fuse_v(278, 92, 'FU2', 'RT28N 6A (执行负载)')
+    c.fuse_v(278, 92, 'FU2', 'RT28N 6A (阀功率回路)')
     c.line(278, 106, 278, 98, '2_CTRL_24V')
     c.line(278, 86, 278, 66, '2_CTRL_24V')
     c.line(278, 66, 385, 66, '2_CTRL_24V', lw=0.45)
-    c.text(382, 68.5, '+24V_P (去 EPLAN-04 继电器与电磁阀)', h=2.3, align='R', color='#1565C0', bold=True)
+    c.text(382, 68.5, '+24V_P (去 EPLAN-04 DO与户外电磁阀)', h=2.3, align='R', color='#1565C0', bold=True)
 
     c.line(298, 118, 298, 56, '2_CTRL_24V')
     c.line(298, 56, 385, 56, '2_CTRL_24V', lw=0.45)
@@ -695,24 +704,24 @@ def draw_page3():
     c.text(px0 + pw / 2.0, py0 + 18, '数字量输入单元 (24VDC 源型输入：1M 接 0V，高电平有效；共14点，已用9点，余5点)', h=2.4, align='C')
     c.text(px0 + pw / 2.0, py0 + 9, '以太网口 PROFINET X1 (192.168.0.1) —— 允许 PUT/GET 远程通信', h=2.3, align='C', color='#1565C0')
 
-    # CPU 电源引脚 L+ / M / PE / 1M (左侧)
-    # x=48 L+, x=64 M, x=80 PE, x=96 1M
+    # CPU 电源引脚 L+ (顶边接 +24V_C) / M, PE, 1M (底边接 0V 与 PE)
     pwr_pins = [(48, 'L+', True), (64, 'M', False), (80, 'PE', 'PE'), (96, '1M', False)]
     for x, lbl, kind in pwr_pins:
-        c.circle(x, py0 + ph, 1.0, '3_PLC_BOX', fill='#FFFFFF')
-        c.text(x, py0 + ph - 4.0, lbl, h=2.3, align='C', bold=True)
         if kind is True:
+            c.circle(x, py0 + ph, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+            c.text(x, py0 + ph - 4.0, lbl, h=2.3, align='C', bold=True)
             c.line(x, py0 + ph + 1, x, 270, '2_CTRL_24V')
             c.dot(x, 270, '2_CTRL_24V')
         elif kind is False:
-            c.line(x, py0, x, 56, '2_CTRL_24V')
-            c.line(x, py0 + ph + 1, x, py0 + ph + 8, '2_CTRL_24V')  # 内部示意直接连到底部0V
+            c.circle(x, py0, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+            c.text(x, py0 + 3.5, lbl, h=2.1, align='C', bold=True)
+            c.line(x, py0 - 1, x, 56, '2_CTRL_24V')
             c.dot(x, 56, '2_CTRL_24V')
-            c.text(x, py0 + 3.5, lbl, h=2.1, align='C')
         else:
-            c.line(x, py0, x, 46, '7_PE', dashed=True)
+            c.circle(x, py0, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+            c.text(x, py0 + 3.5, 'PE', h=2.1, align='C', bold=True)
+            c.line(x, py0 - 1, x, 46, '7_PE', dashed=True)
             c.ground(x, 46)
-            c.text(x, py0 + 3.5, 'PE', h=2.1, align='C')
 
     # 9 路 DI 输入列 (x 从 128 起，步距 28)
     di_items = [
@@ -728,9 +737,9 @@ def draw_page3():
     ]
 
     for x, pin_lbl, addr, sym, tag, kind, nc, desc, wno, p1, p2, term in di_items:
-        # 顶母线往下连到开关
+        # 顶母线往下连到开关上引脚 (yc=210 -> 顶点 y=216)
         c.dot(x, 270, '2_CTRL_24V')
-        c.line(x, 270, x, 224, '2_CTRL_24V')
+        c.line(x, 270, x, 216, '2_CTRL_24V')
         if term:
             t1, t2 = term.split(':')[0] + ':' + term.split(':')[1].split('-')[0], term.split(':')[0] + ':' + term.split(':')[1].split('-')[1]
             c.terminal(x, 245, t1, lx=2.0)
@@ -740,11 +749,13 @@ def draw_page3():
         c.line(x, 204, x, py0 + ph + 1, '2_CTRL_24V')
         c.text(x + 1.5, 165, wno, h=2.0, layer='6_WIRENO', align='L')
 
-        # 特殊标注：DI04 引去 EPLAN-04 硬件联锁链
+        # 特殊标注：DI04 采用紧凑中断点旗标引去 EPLAN-04，不横穿相邻导线
         if wno == 'DI04':
-            c.dot(x, 175, '2_CTRL_24V')
-            c.line(x, 175, x + 11, 175, '1_POWER_AC', lw=0.4)
-            c.text(x + 12, 175, '→ 去 EPLAN-04 串接 SB3(21-22) 硬联锁', h=2.0, color='#C62828', align='L', valign='M')
+            c.dot(x, 184, '2_CTRL_24V')
+            c.line(x, 184, x - 6.5, 184, '1_POWER_AC', lw=0.4)
+            c.polyline([(x - 6.5, 185.4), (x - 9.2, 184.0), (x - 6.5, 182.6)], '1_POWER_AC', lw=0.35, closed=True)
+            c.text(x - 10.0, 185.6, '/EPLAN-04', h=1.8, color='#C62828', align='R', valign='M', bold=True)
+            c.text(x - 10.0, 182.2, '硬联锁链', h=1.7, color='#C62828', align='R', valign='M')
 
         # PLC 引脚圆圈及内部注释
         c.circle(x, py0 + ph, 1.0, '3_PLC_BOX', fill='#FFFFFF')
@@ -789,13 +800,13 @@ def draw_page4():
     c.text(38, 164.5, '0V (控制负极)', h=2.3, color='#1565C0', bold=True)
 
     do_items = [
-        (110, '.0', '%Q0.0', 'KM_Pump',  'COIL',   'KA1', '水泵驱动继电器', 'DO00'),
-        (152, '.1', '%Q0.1', 'YV_Zone1', 'COIL',   'KA2', '1区阀继电器',    'DO01'),
-        (194, '.2', '%Q0.2', 'YV_Zone2', 'COIL',   'KA3', '2区阀继电器',    'DO02'),
-        (236, '.3', '%Q0.3', 'YV_Zone3', 'COIL',   'KA4', '3区阀继电器',    'DO03'),
-        (278, '.4', '%Q0.4', 'HL_Run',   'LAMP',   'HL1', '运行绿灯',       'DO04'),
-        (320, '.5', '%Q0.5', 'HL_Fault', 'LAMP',   'HL2', '故障红灯',       'DO05'),
-        (362, '.6', '%Q0.6', 'HA_Alarm', 'BUZZER', 'HA1', '报警蜂鸣器',     'DO06'),
+        (100, '.0', '%Q0.0', 'KM_Pump',  'COIL',   'KA1', '水泵继电器',   'DO00'),
+        (145, '.1', '%Q0.1', 'YV_Zone1', 'COIL',   'KA2', '1区阀继电器',  'DO01'),
+        (190, '.2', '%Q0.2', 'YV_Zone2', 'COIL',   'KA3', '2区阀继电器',  'DO02'),
+        (235, '.3', '%Q0.3', 'YV_Zone3', 'COIL',   'KA4', '3区阀继电器',  'DO03'),
+        (280, '.4', '%Q0.4', 'HL_Run',   'LAMP',   'HL1', '运行绿灯',     'DO04'),
+        (325, '.5', '%Q0.5', 'HL_Fault', 'LAMP',   'HL2', '故障红灯',     'DO05'),
+        (368, '.6', '%Q0.6', 'HA_Alarm', 'BUZZER', 'HA1', '报警蜂鸣器',   'DO06'),
     ]
     for x, pin, addr, sym, kind, tag, desc, wno in do_items:
         c.circle(x, 224, 1.0, '3_PLC_BOX', fill='#FFFFFF')
@@ -823,29 +834,27 @@ def draw_page4():
     c.line(35, 56, 395, 56, '2_CTRL_24V', lw=0.45)
     c.text(37, 58.5, '0V', h=2.3, color='#1565C0', bold=True)
 
-    # 支路 1: 水泵硬件安全联锁链 DI04(来自FR1常闭) -> SB3(21-22 NC) -> KA1(13-14 NO) -> KM1线圈 + VD0
-    c.rect(40, 112, 34, 18, '8_DASH', dashed=True, fill='#FFF5F5')
-    c.text(57, 123, 'DI04 节点', h=2.1, align='C', color='#C62828', bold=True)
-    c.text(57, 116, '经 FR1(95-96)', h=1.9, align='C')
+    # 支路 1: 水泵硬件安全联锁链 DI04(来自EPLAN-03 FR1常闭) -> SB3(21-22 NC) -> KA1(13-14 NO) -> KM1线圈 + VD0
+    c.rect(38, 118, 36, 15, '8_DASH', dashed=True, fill='#FFF5F5')
+    c.text(56, 127.5, 'DI04 (/EPLAN-03)', h=1.9, align='C', color='#C62828', bold=True)
+    c.text(56, 121.5, '经 FR1(95-96)', h=1.8, align='C')
 
-    # SB3 第二组常闭 21-22 水平串接 (x=95..115? 竖直排布更好看)
-    # 改用水平从 DI04 引到 x=92, 竖直过 SB3(21-22), 过 KA1(13-14), 过 KM1 线圈
-    c.line(74, 128, 102, 128, '1_POWER_AC', lw=0.42)
-    c.contact_v(102, 116, nc=True, kind='ESTOP', tag='SB3(2/2)', pin1='21', pin2='22', layer='1_POWER_AC')
-    c.line(102, 128, 102, 122, '1_POWER_AC')
-    c.line(102, 110, 102, 104, '1_POWER_AC')
-    c.contact_v(102, 98, nc=False, kind='NO', tag='KA1', pin1='13', pin2='14', layer='2_CTRL_24V')
-    c.line(102, 92, 102, 84, '2_CTRL_24V')
-    c.coil_v(102, 76, tag='KM1', desc='水泵接触器(DC24V)')
-    c.line(102, 70, 102, 56, '2_CTRL_24V')
-    c.dot(102, 56, '2_CTRL_24V')
-    c.freewheel_diode(102, 86, 65, tag='VD0')
+    c.line(74, 128, 104, 128, '1_POWER_AC', lw=0.42)
+    c.contact_v(104, 116, nc=True, kind='ESTOP', tag='SB3(2/2)', pin1='21', pin2='22', layer='1_POWER_AC')
+    c.line(104, 128, 104, 122, '1_POWER_AC')
+    c.line(104, 110, 104, 104, '1_POWER_AC')
+    c.contact_v(104, 98, nc=False, kind='NO', tag='KA1', pin1='13', pin2='14', layer='2_CTRL_24V')
+    c.line(104, 92, 104, 82, '2_CTRL_24V')
+    c.coil_v(104, 76, tag='KM1', desc='水泵接触器(DC24V)', text_side='L')
+    c.line(104, 70, 104, 56, '2_CTRL_24V')
+    c.dot(104, 56, '2_CTRL_24V')
+    c.freewheel_diode(104, 86, 65, tag='VD0')
 
-    # 支路 2~4: 1~3区电磁阀 YV1~YV3 (x=195, 268, 341)
+    # 支路 2~4: 1~3区电磁阀 YV1~YV3 (文字左置，右侧并联续流二极管，互不重叠)
     valves = [
-        (195, 'KA2', 'YV1', '1区电磁阀(18W)', 'X2:1', 'X2:2', 'VD1'),
-        (268, 'KA3', 'YV2', '2区电磁阀(18W)', 'X2:3', 'X2:4', 'VD2'),
-        (341, 'KA4', 'YV3', '3区电磁阀(18W)', 'X2:5', 'X2:6', 'VD3'),
+        (200, 'KA2', 'YV1', '1区电磁阀(18W)', 'X2:1', 'X2:2', 'VD1'),
+        (276, 'KA3', 'YV2', '2区电磁阀(18W)', 'X2:3', 'X2:4', 'VD2'),
+        (352, 'KA4', 'YV3', '3区电磁阀(18W)', 'X2:5', 'X2:6', 'VD3'),
     ]
     for xv, ka, yv, desc, t1, t2, vd in valves:
         c.dot(xv, 138, '2_CTRL_24V')
@@ -854,7 +863,7 @@ def draw_page4():
         c.line(xv, 112, xv, 104, '2_CTRL_24V')
         c.terminal(xv, 104, t1, lx=-2.2, align='R')
         c.line(xv, 103, xv, 87, '2_CTRL_24V')
-        c.valve_v(xv, 80, tag=yv, desc=desc)
+        c.valve_v(xv, 80, tag=yv, desc=desc, text_side='L')
         c.line(xv, 73, xv, 64, '2_CTRL_24V')
         c.terminal(xv, 64, t2, lx=-2.2, align='R')
         c.line(xv, 63, xv, 56, '2_CTRL_24V')
@@ -928,20 +937,23 @@ def draw_page5():
     c.text(280, 106, '默认输入地址 %IW96 ~ %IW102 (0~27648；<3.6mA 或 <100 判故障)', h=2.2, align='C', color='#1565C0')
     c.text(280, 96, '【实验室无此模块预案】TIA硬件删除2号槽，SCL默认 Sim_Mode=TRUE 直接仿真演示', h=2.1, align='C', color='#2E7D32', bold=True)
 
-    # SM1231 供电 L+ / M / PE
+    # SM1231 供电 L+ / M (顶边) 与 PE (底边接地)
     for x, lb, mode in [(178, 'L+', '24V'), (192, 'M', '0V'), (206, 'PE', 'PE')]:
-        c.circle(x, 134, 1.0, '3_PLC_BOX', fill='#FFFFFF')
-        c.text(x, 129, lb, h=2.0, align='C', bold=True)
         if mode == '24V':
+            c.circle(x, 134, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+            c.text(x, 129, lb, h=2.0, align='C', bold=True)
             c.line(x, 135, x, 272, '2_CTRL_24V')
             c.dot(x, 272, '2_CTRL_24V')
         elif mode == '0V':
+            c.circle(x, 134, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+            c.text(x, 129, lb, h=2.0, align='C', bold=True)
             c.line(x, 135, x, 258, '2_CTRL_24V')
             c.dot(x, 258, '2_CTRL_24V')
         else:
-            c.line(x, 86, x, 70, '7_PE', dashed=True)
+            c.circle(x, 86, 1.0, '3_PLC_BOX', fill='#FFFFFF')
+            c.text(x, 89.5, lb, h=2.0, align='C', bold=True)
+            c.line(x, 85, x, 70, '7_PE', dashed=True)
             c.dot(x, 70, '7_PE')
-            c.line(x, 135, x, 135, '7_PE')
 
     # 4 路两线制 4-20mA 变送器
     chans = [
@@ -980,11 +992,18 @@ def draw_page5():
         c.text(xp, 234.5, '+', h=2.2, align='C', color='#C62828', bold=True)
         c.text(xp, 194.5, '-', h=2.2, align='C', color='#1565C0', bold=True)
 
-        c.shield_ring(xp - 3, xp + 3, 182, pe_x=390)
+        # 屏蔽环引下至 y=160 屏蔽汇流虚线（避免横穿相邻通道信号线）
+        c.shield_ring(xp - 3, xp + 3, 182, pe_x=None)
+        sx = xp + 4.5
+        c.line(sx, 182, sx, 160, '7_PE', dashed=True)
+        c.dot(sx, 160, '7_PE')
 
-    # 底部柜内 PE 铜排汇流
-    c.line(136, 70, 390, 70, '7_PE', lw=0.50, dashed=True)
-    c.line(390, 182, 390, 70, '7_PE', dashed=True)
+    # y=160 屏蔽汇流虚线经模块右侧 x=396 汇入底部柜内 PE 铜排
+    c.line(225.5, 160, 396, 160, '7_PE', dashed=True)
+    c.line(396, 160, 396, 70, '7_PE', dashed=True)
+    c.dot(396, 70, '7_PE')
+    c.dot(136, 70, '7_PE')
+    c.line(136, 70, 396, 70, '7_PE', lw=0.50, dashed=True)
     c.ground(260, 70)
     c.text(266, 65, 'RVVP 屏蔽电缆屏蔽层仅在控制柜内 PE 铜排单端接地（严禁两端接地形成地环路）', h=2.3, color='#2E7D32', bold=True)
 
@@ -1181,8 +1200,8 @@ def generate_html_and_csvs(svgs):
         ['X0', 'L', 'QF0(1)', 'AC220V火线进线', 'L', 'BVR 1.5mm²'],
         ['X0', 'N', 'QF0(3)', 'AC220V零线进线', 'N', 'BVR 1.5mm²'],
         ['X0', 'PE', 'PE铜排', '进线PE与水泵外壳', 'PE', 'BVR 2.5mm²'],
-        ['X0', '1', 'FR1(2)', '水泵 M1(U1)', 'U1', 'BVR 1.5mm²'],
-        ['X0', '2', 'FR1(4)', '水泵 M1(V1)', 'V1', 'BVR 1.5mm²'],
+        ['X0', '1', 'FR1(2)', '水泵 M1(U11)', 'U11', 'BVR 1.5mm²'],
+        ['X0', '2', 'FR1(4)', '水泵 M1(V11)', 'V11', 'BVR 1.5mm²'],
         ['X1', '1', '+24V_C', '水箱液位 SL1(1)', '+24V_C', 'RV 0.75mm²'],
         ['X1', '2', 'CPU %I0.5', '水箱液位 SL1(2)', 'DI05', 'RV 0.75mm²'],
         ['X1', '3', '+24V_C', '雨滴传感器 BR1(3)', '+24V_C', 'RV 0.75mm²'],

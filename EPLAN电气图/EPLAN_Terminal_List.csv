@@ -2,8 +2,8 @@
 X0,L,QF0(1),AC220V火线进线,L,BVR 1.5mm²
 X0,N,QF0(3),AC220V零线进线,N,BVR 1.5mm²
 X0,PE,PE铜排,进线PE与水泵外壳,PE,BVR 2.5mm²
-X0,1,FR1(2),水泵 M1(U1),U1,BVR 1.5mm²
-X0,2,FR1(4),水泵 M1(V1),V1,BVR 1.5mm²
+X0,1,FR1(2),水泵 M1(U11),U11,BVR 1.5mm²
+X0,2,FR1(4),水泵 M1(V11),V11,BVR 1.5mm²
 X1,1,+24V_C,水箱液位 SL1(1),+24V_C,RV 0.75mm²
 X1,2,CPU %I0.5,水箱液位 SL1(2),DI05,RV 0.75mm²
 X1,3,+24V_C,雨滴传感器 BR1(3),+24V_C,RV 0.75mm²
