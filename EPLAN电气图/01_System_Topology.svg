@@ -126,8 +126,8 @@
 <text x="84.00" y="129.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">QF0: NXBLE-32 C16 30mA</text>
 <text x="84.00" y="137.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">QF1: NXB-63 D10 (水泵)</text>
 <text x="84.00" y="145.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">QF2: NXB-63 C6  (电源)</text>
-<text x="84.00" y="153.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">U1: NDR-120-24 (24V 5A)</text>
-<text x="84.00" y="161.00" font-size="2.60" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">FU1(3A)+FU2(6A) 分路保护</text>
+<text x="84.00" y="153.00" font-size="2.71" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">U1: NDR-240-24 (24V 10A)</text>
+<text x="84.00" y="161.00" font-size="2.60" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">FU1(2A)+FU2(3A) 速断分路</text>
 <rect x="140.00" y="111.00" width="130.00" height="56.00" fill="#FFFFFF" stroke="none"/>
 <line x1="140.00" y1="167.00" x2="270.00" y2="167.00" stroke="#1B2631" stroke-width="0.48" stroke-linecap="round"/>
 <line x1="270.00" y1="167.00" x2="270.00" y2="111.00" stroke="#1B2631" stroke-width="0.48" stroke-linecap="round"/>

@@ -1,6 +1,6 @@
 ﻿端子排,端子号,柜内连接目标,柜外连接目标,线号/信号,线缆规格
-X0,L,QF0(1),AC220V火线进线,L,BVR 1.5mm²
-X0,N,QF0(3),AC220V零线进线,N,BVR 1.5mm²
+X0,L,QF0(1),AC220V火线进线,L,BVR 2.5mm²
+X0,N,QF0(3),AC220V零线进线,N,BVR 2.5mm²
 X0,PE,PE铜排,进线PE与水泵外壳,PE,BVR 2.5mm²
 X0,1,FR1(2),水泵 M1(U11),U11,BVR 1.5mm²
 X0,2,FR1(4),水泵 M1(V11),V11,BVR 1.5mm²
