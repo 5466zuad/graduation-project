@@ -13,6 +13,7 @@
 //    FB4  OutputCtrl  执行器顺序控制（先开阀后启泵、换区重叠、先停泵后关阀）
 //    FB5  Statistic   运行时间与浇灌次数统计
 //    FB6  PlantSim    内置对象仿真模型（Sim_Mode=1 时代替传感器，便于演示）
+//    FB7  AI_Filter   5 路模拟量一阶惯性低通数字滤波（抑制水压脉动与工频纹波）
 //    OB100 Startup    启动初始化
 //    OB1   Main       主程序
 // =====================================================================
@@ -174,8 +175,8 @@ END_FUNCTION
 //   停机级故障（锁存，条件消失后按复位才清除）：
 //     bit0 急停  bit1 水泵过载  bit2 水箱缺水  bit3 压力过高
 //     bit4 压力过低(干转)  bit5 水泵启动无反馈
-//   警告（不停机，只屏蔽对应分区或回退默认温度）：
-//     bit6 湿度传感器断线  bit7 温度传感器断线
+//   警告（不停机，只屏蔽对应分区或回退默认温度，点亮故障/警告灯并上送报警字）：
+//     bit6 湿度传感器断线  bit7 温度传感器断线  bit8~bit10 1~3区浇灌超时保护休眠
 // ---------------------------------------------------------------------
 FUNCTION_BLOCK "Safety"
 { S7_Optimized_Access := 'TRUE' }
@@ -191,6 +192,9 @@ VERSION : 0.1
       SensorBad2 : Bool;
       SensorBad3 : Bool;
       TempBad : Bool;   // 温度传感器断线
+      Timeout1 : Bool;   // 1区单次浇灌超时（疑似漏水或探头脱落）
+      Timeout2 : Bool;   // 2区单次浇灌超时
+      Timeout3 : Bool;   // 3区单次浇灌超时
       Reset : Bool;   // 复位
       PressHigh : Real := 0.8;   // 超压阈值 MPa
       PressLow : Real := 0.05;   // 干转阈值 MPa
@@ -265,7 +269,8 @@ BEGIN
 	// ---- 4. 输出 ----
 	#Fault := #Alm_EStop OR #Alm_Overload OR #Alm_TankLow
 	          OR #Alm_PressHigh OR #Alm_PressLow OR #Alm_NoFB;
-	#Warning := #SensorBad1 OR #SensorBad2 OR #SensorBad3 OR #TempBad;
+	#Warning := #SensorBad1 OR #SensorBad2 OR #SensorBad3 OR #TempBad
+	            OR #Timeout1 OR #Timeout2 OR #Timeout3;
 	
 	#rFault(CLK := #Fault);
 	IF #rFault.Q THEN
@@ -284,6 +289,9 @@ BEGIN
 	#AlarmWord.%X5 := #Alm_NoFB;
 	#AlarmWord.%X6 := #SensorBad1 OR #SensorBad2 OR #SensorBad3;
 	#AlarmWord.%X7 := #TempBad;
+	#AlarmWord.%X8 := #Timeout1;
+	#AlarmWord.%X9 := #Timeout2;
+	#AlarmWord.%X10 := #Timeout3;
 END_FUNCTION_BLOCK
 
 
@@ -369,7 +377,9 @@ VERSION : 0.1
       MoistHigh : Array[1..3] of Real;
       SensorBad : Array[1..3] of Bool;
       MaxTime_s : DInt;
+      Reset : Bool;   // 人工检修后复位超时休眠倒计时
       Rest_s : DInt := 1800;   // 超时后休息时间 s
+      RainHoldTime : Time := T#5S;   // 雨停消抖保持时间（遇雨0ms立停，雨停稳定5s后恢复）
    END_VAR
 
    VAR_OUTPUT 
@@ -382,6 +392,7 @@ VERSION : 0.1
 
    VAR 
       tTick : TON_TIME;
+      tRainHold : TOF_TIME;
       Pulse : Bool;
       ZoneCnt : DInt;   // 当前区已浇灌 s
       RestCnt : Array[1..3] of DInt;   // 休息剩余 s
@@ -401,7 +412,11 @@ BEGIN
 	#tTick(IN := NOT #Pulse, PT := T#1S);
 	#Pulse := #tTick.Q;
 	
-	IF #Pulse THEN
+	IF #Reset THEN
+	    FOR #i := 1 TO 3 DO
+	        #RestCnt[#i] := 0;
+	    END_FOR;
+	ELSIF #Pulse THEN
 	    FOR #i := 1 TO 3 DO
 	        IF #RestCnt[#i] > 0 THEN
 	            #RestCnt[#i] := #RestCnt[#i] - 1;
@@ -412,8 +427,9 @@ BEGIN
 	    #TimeoutFlag[#i] := #RestCnt[#i] > 0;
 	END_FOR;
 	
-	// ---- ③ 不允许 / 降雨：全部撤销 ----
-	IF NOT #Enable OR #Rain THEN
+	// ---- ③ 降雨快停慢复防抖：遇雨立即禁浇，雨停保持 5s 防临界触点抖动 ----
+	#tRainHold(IN := #Rain, PT := #RainHoldTime);
+	IF NOT #Enable OR #tRainHold.Q THEN
 	    #ActiveZone := 0;
 	    #ZoneCnt := 0;
 	    #Remain_s := 0;
@@ -517,7 +533,8 @@ END_FUNCTION_BLOCK
 //   State 0 空闲 → 1 开阀等待(2s, 且满足水泵最小停机间隔) → 2 运行
 //   2 运行中换区 → 4 换区：新阀先开、泵不停，2s 后关旧阀 → 2
 //   停止/故障 → 3 先停泵，2s 后关阀泄压 → 0
-//   手动模式：阀直接由上位机控制；水泵必须在有阀打开 2s 后才允许启动
+//   手动模式：单区电磁阀后按优先互斥（防三阀齐开失压过流），开阀满 2s 且满足 60s 间隔才允启泵；
+//   全工况防水锤：无论自动、手动或手/自动运行中热切换，任何停泵瞬间均强制保阀 2s 泄压后关阀
 // ---------------------------------------------------------------------
 FUNCTION_BLOCK "OutputCtrl"
 { S7_Optimized_Access := 'TRUE' }
@@ -527,10 +544,6 @@ VERSION : 0.1
       ManualMode : Bool;
       Fault : Bool;
       ActiveZone : Int;
-      ManPump : Bool;
-      ManValve1 : Bool;
-      ManValve2 : Bool;
-      ManValve3 : Bool;
       ValveDelay : Time := T#2S;   // 开阀→启泵、停泵→关阀、换区重叠时间
       PumpMinOff : Time := T#60S;   // 水泵最小停机间隔（防频繁启停）
    END_VAR
@@ -541,16 +554,28 @@ VERSION : 0.1
       Step : Int;   // 当前状态（调试/上位机显示）
    END_VAR
 
+   VAR_IN_OUT 
+      ManPump : Bool;
+      ManValve1 : Bool;
+      ManValve2 : Bool;
+      ManValve3 : Bool;
+   END_VAR
+
    VAR 
       State : Int;
       LastState : Int;
       CurZone : Int;
       NewZone : Int;
+      PrevManual : Bool;
+      PrevManV : Array[1..3] of Bool;
+      HoldV : Array[1..3] of Bool;   // 停泵前开启的阀门快照（跨模式通用防水锤）
       tStep : TON_TIME;
       tPumpOff : TON_TIME;
       tManDelay : TON_TIME;
-      tManHold : TOF_TIME;   // 手动停泵后保持开阀 2s 泄压防水锤
-      ManHoldV : Array[1..3] of Bool;
+      tPumpStopHold : TOF_TIME;   // 全局停泵泄压保持定时器（含手/自动热切换）
+      tManSwap1 : TOF_TIME;   // 手动运行中换阀 2s 平稳重叠
+      tManSwap2 : TOF_TIME;
+      tManSwap3 : TOF_TIME;
       PumpEverRun : Bool;
       i : Int;
    END_VAR
@@ -559,47 +584,95 @@ VERSION : 0.1
       target : Int;
       pumpOffOK : Bool;
       anyManReq : Bool;
+      wasPump : Bool;
    END_VAR
 
 
 BEGIN
+	#wasPump := #Pump;
+	IF #wasPump THEN
+	    FOR #i := 1 TO 3 DO
+	        #HoldV[#i] := #Valve[#i];
+	    END_FOR;
+	END_IF;
+	
+	// 手/自动模式边沿处理：切入手动时清零残留手动开关防误动；手动运行切回自动时进入 State 3 延时关阀
+	IF #ManualMode AND NOT #PrevManual THEN
+	    #ManPump := FALSE;
+	    #ManValve1 := FALSE;
+	    #ManValve2 := FALSE;
+	    #ManValve3 := FALSE;
+	ELSIF NOT #ManualMode AND #PrevManual THEN
+	    IF #wasPump THEN
+	        #Pump := FALSE;
+	        #State := 3;
+	        #LastState := -1;
+	    END_IF;
+	END_IF;
+	#PrevManual := #ManualMode;
+	
 	// 步进定时器：状态改变后自动重新计时
 	#tStep(IN := (#State = #LastState), PT := #ValveDelay);
 	#LastState := #State;
 	
 	// 水泵最小停机间隔（首次启动不受限）
-	#tPumpOff(IN := NOT #Pump, PT := #PumpMinOff);
+	#tPumpOff(IN := NOT #wasPump, PT := #PumpMinOff);
 	#pumpOffOK := #tPumpOff.Q OR NOT #PumpEverRun;
 	
 	IF #ManualMode THEN
 	    // ================= 手动模式 =================
 	    #State := 0;
 	    #CurZone := 0;
+	    
+	    // 手动阀门单区互斥（后按优先，同时置位时保留最小编号，严防多阀齐开管网失压与电源过流）
+	    IF #ManValve1 AND NOT #PrevManV[1] THEN
+	        #ManValve2 := FALSE;
+	        #ManValve3 := FALSE;
+	    ELSIF #ManValve2 AND NOT #PrevManV[2] THEN
+	        #ManValve1 := FALSE;
+	        #ManValve3 := FALSE;
+	    ELSIF #ManValve3 AND NOT #PrevManV[3] THEN
+	        #ManValve1 := FALSE;
+	        #ManValve2 := FALSE;
+	    ELSIF (#ManValve1 AND #ManValve2) OR (#ManValve1 AND #ManValve3) THEN
+	        #ManValve2 := FALSE;
+	        #ManValve3 := FALSE;
+	    ELSIF #ManValve2 AND #ManValve3 THEN
+	        #ManValve3 := FALSE;
+	    END_IF;
+	    #PrevManV[1] := #ManValve1;
+	    #PrevManV[2] := #ManValve2;
+	    #PrevManV[3] := #ManValve3;
+	    
 	    #anyManReq := (#ManValve1 OR #ManValve2 OR #ManValve3) AND NOT #Fault;
 	    #tManDelay(IN := #anyManReq, PT := #ValveDelay);
 	    
-	    // 无阀打开禁止启泵（防憋压），且同样遵守 60s 最小停机间隔
-	    IF NOT #Pump THEN
+	    // 无阀打开满 2s 禁止启泵（防憋压），且严格遵守 60s 最小停机间隔
+	    IF NOT #wasPump THEN
 	        #Pump := #ManPump AND #tManDelay.Q AND #pumpOffOK AND NOT #Fault;
 	    ELSE
-	        #Pump := #ManPump AND #anyManReq;
+	        #Pump := #ManPump AND #anyManReq AND NOT #Fault;
 	    END_IF;
 	    IF #Pump THEN
 	        #PumpEverRun := TRUE;
-	        #ManHoldV[1] := #ManValve1;
-	        #ManHoldV[2] := #ManValve2;
-	        #ManHoldV[3] := #ManValve3;
 	    END_IF;
 	    
-	    // 停泵后保持刚开启的阀门延时 2s 再关闭（防水锤）
-	    #tManHold(IN := #Pump, PT := #ValveDelay);
-	    #Valve[1] := (#ManValve1 AND NOT #Fault) OR (#tManHold.Q AND #ManHoldV[1]);
-	    #Valve[2] := (#ManValve2 AND NOT #Fault) OR (#tManHold.Q AND #ManHoldV[2]);
-	    #Valve[3] := (#ManValve3 AND NOT #Fault) OR (#tManHold.Q AND #ManHoldV[3]);
+	    // 手动带泵换阀时旧阀重叠保持 2s，避免换阀瞬间憋压
+	    #tManSwap1(IN := #Pump AND #ManValve1, PT := #ValveDelay);
+	    #tManSwap2(IN := #Pump AND #ManValve2, PT := #ValveDelay);
+	    #tManSwap3(IN := #Pump AND #ManValve3, PT := #ValveDelay);
+	    #Valve[1] := (#ManValve1 AND NOT #Fault) OR (#Pump AND #tManSwap1.Q);
+	    #Valve[2] := (#ManValve2 AND NOT #Fault) OR (#Pump AND #tManSwap2.Q);
+	    #Valve[3] := (#ManValve3 AND NOT #Fault) OR (#Pump AND #tManSwap3.Q);
 	ELSE
 	    // ================= 自动模式 =================
 	    #tManDelay(IN := FALSE, PT := #ValveDelay);
-	    #tManHold(IN := FALSE, PT := #ValveDelay);
+	    #tManSwap1(IN := FALSE, PT := #ValveDelay);
+	    #tManSwap2(IN := FALSE, PT := #ValveDelay);
+	    #tManSwap3(IN := FALSE, PT := #ValveDelay);
+	    #PrevManV[1] := FALSE;
+	    #PrevManV[2] := FALSE;
+	    #PrevManV[3] := FALSE;
 	    
 	    IF #Fault OR NOT #AutoEnable THEN
 	        #target := 0;
@@ -690,6 +763,15 @@ BEGIN
 	END_IF;
 	
 	#Pump := #Pump AND NOT #Fault;   // 最终软件联锁
+	
+	// 跨模式统一停泵泄压保护：任何原因导致水泵由运行转停机时，原开启阀门强制维持 2s 再关闭（彻底消除水锤）
+	#tPumpStopHold(IN := #Pump, PT := #ValveDelay);
+	IF NOT #Pump AND #tPumpStopHold.Q THEN
+	    FOR #i := 1 TO 3 DO
+	        #Valve[#i] := #Valve[#i] OR #HoldV[#i];
+	    END_FOR;
+	END_IF;
+	
 	#Step := #State;
 END_FUNCTION_BLOCK
 
@@ -795,6 +877,66 @@ END_FUNCTION_BLOCK
 
 
 // ---------------------------------------------------------------------
+// FB7 AI_Filter：5 路模拟量一阶惯性低通数字滤波
+//   滤波方程：Y(k) = α * X(k) + (1 - α) * Y(k-1)
+//   首次上电或由仿真模式切回实测模式时直接无滞后对齐初值 Y(0) = X(0)
+// ---------------------------------------------------------------------
+FUNCTION_BLOCK "AI_Filter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      In_Moist1 : Real;
+      In_Moist2 : Real;
+      In_Moist3 : Real;
+      In_Temp : Real;
+      In_Press : Real;
+      ResetFilter : Bool;
+      Alpha_Slow : Real := 0.2;   // 温湿度一阶滤波系数
+      Alpha_Fast : Real := 0.35;   // 管道压力一阶滤波系数
+   END_VAR
+
+   VAR_OUTPUT 
+      Moist1 : Real;
+      Moist2 : Real;
+      Moist3 : Real;
+      Temp : Real;
+      Press : Real;
+   END_VAR
+
+   VAR 
+      Inited : Bool;
+      yMoist1 : Real;
+      yMoist2 : Real;
+      yMoist3 : Real;
+      yTemp : Real;
+      yPress : Real;
+   END_VAR
+
+
+BEGIN
+	IF NOT #Inited OR #ResetFilter THEN
+	    #yMoist1 := #In_Moist1;
+	    #yMoist2 := #In_Moist2;
+	    #yMoist3 := #In_Moist3;
+	    #yTemp := #In_Temp;
+	    #yPress := #In_Press;
+	    #Inited := NOT #ResetFilter;
+	ELSE
+	    #yMoist1 := #Alpha_Slow * #In_Moist1 + (1.0 - #Alpha_Slow) * #yMoist1;
+	    #yMoist2 := #Alpha_Slow * #In_Moist2 + (1.0 - #Alpha_Slow) * #yMoist2;
+	    #yMoist3 := #Alpha_Slow * #In_Moist3 + (1.0 - #Alpha_Slow) * #yMoist3;
+	    #yTemp := #Alpha_Slow * #In_Temp + (1.0 - #Alpha_Slow) * #yTemp;
+	    #yPress := #Alpha_Fast * #In_Press + (1.0 - #Alpha_Fast) * #yPress;
+	END_IF;
+	#Moist1 := #yMoist1;
+	#Moist2 := #yMoist2;
+	#Moist3 := #yMoist3;
+	#Temp := #yTemp;
+	#Press := #yPress;
+END_FUNCTION_BLOCK
+
+
+// ---------------------------------------------------------------------
 // 背景数据块
 // ---------------------------------------------------------------------
 DATA_BLOCK "IDB_Safety"
@@ -845,6 +987,14 @@ NON_RETAIN
 BEGIN
 END_DATA_BLOCK
 
+DATA_BLOCK "IDB_AIFilter"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"AI_Filter"
+BEGIN
+END_DATA_BLOCK
+
 
 // ---------------------------------------------------------------------
 // OB100 Startup：启动初始化
@@ -891,18 +1041,31 @@ VERSION : 0.1
       PumpFB : Bool;
       Fault : Bool;
       AutoRun : Bool;
+      ResetCmd : Bool;
+      RawM1 : Real;
+      RawM2 : Real;
+      RawM3 : Real;
+      RawT : Real;
+      RawP : Real;
    END_VAR
 
 
 BEGIN
 	// ===== 0. 参数限幅 =====
 	"ParamCheck"();
+	#ResetCmd := "SB_Reset" OR "HMI_DB".Cmd_Reset;
 	
-	// ===== 1. 现场信号采集 =====
+	// ===== 1. 现场信号采集与一阶数字滤波 =====
 	IF "HMI_DB".Sim_Mode THEN
-	    // 仿真模式：内置对象模型代替传感器
+	    // 仿真模式：内置对象模型代替传感器，同时复位实测滤波器以便切换实测时无滞后对齐
 	    "IDB_PlantSim"(Pump := "IDB_OutputCtrl".Pump,
 	                   Valve := "IDB_OutputCtrl".Valve);
+	    "IDB_AIFilter"(In_Moist1 := "IDB_PlantSim".Moist[1],
+	                   In_Moist2 := "IDB_PlantSim".Moist[2],
+	                   In_Moist3 := "IDB_PlantSim".Moist[3],
+	                   In_Temp := "HMI_DB".Sim_Temp,
+	                   In_Press := "IDB_PlantSim".Pressure,
+	                   ResetFilter := TRUE);
 	    "HMI_DB".Moist[1] := "IDB_PlantSim".Moist[1];
 	    "HMI_DB".Moist[2] := "IDB_PlantSim".Moist[2];
 	    "HMI_DB".Moist[3] := "IDB_PlantSim".Moist[3];
@@ -912,17 +1075,29 @@ BEGIN
 	    #Bad[1] := FALSE;
 	    #Bad[2] := FALSE;
 	    #Bad[3] := FALSE;
+	    #TempBad := FALSE;
 	ELSE
-	    "HMI_DB".Moist[1] := "AI_Scale"(Raw := "AI_Moist1", LoLim := 0.0, HiLim := 100.0, CheckBreak := TRUE, Broken => #Bad[1]);
-	    "HMI_DB".Moist[2] := "AI_Scale"(Raw := "AI_Moist2", LoLim := 0.0, HiLim := 100.0, CheckBreak := TRUE, Broken => #Bad[2]);
-	    "HMI_DB".Moist[3] := "AI_Scale"(Raw := "AI_Moist3", LoLim := 0.0, HiLim := 100.0, CheckBreak := TRUE, Broken => #Bad[3]);
-	    "HMI_DB".Temp := "AI_Scale"(Raw := "AI_Temp", LoLim := -20.0, HiLim := 80.0, CheckBreak := TRUE, Broken => #TempBad);
-	    "HMI_DB".Pressure := "AI_Scale"(Raw := "AI_Pressure", LoLim := 0.0, HiLim := 1.0, CheckBreak := FALSE, Broken => #PressDummy);
-	    #PumpFB := "KM1_FB";
+	    #RawM1 := "AI_Scale"(Raw := "AI_Moist1", LoLim := 0.0, HiLim := 100.0, CheckBreak := TRUE, Broken => #Bad[1]);
+	    #RawM2 := "AI_Scale"(Raw := "AI_Moist2", LoLim := 0.0, HiLim := 100.0, CheckBreak := TRUE, Broken => #Bad[2]);
+	    #RawM3 := "AI_Scale"(Raw := "AI_Moist3", LoLim := 0.0, HiLim := 100.0, CheckBreak := TRUE, Broken => #Bad[3]);
+	    #RawT := "AI_Scale"(Raw := "AI_Temp", LoLim := -20.0, HiLim := 80.0, CheckBreak := TRUE, Broken => #TempBad);
+	    #RawP := "AI_Scale"(Raw := "AI_Pressure", LoLim := 0.0, HiLim := 1.0, CheckBreak := FALSE, Broken => #PressDummy);
 	    // 4-20mA 活零点：4.00mA(Raw=0)为合法 0%RH，仅 <3.6mA(Raw<-691)或上溢/断路(>32511)判传感器断线
 	    IF #TempBad THEN
-	        "HMI_DB".Temp := 25.0;   // 温度传感器故障时取常温，不做高温补偿
+	        #RawT := 25.0;   // 温度传感器故障时取常温，不做高温补偿
 	    END_IF;
+	    "IDB_AIFilter"(In_Moist1 := #RawM1,
+	                   In_Moist2 := #RawM2,
+	                   In_Moist3 := #RawM3,
+	                   In_Temp := #RawT,
+	                   In_Press := #RawP,
+	                   ResetFilter := FALSE,
+	                   Moist1 => "HMI_DB".Moist[1],
+	                   Moist2 => "HMI_DB".Moist[2],
+	                   Moist3 => "HMI_DB".Moist[3],
+	                   Temp => "HMI_DB".Temp,
+	                   Press => "HMI_DB".Pressure);
+	    #PumpFB := "KM1_FB";
 	END_IF;
 	
 	// ===== 2. 安全联锁 =====
@@ -936,7 +1111,10 @@ BEGIN
 	             SensorBad2 := #Bad[2],
 	             SensorBad3 := #Bad[3],
 	             TempBad := #TempBad,
-	             Reset := "SB_Reset" OR "HMI_DB".Cmd_Reset);
+	             Timeout1 := "IDB_ZoneCtrl".TimeoutFlag[1],
+	             Timeout2 := "IDB_ZoneCtrl".TimeoutFlag[2],
+	             Timeout3 := "IDB_ZoneCtrl".TimeoutFlag[3],
+	             Reset := #ResetCmd);
 	#Fault := "IDB_Safety".Fault;
 	
 	// ===== 3. 启停与模式 =====
@@ -963,7 +1141,8 @@ BEGIN
 	               MoistLow := "HMI_DB".Moist_Low,
 	               MoistHigh := "HMI_DB".Moist_High,
 	               SensorBad := #Bad,
-	               MaxTime_s := "HMI_DB".MaxTime_s);
+	               MaxTime_s := "HMI_DB".MaxTime_s,
+	               Reset := #ResetCmd);
 	
 	// ===== 5. 执行器顺序控制 =====
 	"IDB_OutputCtrl"(AutoEnable := #AutoRun,
