@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <defs>
+    <linearGradient id="hdrGrad5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14294B"/>
+      <stop offset="100%" stop-color="#1F4277"/>
+    </linearGradient>
+    <pattern id="grid20" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#CBD5E1"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="800" fill="#E8EEF5"/>
+  <rect x="0" y="64" width="1280" height="672" fill="url(#grid20)"/>
+
+  <!-- ==================== 公共顶栏 (0,0,1280x64) ==================== -->
+  <rect x="0" y="0" width="1280" height="64" fill="url(#hdrGrad5)"/>
+  <rect x="0" y="62" width="1280" height="2" fill="#38BDF8"/>
+  <text x="24" y="29" font-size="20" font-weight="bold" fill="#FFFFFF">基于 PLC 和组态王的花园浇灌控制系统</text>
+  <text x="24" y="50" font-size="12" fill="#93C5FD">画面 05：实时/历史趋势曲线与运行统计日报表（同时支持原生报表另存与免 Excel 直导 WPS CSV）</text>
+
+  <rect x="640" y="15" width="118" height="34" rx="5" fill="#16A34A" stroke="#86EFAC"/>
+  <circle cx="658" cy="32" r="6" fill="#BBF7D0"/>
+  <text x="706" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">系统运行: 1</text>
+  <rect x="768" y="15" width="118" height="34" rx="5" fill="#0284C7" stroke="#7DD3FC"/>
+  <text x="827" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">自动模式: 自动</text>
+  <rect x="896" y="15" width="126" height="34" rx="5" fill="#15803D" stroke="#86EFAC"/>
+  <text x="959" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">报警字=0 正常</text>
+  <text x="1040" y="27" font-size="13" fill="#E2E8F0">日期: \\本站点\$日期  \\本站点\$时间</text>
+  <text x="1040" y="48" font-size="12" fill="#FCD34D">当前用户: \\本站点\$用户名 (Lv.\\本站点\$访问权限)</text>
+
+  <!-- ==================== 左上：实时趋势曲线控件 (X=24, Y=78, W=606, H=312) ==================== -->
+  <rect x="24" y="78" width="606" height="312" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="24" y="78" width="606" height="32" rx="6" fill="#1E3A5F"/>
+  <text x="42" y="99" font-size="14" font-weight="bold" fill="#FFFFFF">实时趋势曲线（工具箱 → 实时趋势曲线，跨度 10 min，Y轴 0~100）</text>
+  <text x="616" y="99" font-size="10" fill="#BAE6FD" text-anchor="end">(24,78,606×312)</text>
+
+  <!-- 曲线绘图区 -->
+  <rect x="70" y="122" width="540" height="218" fill="#0F172A" stroke="#475569"/>
+  <!-- 网格线 -->
+  <line x1="70" y1="166" x2="610" y2="166" stroke="#1E293B" stroke-dasharray="4,4"/>
+  <line x1="70" y1="210" x2="610" y2="210" stroke="#1E293B" stroke-dasharray="4,4"/>
+  <line x1="70" y1="254" x2="610" y2="254" stroke="#1E293B" stroke-dasharray="4,4"/>
+  <line x1="70" y1="298" x2="610" y2="298" stroke="#1E293B" stroke-dasharray="4,4"/>
+  <text x="62" y="130" font-size="10" fill="#475569" text-anchor="end">100</text>
+  <text x="62" y="214" font-size="10" fill="#475569" text-anchor="end">60</text>
+  <text x="62" y="272" font-size="10" fill="#475569" text-anchor="end">35</text>
+  <text x="62" y="340" font-size="10" fill="#475569" text-anchor="end">0</text>
+
+  <!-- 4 条实时曲线 -->
+  <polyline points="75,230 180,235 290,242 400,248 510,254 605,258" fill="none" stroke="#22C55E" stroke-width="2"/>
+  <polyline points="75,248 180,256 290,265 400,220 510,210 605,214" fill="none" stroke="#EC4899" stroke-width="2"/>
+  <polyline points="75,276 180,250 290,222 400,210 510,216 605,222" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+  <polyline points="75,286 180,285 290,284 400,285 510,283 605,284" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="6,3"/>
+
+  <!-- 图例 -->
+  <text x="80" y="366" font-size="11" font-weight="bold" fill="#16A34A">━ 笔1: 湿度1 (#22C55E)</text>
+  <text x="220" y="366" font-size="11" font-weight="bold" fill="#DB2777">━ 笔2: 湿度2 (#EC4899)</text>
+  <text x="360" y="366" font-size="11" font-weight="bold" fill="#0284C7">━ 笔3: 湿度3 (#38BDF8)</text>
+  <text x="500" y="366" font-size="11" font-weight="bold" fill="#D97706">┅ 笔4: 温度 (#F59E0B)</text>
+
+  <!-- ==================== 右上：历史趋势曲线控件 (X=650, Y=78, W=606, H=312) ==================== -->
+  <rect x="650" y="78" width="606" height="312" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="650" y="78" width="606" height="32" rx="6" fill="#1E3A5F"/>
+  <text x="668" y="99" font-size="14" font-weight="bold" fill="#FFFFFF">历史趋势曲线（工具箱 → 历史趋势曲线 / KVHistTrend 控件，名: HistTrend1）</text>
+  <text x="1240" y="99" font-size="10" fill="#BAE6FD" text-anchor="end">(650,78,606×312)</text>
+
+  <rect x="696" y="122" width="540" height="202" fill="#F8FAFC" stroke="#64748B"/>
+  <line x1="696" y1="172" x2="1236" y2="172" stroke="#CBD5E1" stroke-dasharray="4,4"/>
+  <line x1="696" y1="222" x2="1236" y2="222" stroke="#CBD5E1" stroke-dasharray="4,4"/>
+  <line x1="696" y1="272" x2="1236" y2="272" stroke="#CBD5E1" stroke-dasharray="4,4"/>
+  <polyline points="700,268 780,210 860,245 940,275 1020,205 1100,235 1180,265 1230,212" fill="none" stroke="#0284C7" stroke-width="2"/>
+  <polyline points="700,230 780,248 860,268 940,208 1020,232 1100,258 1180,206 1230,228" fill="none" stroke="#16A34A" stroke-width="2"/>
+  <!-- 游标线 -->
+  <line x1="980" y1="122" x2="980" y2="324" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="986" y="138" font-size="10" fill="#DC2626">游标读值 09:30</text>
+
+  <!-- 历史趋势翻页工具按钮 -->
+  <rect x="696" y="336" width="124" height="36" rx="4" fill="#334155"/>
+  <text x="758" y="359" font-size="12" fill="#FFFFFF" text-anchor="middle">◀ 向前翻页</text>
+  <rect x="834" y="336" width="124" height="36" rx="4" fill="#334155"/>
+  <text x="896" y="359" font-size="12" fill="#FFFFFF" text-anchor="middle">向后翻页 ▶</text>
+  <rect x="972" y="336" width="124" height="36" rx="4" fill="#0284C7"/>
+  <text x="1034" y="359" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">时间轴参数弹窗</text>
+  <rect x="1110" y="336" width="126" height="36" rx="4" fill="#0D9488"/>
+  <text x="1173" y="359" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">曲线配置向导</text>
+
+  <!-- ==================== 下部：运行统计总览 + 组态王内置日报表窗口 (X=24, Y=402, W=1232, H=320) ==================== -->
+  <rect x="24" y="402" width="1232" height="320" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="24" y="402" width="1232" height="34" rx="6" fill="#1E3A5F"/>
+  <text x="42" y="424" font-size="14" font-weight="bold" fill="#FFFFFF">灌溉运行统计与日报表系统（左侧累计汇总 + 右侧内置报表控件名: Report1）</text>
+  <text x="1240" y="424" font-size="10" fill="#BAE6FD" text-anchor="end">(X=24, Y=402, W=1232, H=320)</text>
+
+  <!-- 左侧累计统计与报表操作按钮列 (X=40, Y=448, W=276, H=260) -->
+  <rect x="40" y="448" width="276" height="134" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="56" y="472" font-size="13" font-weight="bold" fill="#0F172A">PLC 掉电保持累计统计 (DB1)</text>
+  <text x="56" y="498" font-size="12" fill="#334155">• 水泵总运行:  ###### s (水泵累计运行)</text>
+  <text x="56" y="522" font-size="12" fill="#334155">• 1区草坪次数: #### 次 (浇灌次数1)</text>
+  <text x="56" y="546" font-size="12" fill="#334155">• 2区花卉次数: #### 次 (浇灌次数2)</text>
+  <text x="56" y="570" font-size="12" fill="#334155">• 3区乔木次数: #### 次 (浇灌次数3)</text>
+
+  <!-- 3 个报表功能按钮 -->
+  <rect x="40" y="592" width="132" height="44" rx="5" fill="#0284C7"/>
+  <text x="106" y="619" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">刷新报表数据</text>
+
+  <rect x="184" y="592" width="132" height="44" rx="5" fill="#475569"/>
+  <text x="250" y="619" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">打印当前报表</text>
+
+  <rect x="40" y="646" width="276" height="58" rx="6" fill="#16A34A" stroke="#15803D" stroke-width="1.5"/>
+  <text x="178" y="671" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">⬇ 导出 CSV 报表 (WPS 直接打开)</text>
+  <text x="178" y="692" font-size="10" fill="#DCFCE7" text-anchor="middle">FileWriteStr 写 D:\Irrigation_Report.csv (免Excel)</text>
+
+  <!-- 右侧组态王内置报表控件网格 (X=332, Y=448, W=908, H=260) -->
+  <rect x="332" y="448" width="908" height="260" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+  <!-- 报表标题行 A1:H1 -->
+  <rect x="333" y="449" width="906" height="34" fill="#EFF6FF"/>
+  <text x="786" y="471" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">花园自动浇灌系统运行监测日报表（控件名: Report1，8列 × 10行）</text>
+
+  <!-- 列表头 A2:H2 -->
+  <rect x="333" y="483" width="906" height="28" fill="#E2E8F0"/>
+  <text x="385" y="502" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">A: 时间段</text>
+  <text x="500" y="502" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">B: 1区湿度(%)</text>
+  <text x="615" y="502" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">C: 2区湿度(%)</text>
+  <text x="730" y="502" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">D: 3区湿度(%)</text>
+  <text x="845" y="502" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">E: 温度(℃)</text>
+  <text x="955" y="502" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">F: 水压(MPa)</text>
+  <text x="1065" y="502" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">G: 水泵累计(s)</text>
+  <text x="1180" y="502" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">H: 1/2/3区次数</text>
+
+  <!-- 示例数据行 -->
+  <line x1="333" y1="542" x2="1239" y2="542" stroke="#E2E8F0"/>
+  <line x1="333" y1="574" x2="1239" y2="574" stroke="#E2E8F0"/>
+  <line x1="333" y1="606" x2="1239" y2="606" stroke="#E2E8F0"/>
+  <line x1="333" y1="638" x2="1239" y2="638" stroke="#E2E8F0"/>
+
+  <text x="385" y="532" font-size="12" fill="#334155" text-anchor="middle">06:00:00</text>
+  <text x="500" y="532" font-size="12" fill="#334155" text-anchor="middle">48.5</text>
+  <text x="615" y="532" font-size="12" fill="#334155" text-anchor="middle">41.2</text>
+  <text x="730" y="532" font-size="12" fill="#334155" text-anchor="middle">34.0</text>
+  <text x="845" y="532" font-size="12" fill="#334155" text-anchor="middle">21.5</text>
+  <text x="955" y="532" font-size="12" fill="#334155" text-anchor="middle">0.30</text>
+  <text x="1065" y="532" font-size="12" fill="#334155" text-anchor="middle">920</text>
+  <text x="1180" y="532" font-size="12" fill="#334155" text-anchor="middle">4 / 5 / 7</text>
+
+  <text x="385" y="564" font-size="12" fill="#334155" text-anchor="middle">08:00:00</text>
+  <text x="500" y="564" font-size="12" fill="#334155" text-anchor="middle">56.2</text>
+  <text x="615" y="564" font-size="12" fill="#334155" text-anchor="middle">52.0</text>
+  <text x="730" y="564" font-size="12" fill="#334155" text-anchor="middle">58.4</text>
+  <text x="845" y="564" font-size="12" fill="#334155" text-anchor="middle">24.0</text>
+  <text x="955" y="564" font-size="12" fill="#334155" text-anchor="middle">0.00</text>
+  <text x="1065" y="564" font-size="12" fill="#334155" text-anchor="middle">1140</text>
+  <text x="1180" y="564" font-size="12" fill="#334155" text-anchor="middle">5 / 6 / 8</text>
+
+  <text x="385" y="596" font-size="12" fill="#0284C7" font-weight="bold" text-anchor="middle">实时当前行</text>
+  <text x="500" y="596" font-size="12" fill="#0284C7" font-weight="bold" text-anchor="middle">50.0</text>
+  <text x="615" y="596" font-size="12" fill="#0284C7" font-weight="bold" text-anchor="middle">42.0</text>
+  <text x="730" y="596" font-size="12" fill="#0284C7" font-weight="bold" text-anchor="middle">31.5</text>
+  <text x="845" y="596" font-size="12" fill="#0284C7" font-weight="bold" text-anchor="middle">25.0</text>
+  <text x="955" y="596" font-size="12" fill="#0284C7" font-weight="bold" text-anchor="middle">0.30</text>
+  <text x="1065" y="596" font-size="12" fill="#0284C7" font-weight="bold" text-anchor="middle">1280</text>
+  <text x="1180" y="596" font-size="12" fill="#0284C7" font-weight="bold" text-anchor="middle">5 / 6 / 9</text>
+
+  <text x="786" y="680" font-size="11" fill="#475569" text-anchor="middle">说明：ReportSetCellValue2 填充当前与历史查询行；针对无微软 Excel 的 WPS 虚拟机，使用 FileWriteStr 一键追加导出标准 CSV 表格。</text>
+
+  <!-- ==================== 公共底栏导航区 (0,736,1280x64) ==================== -->
+  <rect x="0" y="736" width="1280" height="64" fill="#1E293B"/>
+  <rect x="0" y="736" width="1280" height="2" fill="#475569"/>
+
+  <rect x="24" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="116" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[1] 登录与首页</text>
+  <rect x="224" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="316" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[2] 主监控画面</text>
+  <rect x="424" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="516" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[3] 参数设置</text>
+  <rect x="624" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="716" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[4] 报警监控</text>
+  <rect x="824" y="747" width="184" height="42" rx="6" fill="#0284C7" stroke="#7DD3FC" stroke-width="2"/>
+  <text x="916" y="773" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">[5] 曲线与报表 ●</text>
+  <rect x="1036" y="747" width="104" height="42" rx="6" fill="#2563EB" stroke="#60A5FA"/>
+  <text x="1088" y="773" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">切换账号</text>
+  <rect x="1152" y="747" width="104" height="42" rx="6" fill="#991B1B" stroke="#F87171"/>
+  <text x="1204" y="773" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">退出系统</text>
+</svg>

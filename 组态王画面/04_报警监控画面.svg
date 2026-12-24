@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <defs>
+    <linearGradient id="hdrGrad4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14294B"/>
+      <stop offset="100%" stop-color="#1F4277"/>
+    </linearGradient>
+    <pattern id="grid20" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#CBD5E1"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="800" fill="#E8EEF5"/>
+  <rect x="0" y="64" width="1280" height="672" fill="url(#grid20)"/>
+
+  <!-- ==================== 公共顶栏 (0,0,1280x64) ==================== -->
+  <rect x="0" y="0" width="1280" height="64" fill="url(#hdrGrad4)"/>
+  <rect x="0" y="62" width="1280" height="2" fill="#38BDF8"/>
+  <text x="24" y="29" font-size="20" font-weight="bold" fill="#FFFFFF">基于 PLC 和组态王的花园浇灌控制系统</text>
+  <text x="24" y="50" font-size="12" fill="#93C5FD">画面 04：故障光字牌、实时报警窗与历史报警查询（大端字节序：bit0~7 绑 DB1.67.0~7，bit8~10 绑 DB1.66.0~2）</text>
+
+  <rect x="640" y="15" width="118" height="34" rx="5" fill="#64748B" stroke="#CBD5E1"/>
+  <text x="699" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">系统运行: 0</text>
+  <rect x="768" y="15" width="118" height="34" rx="5" fill="#0284C7" stroke="#7DD3FC"/>
+  <text x="827" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">自动模式: 自动</text>
+  <rect x="896" y="15" width="126" height="34" rx="5" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="959" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">● 有报警触发</text>
+  <text x="1040" y="27" font-size="13" fill="#E2E8F0">日期: \\本站点\$日期  \\本站点\$时间</text>
+  <text x="1040" y="48" font-size="12" fill="#FCD34D">当前用户: \\本站点\$用户名 (Lv.\\本站点\$访问权限)</text>
+
+  <!-- ==================== 顶部区域：11 路安全联锁光字牌矩阵 (X=24, Y=78, W=1232, H=166) ==================== -->
+  <rect x="24" y="78" width="1232" height="166" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="24" y="78" width="1232" height="32" rx="6" fill="#1E3A5F"/>
+  <text x="42" y="99" font-size="14" font-weight="bold" fill="#FFFFFF">11 路联锁报警光字牌矩阵（6 路停机锁存故障 [0绿/1红闪]  +  5 路不停机维护警告 [0绿/1橙亮]）</text>
+  <text x="1240" y="99" font-size="10" fill="#BAE6FD" text-anchor="end">(X=24, Y=78, W=1232, H=166)</text>
+
+  <!-- 第一排：6 路停机级故障 (Y=120, H=52, 宽156, 间距10) -->
+  <rect x="38" y="118" width="156" height="52" rx="5" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+  <text x="116" y="140" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">① 急停按下 [触发]</text>
+  <text x="116" y="159" font-size="10" fill="#FEE2E2" text-anchor="middle">报警_急停 (DB1.67.0)</text>
+
+  <rect x="204" y="118" width="156" height="52" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="282" y="140" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">② 水泵过载 [正常]</text>
+  <text x="282" y="159" font-size="10" fill="#15803D" text-anchor="middle">报警_水泵过载 (DB1.67.1)</text>
+
+  <rect x="370" y="118" width="156" height="52" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="448" y="140" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">③ 水箱缺水 [正常]</text>
+  <text x="448" y="159" font-size="10" fill="#15803D" text-anchor="middle">报警_水箱缺水 (DB1.67.2)</text>
+
+  <rect x="536" y="118" width="156" height="52" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="614" y="140" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">④ 管道超压 [正常]</text>
+  <text x="614" y="159" font-size="10" fill="#15803D" text-anchor="middle">报警_管道超压 (DB1.67.3)</text>
+
+  <rect x="702" y="118" width="156" height="52" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="780" y="140" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">⑤ 干转欠压 [正常]</text>
+  <text x="780" y="159" font-size="10" fill="#15803D" text-anchor="middle">报警_干转欠压 (DB1.67.4)</text>
+
+  <rect x="868" y="118" width="156" height="52" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="946" y="140" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">⑥ 接触器无反馈</text>
+  <text x="946" y="159" font-size="10" fill="#15803D" text-anchor="middle">报警_无反馈 (DB1.67.5)</text>
+
+  <!-- 第二排：5 路不停机维护警告 (Y=180, H=52) -->
+  <rect x="38" y="180" width="196" height="52" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="136" y="202" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">⑦ 湿度探头断线 [正常]</text>
+  <text x="136" y="221" font-size="10" fill="#64748B" text-anchor="middle">警告_湿度断线 (DB1.67.6)</text>
+
+  <rect x="244" y="180" width="196" height="52" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="342" y="202" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">⑧ 温度探头断线 [正常]</text>
+  <text x="342" y="221" font-size="10" fill="#64748B" text-anchor="middle">警告_温度断线 (DB1.67.7)</text>
+
+  <rect x="450" y="180" width="184" height="52" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="542" y="202" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">⑨ 1区浇灌超时 [休眠]</text>
+  <text x="542" y="221" font-size="10" fill="#B45309" text-anchor="middle">警告_1区超时 (DB1.66.0)</text>
+
+  <rect x="644" y="180" width="184" height="52" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="736" y="202" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">⑩ 2区浇灌超时 [正常]</text>
+  <text x="736" y="221" font-size="10" fill="#64748B" text-anchor="middle">警告_2区超时 (DB1.66.1)</text>
+
+  <rect x="838" y="180" width="186" height="52" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="931" y="202" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">⑪ 3区浇灌超时 [正常]</text>
+  <text x="931" y="221" font-size="10" fill="#64748B" text-anchor="middle">警告_3区超时 (DB1.66.2)</text>
+
+  <!-- 右侧报警确认与 PLC 故障复位按钮列 (X=1040, Y=118~232, W=202) -->
+  <rect x="1040" y="118" width="202" height="52" rx="6" fill="#0284C7" stroke="#0369A1" stroke-width="1.5"/>
+  <text x="1141" y="142" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">✓ 确认全部报警</text>
+  <text x="1141" y="160" font-size="10" fill="#E0F2FE" text-anchor="middle">弹起脚本: Ack(0);</text>
+
+  <rect x="1040" y="180" width="202" height="52" rx="6" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="1141" y="204" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">↻ PLC 故障复位+消音</text>
+  <text x="1141" y="222" font-size="10" fill="#DBEAFE" text-anchor="middle">脉冲: 故障复位=1 → 0</text>
+
+  <!-- ==================== 中部区域：组态王内置【实时报警窗】控件 (X=24, Y=256, W=1232, H=224) ==================== -->
+  <rect x="24" y="256" width="1232" height="224" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="24" y="256" width="1232" height="34" rx="6" fill="#991B1B"/>
+  <text x="42" y="278" font-size="14" font-weight="bold" fill="#FFFFFF">实时报警窗口（工具箱 → 报警窗口 → 选“实时报警窗”，控件名: AlmWin_Real，报警组: 浇灌系统）</text>
+  <text x="1240" y="278" font-size="10" fill="#FECACA" text-anchor="end">(X=24, Y=256, W=1232, H=224)</text>
+
+  <!-- 实时报警表格示意 (X=38, Y=300, W=1204, H=168) -->
+  <rect x="38" y="300" width="1204" height="168" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="38" y="300" width="1204" height="30" fill="#E2E8F0"/>
+  <text x="90" y="320" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">报警日期</text>
+  <text x="200" y="320" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">报警时间</text>
+  <text x="340" y="320" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">变量名称</text>
+  <text x="470" y="320" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">报警事件/类型</text>
+  <text x="580" y="320" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">报警值</text>
+  <text x="680" y="320" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">优先级</text>
+  <text x="920" y="320" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">变量注释说明</text>
+  <text x="1180" y="320" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">状态</text>
+
+  <!-- 模拟未确认紧急报警行 (红字) -->
+  <rect x="39" y="331" width="1202" height="32" fill="#FEF2F2"/>
+  <text x="90" y="352" font-size="12" fill="#DC2626" text-anchor="middle">26-12-24</text>
+  <text x="200" y="352" font-size="12" fill="#DC2626" text-anchor="middle">10:15:08</text>
+  <text x="340" y="352" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="middle">报警_急停</text>
+  <text x="470" y="352" font-size="12" fill="#DC2626" text-anchor="middle">开关量报警 (ON)</text>
+  <text x="580" y="352" font-size="12" fill="#DC2626" text-anchor="middle">开 (1)</text>
+  <text x="680" y="352" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="middle">100</text>
+  <text x="920" y="352" font-size="12" fill="#DC2626" text-anchor="middle">急停按钮SB3按下，紧急切断水泵</text>
+  <text x="1180" y="352" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="middle">未确认</text>
+
+  <!-- 模拟警告行 (蓝/橙字) -->
+  <rect x="39" y="364" width="1202" height="32" fill="#FFFBEB"/>
+  <text x="90" y="385" font-size="12" fill="#B45309" text-anchor="middle">26-12-24</text>
+  <text x="200" y="385" font-size="12" fill="#B45309" text-anchor="middle">10:12:00</text>
+  <text x="340" y="385" font-size="12" font-weight="bold" fill="#B45309" text-anchor="middle">警告_1区超时</text>
+  <text x="470" y="385" font-size="12" fill="#B45309" text-anchor="middle">开关量报警 (ON)</text>
+  <text x="580" y="385" font-size="12" fill="#B45309" text-anchor="middle">开 (1)</text>
+  <text x="680" y="385" font-size="12" fill="#B45309" text-anchor="middle">500</text>
+  <text x="920" y="385" font-size="12" fill="#B45309" text-anchor="middle">1区草坪单次浇灌达上限时间仍未满湿，休眠30min</text>
+  <text x="1180" y="385" font-size="12" fill="#1D4ED8" text-anchor="middle">已确认</text>
+
+  <!-- 模拟湿度越限行 -->
+  <text x="640" y="446" font-size="11" fill="#64748B" text-anchor="middle">颜色约定（双击报警窗属性设置）：新报警未确认=#DC2626(红)，已确认未恢复=#D97706(橙)，已恢复=#16A34A(绿)</text>
+
+  <!-- ==================== 下部区域：组态王内置【历史报警窗】控件 (X=24, Y=492, W=1232, H=230) ==================== -->
+  <rect x="24" y="492" width="1232" height="230" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="24" y="492" width="1232" height="34" rx="6" fill="#334155"/>
+  <text x="42" y="514" font-size="14" font-weight="bold" fill="#FFFFFF">历史报警记录窗口（工具箱 → 报警窗口 → 选“历史报警窗”，控件名: AlmWin_Hist，读取 30 天文件报警库）</text>
+  <text x="1240" y="514" font-size="10" fill="#CBD5E1" text-anchor="end">(X=24, Y=492, W=1232, H=230)</text>
+
+  <rect x="38" y="536" width="1204" height="174" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="38" y="536" width="1204" height="30" fill="#E2E8F0"/>
+  <text x="90" y="556" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">发生日期</text>
+  <text x="200" y="556" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">发生时间</text>
+  <text x="320" y="556" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">恢复时间</text>
+  <text x="450" y="556" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">变量名称</text>
+  <text x="585" y="556" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">事件类型</text>
+  <text x="890" y="556" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">报警描述</text>
+  <text x="1165" y="556" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">操作员</text>
+
+  <text x="90" y="588" font-size="12" fill="#334155" text-anchor="middle">26-12-24</text>
+  <text x="200" y="588" font-size="12" fill="#334155" text-anchor="middle">09:42:15</text>
+  <text x="320" y="588" font-size="12" fill="#16A34A" text-anchor="middle">09:43:02</text>
+  <text x="450" y="588" font-size="12" fill="#0F172A" text-anchor="middle">报警_管道超压</text>
+  <text x="585" y="588" font-size="12" fill="#16A34A" text-anchor="middle">报警 → 恢复</text>
+  <text x="890" y="588" font-size="12" fill="#334155" text-anchor="middle">主管道压力&gt;0.80MPa持续满2s，憋压停机</text>
+  <text x="1165" y="588" font-size="12" fill="#334155" text-anchor="middle">工程师</text>
+
+  <line x1="38" y1="602" x2="1242" y2="602" stroke="#E2E8F0"/>
+  <text x="90" y="624" font-size="12" fill="#334155" text-anchor="middle">26-12-24</text>
+  <text x="200" y="624" font-size="12" fill="#334155" text-anchor="middle">09:18:30</text>
+  <text x="320" y="624" font-size="12" fill="#16A34A" text-anchor="middle">09:20:11</text>
+  <text x="450" y="624" font-size="12" fill="#0F172A" text-anchor="middle">湿度3</text>
+  <text x="585" y="624" font-size="12" fill="#0284C7" text-anchor="middle">低低限 (LoLo&lt;20)</text>
+  <text x="890" y="624" font-size="12" fill="#334155" text-anchor="middle">3区乔木实时土壤体积含水率(%RH)极度干旱</text>
+  <text x="1165" y="624" font-size="12" fill="#334155" text-anchor="middle">操作员</text>
+
+  <text x="640" y="688" font-size="11" fill="#475569" text-anchor="middle">配置路径：工程浏览器 → 报警配置 → 勾选【保存报警事件到文件】，保存天数设 30 天；在历史报警窗内右键可按日期/报警组筛选。</text>
+
+  <!-- ==================== 公共底栏导航区 (0,736,1280x64) ==================== -->
+  <rect x="0" y="736" width="1280" height="64" fill="#1E293B"/>
+  <rect x="0" y="736" width="1280" height="2" fill="#475569"/>
+
+  <rect x="24" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="116" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[1] 登录与首页</text>
+  <rect x="224" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="316" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[2] 主监控画面</text>
+  <rect x="424" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="516" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[3] 参数设置</text>
+  <rect x="624" y="747" width="184" height="42" rx="6" fill="#0284C7" stroke="#7DD3FC" stroke-width="2"/>
+  <text x="716" y="773" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">[4] 报警监控 ●</text>
+  <rect x="824" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="916" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[5] 曲线与报表</text>
+  <rect x="1036" y="747" width="104" height="42" rx="6" fill="#2563EB" stroke="#60A5FA"/>
+  <text x="1088" y="773" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">切换账号</text>
+  <rect x="1152" y="747" width="104" height="42" rx="6" fill="#991B1B" stroke="#F87171"/>
+  <text x="1204" y="773" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">退出系统</text>
+</svg>

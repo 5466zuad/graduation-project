@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <defs>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14294B"/>
+      <stop offset="100%" stop-color="#1F4277"/>
+    </linearGradient>
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <pattern id="grid20" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#CBD5E1"/>
+    </pattern>
+  </defs>
+
+  <!-- 画布底色 (0,0,1280x800) -->
+  <rect x="0" y="0" width="1280" height="800" fill="#E8EEF5"/>
+  <rect x="0" y="64" width="1280" height="672" fill="url(#grid20)"/>
+
+  <!-- ==================== 公共顶栏 (X=0, Y=0, W=1280, H=64) ==================== -->
+  <rect x="0" y="0" width="1280" height="64" fill="url(#hdrGrad)"/>
+  <rect x="0" y="62" width="1280" height="2" fill="#38BDF8"/>
+  <text x="24" y="29" font-size="20" font-weight="bold" fill="#FFFFFF">基于 PLC 和组态王的花园浇灌控制系统</text>
+  <text x="24" y="50" font-size="12" fill="#93C5FD">画面 01：登录与系统首页  |  PLC: S7-1200 CPU 1214C (192.168.0.1)  |  画布尺寸: 1280 × 800</text>
+
+  <!-- 顶栏全局状态胶囊 -->
+  <rect x="640" y="15" width="118" height="34" rx="5" fill="#16A34A" stroke="#86EFAC" stroke-width="1"/>
+  <circle cx="658" cy="32" r="6" fill="#BBF7D0"/>
+  <text x="706" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">系统运行: 1</text>
+
+  <rect x="768" y="15" width="118" height="34" rx="5" fill="#0284C7" stroke="#7DD3FC" stroke-width="1"/>
+  <text x="827" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">自动模式: 自动</text>
+
+  <rect x="896" y="15" width="126" height="34" rx="5" fill="#15803D" stroke="#86EFAC" stroke-width="1"/>
+  <text x="959" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">报警字=0 正常</text>
+
+  <text x="1040" y="27" font-size="13" fill="#E2E8F0">日期: \\本站点\$日期  \\本站点\$时间</text>
+  <text x="1040" y="48" font-size="12" fill="#FCD34D">当前用户: \\本站点\$用户名 (Lv.\\本站点\$访问权限)</text>
+
+  <!-- ==================== 左侧课题总览与系统架构卡片 (X=32, Y=88, W=784, H=624) ==================== -->
+  <rect x="32" y="88" width="784" height="624" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="32" y="88" width="784" height="42" rx="8" fill="#1E3A5F"/>
+  <text x="52" y="115" font-size="16" font-weight="bold" fill="#FFFFFF">系统概况与测控网络拓扑</text>
+  <text x="796" y="114" font-size="11" fill="#BAE6FD" text-anchor="end">坐标: (X=32, Y=88, W=784, H=624)</text>
+
+  <!-- 课题信息横幅 -->
+  <rect x="56" y="146" width="736" height="96" rx="6" fill="url(#heroGrad)" stroke="#CBD5E1"/>
+  <text x="424" y="180" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">花园分区自动浇灌监控系统（KingView 7.5 SP5）</text>
+  <text x="424" y="208" font-size="13" fill="#334155" text-anchor="middle">控制策略：土壤湿度滞环控制 + 高温阈值补偿 + 降雨快停慢复防抖 + 缺水量最大优先轮灌 + 防水锤顺序联锁</text>
+  <text x="424" y="230" font-size="12" fill="#64748B" text-anchor="middle">设计人：赵昌焊（2023b14053）    指导教师：杨启尧    控制器：西门子 S7-1200 CPU 1214C + SM1231 AI4</text>
+
+  <!-- 硬件通讯拓扑框图 (X=56, Y=258, W=736, H=274) -->
+  <rect x="56" y="258" width="736" height="274" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="5,3"/>
+  <text x="72" y="282" font-size="13" font-weight="bold" fill="#1E3A5F">三级测控架构示意图（可在组态王中用矩形+文本直接绘制）</text>
+
+  <!-- 上位机节点 -->
+  <rect x="86" y="320" width="180" height="110" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="86" y="320" width="180" height="28" rx="4" fill="#2563EB"/>
+  <text x="176" y="339" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">上位监控机 (SCADA)</text>
+  <text x="176" y="366" font-size="12" fill="#1E293B" text-anchor="middle">组态王 KingView 7.5 SP5</text>
+  <text x="176" y="388" font-size="12" fill="#1D4ED8" text-anchor="middle">IP: 192.168.0.10</text>
+  <text x="176" y="410" font-size="11" fill="#64748B" text-anchor="middle">52点数据词典 / 报警 / 报表</text>
+
+  <!-- 以太网连接箭头 -->
+  <line x1="266" y1="375" x2="338" y2="375" stroke="#0284C7" stroke-width="3"/>
+  <polygon points="338,369 350,375 338,381" fill="#0284C7"/>
+  <polygon points="278,369 266,375 278,381" fill="#0284C7"/>
+  <text x="308" y="358" font-size="11" font-weight="bold" fill="#0369A1" text-anchor="middle">S7 TCP (PUT/GET)</text>
+  <text x="308" y="396" font-size="11" fill="#475569" text-anchor="middle">DB1 非优化块</text>
+
+  <!-- PLC 节点 -->
+  <rect x="350" y="320" width="190" height="110" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <rect x="350" y="320" width="190" height="28" rx="4" fill="#16A34A"/>
+  <text x="445" y="339" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">现场控制器 (PLC1200)</text>
+  <text x="445" y="366" font-size="12" fill="#1E293B" text-anchor="middle">CPU 1214C + SM1231 AI4</text>
+  <text x="445" y="388" font-size="12" fill="#15803D" text-anchor="middle">IP: 192.168.0.1 (槽1)</text>
+  <text x="445" y="410" font-size="11" fill="#64748B" text-anchor="middle">一阶滤波 + 5状态防水锤</text>
+
+  <!-- 现场执行与传感层 -->
+  <line x1="540" y1="350" x2="590" y2="350" stroke="#475569" stroke-width="2"/>
+  <line x1="540" y1="400" x2="590" y2="400" stroke="#475569" stroke-width="2"/>
+
+  <rect x="590" y="308" width="180" height="58" rx="5" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="680" y="332" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="middle">执行机构 (DC24V/AC220V)</text>
+  <text x="680" y="352" font-size="11" fill="#431407" text-anchor="middle">水泵 KM1 + 电磁阀 YV1~YV3</text>
+
+  <rect x="590" y="380" width="180" height="58" rx="5" fill="#ECFDF5" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="680" y="404" font-size="12" font-weight="bold" fill="#115E59" text-anchor="middle">现场传感器 (4-20mA/0-10V)</text>
+  <text x="680" y="424" font-size="11" fill="#134E4A" text-anchor="middle">湿度×3 / 温度 / 水压 / 雨量 / 液位</text>
+
+  <text x="424" y="476" font-size="12" fill="#334155" text-anchor="middle">通讯诊断提示：运行态下若数值显示正常无问号，代表 S7-1200 TCP 通道握手成功；</text>
+  <text x="424" y="498" font-size="12" fill="#0369A1" text-anchor="middle">无传感器实物时，可在【主监控画面】开启 Sim_Mode=1 内置对象仿真模型直接演示全工况。</text>
+
+  <!-- 底部 4 个关键实时指标速览小卡 (Y=550, H=138) -->
+  <rect x="56" y="550" width="172" height="138" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="142" y="578" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">总管实时水压</text>
+  <rect x="76" y="592" width="132" height="44" rx="4" fill="#0F172A"/>
+  <text x="142" y="622" font-size="22" font-weight="bold" fill="#22C55E" text-anchor="middle">0.30 MPa</text>
+  <text x="142" y="662" font-size="11" fill="#475569" text-anchor="middle">绑定: \\本站点\管道压力</text>
+
+  <rect x="244" y="550" width="172" height="138" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="330" y="578" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">园区环境温度</text>
+  <rect x="264" y="592" width="132" height="44" rx="4" fill="#0F172A"/>
+  <text x="330" y="622" font-size="22" font-weight="bold" fill="#38BDF8" text-anchor="middle">25.0 ℃</text>
+  <text x="330" y="662" font-size="11" fill="#475569" text-anchor="middle">绑定: \\本站点\温度</text>
+
+  <rect x="432" y="550" width="172" height="138" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="518" y="578" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">当前浇灌分区</text>
+  <rect x="452" y="592" width="132" height="44" rx="4" fill="#0F172A"/>
+  <text x="518" y="622" font-size="20" font-weight="bold" fill="#FACC15" text-anchor="middle">3 区 (乔木)</text>
+  <text x="518" y="662" font-size="11" fill="#475569" text-anchor="middle">绑定: \\本站点\当前浇灌区</text>
+
+  <rect x="620" y="550" width="172" height="138" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="706" y="578" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">水泵累计运行</text>
+  <rect x="640" y="592" width="132" height="44" rx="4" fill="#0F172A"/>
+  <text x="706" y="622" font-size="20" font-weight="bold" fill="#A7F3D0" text-anchor="middle">1280 s</text>
+  <text x="706" y="662" font-size="11" fill="#475569" text-anchor="middle">绑定: \\本站点\水泵累计运行</text>
+
+  <!-- ==================== 右侧用户权限登录与快捷入口卡片 (X=840, Y=88, W=408, H=624) ==================== -->
+  <rect x="840" y="88" width="408" height="624" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="840" y="88" width="408" height="42" rx="8" fill="#1E3A5F"/>
+  <text x="860" y="115" font-size="16" font-weight="bold" fill="#FFFFFF">用户身份认证与权限管理</text>
+  <text x="1232" y="114" font-size="11" fill="#BAE6FD" text-anchor="end">(X=840, Y=88, W=408, H=624)</text>
+
+  <!-- 当前会话信息框 -->
+  <rect x="864" y="148" width="360" height="106" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="884" y="178" font-size="14" fill="#334155">当前登录账号：</text>
+  <text x="994" y="178" font-size="15" font-weight="bold" fill="#0F172A">##### (\\本站点\$用户名)</text>
+  <text x="884" y="208" font-size="14" fill="#334155">当前安全级别：</text>
+  <text x="994" y="208" font-size="15" font-weight="bold" fill="#2563EB">###   (\\本站点\$访问权限)</text>
+  <text x="884" y="236" font-size="12" fill="#64748B">提示：未登录时安全级别为 0，仅允许浏览画面</text>
+
+  <!-- 3 个权限操作按钮 -->
+  <rect x="864" y="272" width="172" height="48" rx="6" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="950" y="301" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">用户登录 LogOn()</text>
+  <text x="950" y="334" font-size="10" fill="#64748B" text-anchor="middle">(X=864,Y=272,172×48)</text>
+
+  <rect x="1052" y="272" width="172" height="48" rx="6" fill="#475569" stroke="#334155" stroke-width="1.5"/>
+  <text x="1138" y="301" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">用户注销 LogOff()</text>
+  <text x="1138" y="334" font-size="10" fill="#64748B" text-anchor="middle">(X=1052,Y=272,172×48)</text>
+
+  <rect x="864" y="348" width="360" height="44" rx="6" fill="#0D9488" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="1044" y="375" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">修改当前用户口令  ChangePassword()</text>
+
+  <!-- 三级权限对照说明表 -->
+  <rect x="864" y="414" width="360" height="176" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="864" y="414" width="360" height="32" rx="4" fill="#E2E8F0"/>
+  <text x="880" y="435" font-size="13" font-weight="bold" fill="#1E293B">角色账号</text>
+  <text x="975" y="435" font-size="13" font-weight="bold" fill="#1E293B">级别</text>
+  <text x="1040" y="435" font-size="13" font-weight="bold" fill="#1E293B">允许操作范围</text>
+
+  <line x1="864" y1="490" x2="1224" y2="490" stroke="#E2E8F0"/>
+  <line x1="864" y1="538" x2="1224" y2="538" stroke="#E2E8F0"/>
+
+  <text x="880" y="472" font-size="13" fill="#0F172A">操作员</text>
+  <text x="978" y="472" font-size="13" font-weight="bold" fill="#0284C7">100</text>
+  <text x="1040" y="472" font-size="12" fill="#334155">画面监视、自动启停、报警确认</text>
+
+  <text x="880" y="518" font-size="13" fill="#0F172A">工程师</text>
+  <text x="978" y="518" font-size="13" font-weight="bold" fill="#D97706">500</text>
+  <text x="1040" y="518" font-size="12" fill="#334155">修改湿度/高温参数、手动调试泵阀</text>
+
+  <text x="880" y="566" font-size="13" fill="#0F172A">管理员</text>
+  <text x="978" y="566" font-size="13" font-weight="bold" fill="#DC2626">900</text>
+  <text x="1040" y="566" font-size="12" fill="#334155">用户管理、仿真开关、退出运行系统</text>
+
+  <!-- 进入主监控大按钮 -->
+  <rect x="864" y="614" width="360" height="68" rx="8" fill="#16A34A" stroke="#15803D" stroke-width="2"/>
+  <text x="1044" y="646" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">进入主监控工艺画面 →</text>
+  <text x="1044" y="669" font-size="11" fill="#DCFCE7" text-anchor="middle">弹起脚本: ShowPicture("02_主监控画面");  (X=864,Y=614,360×68)</text>
+
+  <!-- ==================== 公共底栏导航区 (X=0, Y=736, W=1280, H=64) ==================== -->
+  <rect x="0" y="736" width="1280" height="64" fill="#1E293B"/>
+  <rect x="0" y="736" width="1280" height="2" fill="#475569"/>
+
+  <!-- 5 个主画面切换按钮 (当前页高亮蓝色) -->
+  <rect x="24" y="747" width="184" height="42" rx="6" fill="#0284C7" stroke="#7DD3FC" stroke-width="2"/>
+  <text x="116" y="773" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">[1] 登录与首页 ●</text>
+
+  <rect x="224" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="316" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[2] 主监控画面</text>
+
+  <rect x="424" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="516" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[3] 参数设置</text>
+
+  <rect x="624" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="716" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[4] 报警监控</text>
+
+  <rect x="824" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="916" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[5] 曲线与报表</text>
+
+  <rect x="1036" y="747" width="104" height="42" rx="6" fill="#2563EB" stroke="#60A5FA"/>
+  <text x="1088" y="773" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">切换账号</text>
+
+  <rect x="1152" y="747" width="104" height="42" rx="6" fill="#991B1B" stroke="#F87171"/>
+  <text x="1204" y="773" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">退出系统</text>
+</svg>

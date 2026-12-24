@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <defs>
+    <linearGradient id="hdrGrad3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14294B"/>
+      <stop offset="100%" stop-color="#1F4277"/>
+    </linearGradient>
+    <pattern id="grid20" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#CBD5E1"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="800" fill="#E8EEF5"/>
+  <rect x="0" y="64" width="1280" height="672" fill="url(#grid20)"/>
+
+  <!-- ==================== 公共顶栏 (0,0,1280x64) ==================== -->
+  <rect x="0" y="0" width="1280" height="64" fill="url(#hdrGrad3)"/>
+  <rect x="0" y="62" width="1280" height="2" fill="#38BDF8"/>
+  <text x="24" y="29" font-size="20" font-weight="bold" fill="#FFFFFF">基于 PLC 和组态王的花园浇灌控制系统</text>
+  <text x="24" y="50" font-size="12" fill="#93C5FD">画面 03：工艺参数整定画面（须工程师权限 $访问权限 &gt;= 500 可修改，写入 DB1 RETAIN 掉电保持）</text>
+
+  <rect x="640" y="15" width="118" height="34" rx="5" fill="#16A34A" stroke="#86EFAC"/>
+  <circle cx="658" cy="32" r="6" fill="#BBF7D0"/>
+  <text x="706" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">系统运行: 1</text>
+  <rect x="768" y="15" width="118" height="34" rx="5" fill="#0284C7" stroke="#7DD3FC"/>
+  <text x="827" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">自动模式: 自动</text>
+  <rect x="896" y="15" width="126" height="34" rx="5" fill="#15803D" stroke="#86EFAC"/>
+  <text x="959" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">报警字=0 正常</text>
+  <text x="1040" y="27" font-size="13" fill="#E2E8F0">日期: \\本站点\$日期  \\本站点\$时间</text>
+  <text x="1040" y="48" font-size="12" fill="#FCD34D">当前用户: \\本站点\$用户名 (Lv.\\本站点\$访问权限)</text>
+
+  <!-- ==================== 左侧卡片：三分区土壤湿度滞环阈值矩阵 (X=28, Y=84, W=768, H=422) ==================== -->
+  <rect x="28" y="84" width="768" height="422" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="28" y="84" width="768" height="40" rx="6" fill="#1E3A5F"/>
+  <text x="48" y="110" font-size="15" font-weight="bold" fill="#FFFFFF">分区土壤湿度滞环控制参数整定（模拟量输入连接，安全级别 &gt;= 500）</text>
+  <text x="780" y="110" font-size="11" fill="#BAE6FD" text-anchor="end">(X=28, Y=84, W=768, H=422)</text>
+
+  <!-- 表头 -->
+  <rect x="48" y="140" width="728" height="38" rx="4" fill="#E2E8F0"/>
+  <text x="115" y="164" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">浇灌分区 / 植被</text>
+  <text x="255" y="164" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">当前实测湿度</text>
+  <text x="405" y="164" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">启动下限 (%RH)</text>
+  <text x="565" y="164" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">停止上限 (%RH)</text>
+  <text x="705" y="164" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">园林推荐值</text>
+
+  <!-- 第1行：1区草坪 -->
+  <rect x="48" y="190" width="728" height="68" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="115" y="220" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">1 区：草坪喷灌</text>
+  <text x="115" y="242" font-size="11" fill="#64748B" text-anchor="middle">浅根系需高频保湿</text>
+  <rect x="200" y="203" width="110" height="42" rx="4" fill="#0F172A"/>
+  <text x="255" y="230" font-size="17" font-weight="bold" fill="#38BDF8" text-anchor="middle">50.0 %</text>
+  <rect x="345" y="203" width="120" height="42" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="405" y="226" font-size="16" font-weight="bold" fill="#1D4ED8" text-anchor="middle">35.0</text>
+  <text x="405" y="241" font-size="9" fill="#64748B" text-anchor="middle">湿度下限1 (DB1.2)</text>
+  <rect x="505" y="203" width="120" height="42" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="565" y="226" font-size="16" font-weight="bold" fill="#15803D" text-anchor="middle">60.0</text>
+  <text x="565" y="241" font-size="9" fill="#64748B" text-anchor="middle">湿度上限1 (DB1.14)</text>
+  <text x="705" y="229" font-size="13" font-weight="bold" fill="#0369A1" text-anchor="middle">40.0 ~ 65.0</text>
+
+  <!-- 第2行：2区花卉 -->
+  <rect x="48" y="270" width="728" height="68" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="115" y="300" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">2 区：花卉滴灌</text>
+  <text x="115" y="322" font-size="11" fill="#64748B" text-anchor="middle">中根系防积水烂根</text>
+  <rect x="200" y="283" width="110" height="42" rx="4" fill="#0F172A"/>
+  <text x="255" y="310" font-size="17" font-weight="bold" fill="#38BDF8" text-anchor="middle">42.0 %</text>
+  <rect x="345" y="283" width="120" height="42" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="405" y="306" font-size="16" font-weight="bold" fill="#1D4ED8" text-anchor="middle">35.0</text>
+  <text x="405" y="321" font-size="9" fill="#64748B" text-anchor="middle">湿度下限2 (DB1.6)</text>
+  <rect x="505" y="283" width="120" height="42" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="565" y="306" font-size="16" font-weight="bold" fill="#15803D" text-anchor="middle">60.0</text>
+  <text x="565" y="321" font-size="9" fill="#64748B" text-anchor="middle">湿度上限2 (DB1.18)</text>
+  <text x="705" y="309" font-size="13" font-weight="bold" fill="#0369A1" text-anchor="middle">35.0 ~ 60.0</text>
+
+  <!-- 第3行：3区乔木 -->
+  <rect x="48" y="350" width="728" height="68" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="115" y="380" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">3 区：乔木微喷</text>
+  <text x="115" y="402" font-size="11" fill="#64748B" text-anchor="middle">深根系耐旱深浇</text>
+  <rect x="200" y="363" width="110" height="42" rx="4" fill="#0F172A"/>
+  <text x="255" y="390" font-size="17" font-weight="bold" fill="#4ADE80" text-anchor="middle">31.5 %</text>
+  <rect x="345" y="363" width="120" height="42" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="405" y="386" font-size="16" font-weight="bold" fill="#1D4ED8" text-anchor="middle">35.0</text>
+  <text x="405" y="401" font-size="9" fill="#64748B" text-anchor="middle">湿度下限3 (DB1.10)</text>
+  <rect x="505" y="363" width="120" height="42" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="565" y="386" font-size="16" font-weight="bold" fill="#15803D" text-anchor="middle">60.0</text>
+  <text x="565" y="401" font-size="9" fill="#64748B" text-anchor="middle">湿度上限3 (DB1.22)</text>
+  <text x="705" y="389" font-size="13" font-weight="bold" fill="#0369A1" text-anchor="middle">30.0 ~ 55.0</text>
+
+  <!-- 一键写入推荐梯度配方按钮 + 默认复位按钮 -->
+  <rect x="48" y="436" width="352" height="50" rx="6" fill="#0284C7" stroke="#0369A1" stroke-width="1.5"/>
+  <text x="224" y="466" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">★ 一键加载园林差异化推荐参数 (40/65, 35/60, 30/55)</text>
+
+  <rect x="424" y="436" width="352" height="50" rx="6" fill="#475569" stroke="#334155" stroke-width="1.5"/>
+  <text x="600" y="466" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">↺ 恢复出厂统一默认参数 (35~60%, 32℃, 900s)</text>
+
+  <!-- ==================== 右侧卡片：高温联动、超时保护与定时轮灌设置 (X=816, Y=84, W=436, H=422) ==================== -->
+  <rect x="816" y="84" width="436" height="422" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="816" y="84" width="436" height="40" rx="6" fill="#1E3A5F"/>
+  <text x="836" y="110" font-size="15" font-weight="bold" fill="#FFFFFF">全局气象补偿、超时与定时参数</text>
+  <text x="1236" y="110" font-size="11" fill="#BAE6FD" text-anchor="end">(X=816, Y=84, W=436, H=422)</text>
+
+  <!-- 参数行1：高温阈值 -->
+  <rect x="836" y="140" width="396" height="64" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="852" y="166" font-size="14" font-weight="bold" fill="#0F172A">高温补偿触发阈值 (℃)</text>
+  <text x="852" y="188" font-size="11" fill="#64748B">范围 0~60℃，温度高于此值自动提高下限</text>
+  <rect x="1096" y="150" width="120" height="44" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="1156" y="174" font-size="17" font-weight="bold" fill="#C2410C" text-anchor="middle">32.0</text>
+  <text x="1156" y="189" font-size="9" fill="#7C2D12" text-anchor="middle">高温阈值 (DB1.26)</text>
+
+  <!-- 参数行2：高温补偿量 -->
+  <rect x="836" y="216" width="396" height="64" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="852" y="242" font-size="14" font-weight="bold" fill="#0F172A">高温下限上浮补偿量 (%RH)</text>
+  <text x="852" y="264" font-size="11" fill="#64748B">范围 0~20%，最大不超过(上限−5%)</text>
+  <rect x="1096" y="226" width="120" height="44" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="1156" y="250" font-size="17" font-weight="bold" fill="#C2410C" text-anchor="middle">5.0</text>
+  <text x="1156" y="265" font-size="9" fill="#7C2D12" text-anchor="middle">高温补偿量 (DB1.30)</text>
+
+  <!-- 参数行3：单区最长时间 -->
+  <rect x="836" y="292" width="396" height="64" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="852" y="318" font-size="14" font-weight="bold" fill="#0F172A">单区最长连续浇灌时间 (s)</text>
+  <text x="852" y="340" font-size="11" fill="#64748B">范围 60~3600s，超时休眠30min并报警告</text>
+  <rect x="1096" y="302" width="120" height="44" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="1156" y="326" font-size="17" font-weight="bold" fill="#1D4ED8" text-anchor="middle">900</text>
+  <text x="1156" y="341" font-size="9" fill="#1E3A8A" text-anchor="middle">单区最长时间 (DB1.34)</text>
+
+  <!-- 参数行4：每日定时触发时间 -->
+  <rect x="836" y="368" width="396" height="118" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="852" y="396" font-size="14" font-weight="bold" fill="#0F172A">每日定时轮灌启动时刻 (HH : MM)</text>
+  <text x="852" y="416" font-size="11" fill="#64748B">当【定时模式=1】时，PLC 读取本地时钟每日准点触发一轮</text>
+
+  <rect x="880" y="430" width="116" height="44" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="938" y="454" font-size="18" font-weight="bold" fill="#1D4ED8" text-anchor="middle">06 时</text>
+  <text x="938" y="469" font-size="9" fill="#64748B" text-anchor="middle">定时_时 (DB1.38)</text>
+
+  <text x="1018" y="458" font-size="22" font-weight="bold" fill="#1E293B" text-anchor="middle">:</text>
+
+  <rect x="1040" y="430" width="116" height="44" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="1098" y="454" font-size="18" font-weight="bold" fill="#1D4ED8" text-anchor="middle">00 分</text>
+  <text x="1098" y="469" font-size="9" fill="#64748B" text-anchor="middle">定时_分 (DB1.40)</text>
+
+  <!-- ==================== 底部说明卡片：PLC FC2 ParamCheck 保护规则与控制曲线示意 (X=28, Y=520, W=1224, H=198) ==================== -->
+  <rect x="28" y="520" width="1224" height="198" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="28" y="520" width="1224" height="34" rx="6" fill="#334155"/>
+  <text x="48" y="542" font-size="14" font-weight="bold" fill="#FFFFFF">防呆保护机制与滞环控制原理提示（答辩展示区，直接用静态文本+折线绘于画面底部）</text>
+  <text x="1236" y="542" font-size="11" fill="#CBD5E1" text-anchor="end">(X=28, Y=520, W=1224, H=198)</text>
+
+  <!-- 左侧文字规则 -->
+  <text x="52" y="580" font-size="13" font-weight="bold" fill="#1E3A8A">1. PLC 侧 FC2 ParamCheck 实时双向限幅保护（防止上位机误输入）：</text>
+  <text x="68" y="604" font-size="12" fill="#334155">• 湿度下限自动钳位于 5.0 ~ 90.0 %RH；湿度上限强制满足 ≥ (下限 + 5.0 %RH) 且 ≤ 100.0 %RH，死区回差至少 5% 严防阀门频繁抖动。</text>
+  <text x="68" y="628" font-size="12" fill="#334155">• 单区最长时间自动钳位于 60 ~ 3600 s；定时小时超出 0~23 自动回退 6 时，分钟超出 0~59 自动回退 0 分。</text>
+  <text x="52" y="658" font-size="13" font-weight="bold" fill="#9A3412">2. 高温动态补偿公式（FB3 ZoneCtrl）：</text>
+  <text x="68" y="682" font-size="12" fill="#334155">• 当实测温度 &gt; 高温阈值(32℃) 时，有效启动下限 Low_eff = min(设定下限 + 高温补偿量, 设定上限 − 5.0)，提前补水抵消强烈蒸腾。</text>
+  <text x="68" y="704" font-size="12" fill="#15803D">• 组态王输入框安全配置：双击各蓝色/橙色数值文本 → 勾选【模拟值输入】与【模拟值输出】 → 安全区设【工程师 / 优先级 500】。</text>
+
+  <!-- 右侧迷你滞环示意框 -->
+  <rect x="910" y="564" width="320" height="138" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="1070" y="584" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">滞环回差动作示意</text>
+  <line x1="940" y1="605" x2="1200" y2="605" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="945" y="600" font-size="10" fill="#15803D">上限 60% (满湿停浇)</text>
+  <line x1="940" y1="660" x2="1200" y2="660" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="945" y="675" font-size="10" fill="#C2410C">下限 35% (高温时升至40%)</text>
+  <polyline points="950,625 995,665 1065,602 1140,645 1190,665" fill="none" stroke="#0284C7" stroke-width="2.5"/>
+  <circle cx="995" cy="665" r="4" fill="#DC2626"/>
+  <text x="1005" y="690" font-size="10" fill="#DC2626">触发请求</text>
+  <circle cx="1065" cy="602" r="4" fill="#16A34A"/>
+  <text x="1075" y="599" font-size="10" fill="#16A34A">撤销请求</text>
+
+  <!-- ==================== 公共底栏导航区 (0,736,1280x64) ==================== -->
+  <rect x="0" y="736" width="1280" height="64" fill="#1E293B"/>
+  <rect x="0" y="736" width="1280" height="2" fill="#475569"/>
+
+  <rect x="24" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="116" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[1] 登录与首页</text>
+
+  <rect x="224" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="316" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[2] 主监控画面</text>
+
+  <rect x="424" y="747" width="184" height="42" rx="6" fill="#0284C7" stroke="#7DD3FC" stroke-width="2"/>
+  <text x="516" y="773" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">[3] 参数设置 ●</text>
+
+  <rect x="624" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="716" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[4] 报警监控</text>
+
+  <rect x="824" y="747" width="184" height="42" rx="6" fill="#334155" stroke="#64748B"/>
+  <text x="916" y="773" font-size="14" fill="#E2E8F0" text-anchor="middle">[5] 曲线与报表</text>
+
+  <rect x="1036" y="747" width="104" height="42" rx="6" fill="#2563EB" stroke="#60A5FA"/>
+  <text x="1088" y="773" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">切换账号</text>
+
+  <rect x="1152" y="747" width="104" height="42" rx="6" fill="#991B1B" stroke="#F87171"/>
+  <text x="1204" y="773" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">退出系统</text>
+</svg>
