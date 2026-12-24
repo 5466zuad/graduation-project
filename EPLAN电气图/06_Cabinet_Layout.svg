@@ -75,7 +75,7 @@
 <line x1="387.00" y1="292.00" x2="387.00" y2="274.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
 <text x="340.00" y="260.50" font-size="4.01" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">基于PLC和组态王的花园浇灌控制系统设计</text>
 <text x="276.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  名</text>
-<text x="307.00" y="269.50" font-size="3.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">控制柜盘面与柜内元件布置图</text>
+<text x="307.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">控制柜盘面与柜内元件布置图</text>
 <text x="338.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  号</text>
 <text x="382.00" y="269.50" font-size="3.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">EPLAN-06</text>
 <text x="276.00" y="278.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">设  计</text>
@@ -193,7 +193,11 @@
 <line x1="387.00" y1="209.00" x2="387.00" y2="201.50" stroke="#777777" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
 <line x1="387.00" y1="201.50" x2="240.00" y2="201.50" stroke="#777777" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
 <line x1="240.00" y1="201.50" x2="240.00" y2="209.00" stroke="#777777" stroke-width="0.18" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<line x1="249.00" y1="81.00" x2="378.00" y2="81.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="248.00" y1="81.00" x2="252.00" y2="81.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="298.00" y1="81.00" x2="300.00" y2="81.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="325.00" y1="81.00" x2="327.00" y2="81.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="332.00" y1="81.00" x2="335.00" y2="81.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="375.00" y1="81.00" x2="379.00" y2="81.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
 <rect x="252.00" y="65.00" width="46.00" height="32.00" fill="#E3F2FD" stroke="none"/>
 <line x1="252.00" y1="97.00" x2="298.00" y2="97.00" stroke="#1B2631" stroke-width="0.38" stroke-linecap="round"/>
 <line x1="298.00" y1="97.00" x2="298.00" y2="65.00" stroke="#1B2631" stroke-width="0.38" stroke-linecap="round"/>
@@ -220,7 +224,14 @@
 <line x1="335.00" y1="65.00" x2="335.00" y2="97.00" stroke="#1B2631" stroke-width="0.38" stroke-linecap="round"/>
 <text x="355.00" y="77.00" font-size="2.42" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">U1 开关电源</text>
 <text x="355.00" y="87.00" font-size="2.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NDR-240-24</text>
-<line x1="249.00" y1="134.00" x2="378.00" y2="134.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="248.00" y1="134.00" x2="251.00" y2="134.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="269.00" y1="134.00" x2="271.00" y2="134.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="286.00" y1="134.00" x2="288.00" y2="134.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="303.00" y1="134.00" x2="305.00" y2="134.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="322.00" y1="134.00" x2="325.00" y2="134.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="337.00" y1="134.00" x2="339.00" y2="134.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="351.00" y1="134.00" x2="353.00" y2="134.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="365.00" y1="134.00" x2="367.00" y2="134.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
 <rect x="251.00" y="119.00" width="18.00" height="30.00" fill="#FFEBEE" stroke="none"/>
 <line x1="251.00" y1="149.00" x2="269.00" y2="149.00" stroke="#111111" stroke-width="0.32" stroke-linecap="round"/>
 <line x1="269.00" y1="149.00" x2="269.00" y2="119.00" stroke="#111111" stroke-width="0.32" stroke-linecap="round"/>
@@ -277,7 +288,11 @@
 <line x1="367.00" y1="119.00" x2="367.00" y2="149.00" stroke="#111111" stroke-width="0.32" stroke-linecap="round"/>
 <text x="373.00" y="130.00" font-size="2.30" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">KA4</text>
 <text x="373.00" y="140.00" font-size="1.89" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">阀3</text>
-<line x1="249.00" y1="180.00" x2="378.00" y2="180.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="248.00" y1="180.00" x2="251.00" y2="180.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="284.00" y1="180.00" x2="287.00" y2="180.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="307.00" y1="180.00" x2="309.00" y2="180.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="329.00" y1="180.00" x2="331.00" y2="180.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
+<line x1="352.00" y1="180.00" x2="354.00" y2="180.00" stroke="#777777" stroke-width="0.70" stroke-linecap="round"/>
 <rect x="251.00" y="165.00" width="33.00" height="30.00" fill="#FFEBEE" stroke="none"/>
 <line x1="251.00" y1="195.00" x2="284.00" y2="195.00" stroke="#C62828" stroke-width="0.38" stroke-linecap="round"/>
 <line x1="284.00" y1="195.00" x2="284.00" y2="165.00" stroke="#C62828" stroke-width="0.38" stroke-linecap="round"/>

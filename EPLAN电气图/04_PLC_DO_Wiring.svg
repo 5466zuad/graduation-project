@@ -75,7 +75,7 @@
 <line x1="387.00" y1="292.00" x2="387.00" y2="274.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
 <text x="340.00" y="260.50" font-size="4.01" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">基于PLC和组态王的花园浇灌控制系统设计</text>
 <text x="276.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  名</text>
-<text x="307.00" y="269.50" font-size="3.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">PLC 数字量输出 (DO) 及联锁驱动图</text>
+<text x="307.00" y="269.50" font-size="2.51" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">PLC 数字量输出 (DO) 及联锁驱动图</text>
 <text x="338.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  号</text>
 <text x="382.00" y="269.50" font-size="3.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">EPLAN-04</text>
 <text x="276.00" y="278.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">设  计</text>
@@ -91,10 +91,19 @@
 <line x1="35.00" y1="23.00" x2="395.00" y2="23.00" stroke="#1565C0" stroke-width="0.45" stroke-linecap="round"/>
 <text x="37.00" y="20.00" font-size="2.83" fill="#1565C0" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">+24V_P (来自 EPLAN-02 FU2 3A)</text>
 <rect x="35.00" y="31.00" width="360.00" height="42.00" fill="#F9FBFD" stroke="none"/>
-<line x1="35.00" y1="73.00" x2="395.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="35.00" y1="73.00" x2="35.00" y2="31.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
 <line x1="395.00" y1="73.00" x2="395.00" y2="31.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="395.00" y1="31.00" x2="35.00" y2="31.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="35.00" y1="31.00" x2="35.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="35.00" y1="31.00" x2="54.00" y2="31.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="56.00" y1="31.00" x2="395.00" y2="31.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="35.00" y1="73.00" x2="74.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="76.00" y1="73.00" x2="99.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="101.00" y1="73.00" x2="144.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="146.00" y1="73.00" x2="189.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="191.00" y1="73.00" x2="234.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="236.00" y1="73.00" x2="279.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="281.00" y1="73.00" x2="324.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="326.00" y1="73.00" x2="367.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="369.00" y1="73.00" x2="395.00" y2="73.00" stroke="#1B2631" stroke-width="0.45" stroke-linecap="round"/>
 <text x="215.00" y="41.00" font-size="3.30" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">-K1 : CPU 1214C 数字量输出单元 (24VDC 晶体管输出，单点最大 0.5A；已用 7 点，余 3 点)</text>
 <circle cx="55.00" cy="31.00" r="1.00" fill="#FFFFFF" stroke="#1B2631" stroke-width="0.35"/>
 <text x="55.00" y="36.00" font-size="2.60" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">3L+</text>
@@ -224,16 +233,16 @@
 <text x="368.00" y="53.00" font-size="2.24" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">HA_Alarm</text>
 <line x1="368.00" y1="74.00" x2="368.00" y2="99.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <text x="369.50" y="85.00" font-size="2.24" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">DO06</text>
-<line x1="368.00" y1="99.00" x2="368.00" y2="102.50" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
-<line x1="368.00" y1="107.50" x2="368.00" y2="111.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
-<rect x="364.50" y="102.50" width="7.00" height="5.00" fill="#FFFFFF" stroke="none"/>
-<line x1="364.50" y1="107.50" x2="371.50" y2="107.50" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
-<line x1="371.50" y1="107.50" x2="371.50" y2="102.50" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
-<line x1="371.50" y1="102.50" x2="364.50" y2="102.50" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
-<line x1="364.50" y1="102.50" x2="364.50" y2="107.50" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
-<polyline points="370.80,107.50 370.76,107.01 370.63,106.54 370.42,106.10 370.14,105.70 369.80,105.36 369.40,105.08 368.96,104.87 368.49,104.74 368.00,104.70 367.51,104.74 367.04,104.87 366.60,105.08 366.20,105.36 365.86,105.70 365.58,106.10 365.37,106.54 365.24,107.01 365.20,107.50" fill="none" stroke="#111111" stroke-width="0.30"/>
-<text x="372.20" y="103.80" font-size="2.71" fill="#111111" text-anchor="start" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">HA1</text>
-<text x="372.20" y="106.50" font-size="2.36" fill="#111111" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">报警蜂鸣器</text>
+<line x1="368.00" y1="99.00" x2="368.00" y2="102.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="368.00" y1="108.00" x2="368.00" y2="111.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<rect x="365.50" y="102.00" width="5.00" height="6.00" fill="#FFFFFF" stroke="none"/>
+<line x1="365.50" y1="108.00" x2="370.50" y2="108.00" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="370.50" y1="108.00" x2="370.50" y2="102.00" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="370.50" y1="102.00" x2="365.50" y2="102.00" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="365.50" y1="102.00" x2="365.50" y2="108.00" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
+<polyline points="365.50,102.70 365.10,102.73 364.71,102.84 364.35,103.01 364.02,103.24 363.74,103.52 363.51,103.85 363.34,104.21 363.23,104.60 363.20,105.00 363.23,105.40 363.34,105.79 363.51,106.15 363.74,106.48 364.02,106.76 364.35,106.99 364.71,107.16 365.10,107.27 365.50,107.30" fill="none" stroke="#111111" stroke-width="0.30"/>
+<text x="371.80" y="103.80" font-size="2.71" fill="#111111" text-anchor="start" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">HA1</text>
+<text x="371.80" y="106.50" font-size="2.36" fill="#111111" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">报警蜂鸣器</text>
 <line x1="368.00" y1="111.00" x2="368.00" y2="135.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="368.00" cy="135.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
 <circle cx="368.00" cy="135.00" r="0.29" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
@@ -280,7 +289,8 @@
 <text x="113.20" y="216.50" font-size="2.01" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">A1</text>
 <text x="113.20" y="225.50" font-size="2.01" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">A2</text>
 <text x="112.00" y="221.00" font-size="2.71" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">KM1</text>
-<text x="106.80" y="221.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">水泵接触器(DC24V)</text>
+<text x="106.20" y="219.50" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">水泵接触器</text>
+<text x="106.20" y="222.50" font-size="2.12" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">(DC24V 5.5W)</text>
 <line x1="112.00" y1="227.00" x2="112.00" y2="241.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="112.00" cy="241.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
 <circle cx="112.00" cy="241.00" r="0.29" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
@@ -307,10 +317,10 @@
 <text x="207.50" y="174.70" font-size="2.12" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">13</text>
 <text x="207.50" y="183.30" font-size="2.12" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">14</text>
 <text x="202.80" y="179.00" font-size="2.71" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">KA2</text>
-<line x1="206.00" y1="185.00" x2="206.00" y2="193.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="206.00" y1="185.00" x2="206.00" y2="192.15" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="206.00" y1="193.85" x2="206.00" y2="210.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="206.00" cy="193.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="203.80" y="193.00" font-size="2.48" fill="#00838F" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X2:1</text>
-<line x1="206.00" y1="194.00" x2="206.00" y2="210.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="206.00" y1="210.00" x2="206.00" y2="213.50" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="206.00" y1="220.50" x2="206.00" y2="224.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <rect x="202.00" y="213.50" width="8.00" height="7.00" fill="#FFFFFF" stroke="none"/>
@@ -326,10 +336,10 @@
 <line x1="199.50" y1="214.50" x2="196.50" y2="214.50" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
 <text x="195.00" y="215.40" font-size="2.83" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">YV1</text>
 <text x="195.00" y="218.60" font-size="2.24" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">1区电磁阀(18W)</text>
-<line x1="206.00" y1="224.00" x2="206.00" y2="233.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="206.00" y1="224.00" x2="206.00" y2="232.15" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="206.00" y1="233.85" x2="206.00" y2="241.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="206.00" cy="233.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="203.80" y="233.00" font-size="2.48" fill="#00838F" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X2:2</text>
-<line x1="206.00" y1="234.00" x2="206.00" y2="241.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="206.00" cy="241.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
 <circle cx="206.00" cy="241.00" r="0.29" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
 <line x1="206.00" y1="210.00" x2="216.50" y2="210.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
@@ -355,10 +365,10 @@
 <text x="283.50" y="174.70" font-size="2.12" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">13</text>
 <text x="283.50" y="183.30" font-size="2.12" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">14</text>
 <text x="278.80" y="179.00" font-size="2.71" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">KA3</text>
-<line x1="282.00" y1="185.00" x2="282.00" y2="193.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="282.00" y1="185.00" x2="282.00" y2="192.15" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="282.00" y1="193.85" x2="282.00" y2="210.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="282.00" cy="193.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="279.80" y="193.00" font-size="2.48" fill="#00838F" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X2:3</text>
-<line x1="282.00" y1="194.00" x2="282.00" y2="210.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="282.00" y1="210.00" x2="282.00" y2="213.50" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="282.00" y1="220.50" x2="282.00" y2="224.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <rect x="278.00" y="213.50" width="8.00" height="7.00" fill="#FFFFFF" stroke="none"/>
@@ -374,10 +384,10 @@
 <line x1="275.50" y1="214.50" x2="272.50" y2="214.50" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
 <text x="271.00" y="215.40" font-size="2.83" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">YV2</text>
 <text x="271.00" y="218.60" font-size="2.24" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">2区电磁阀(18W)</text>
-<line x1="282.00" y1="224.00" x2="282.00" y2="233.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="282.00" y1="224.00" x2="282.00" y2="232.15" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="282.00" y1="233.85" x2="282.00" y2="241.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="282.00" cy="233.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="279.80" y="233.00" font-size="2.48" fill="#00838F" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X2:4</text>
-<line x1="282.00" y1="234.00" x2="282.00" y2="241.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="282.00" cy="241.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
 <circle cx="282.00" cy="241.00" r="0.29" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
 <line x1="282.00" y1="210.00" x2="292.50" y2="210.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
@@ -403,10 +413,10 @@
 <text x="359.50" y="174.70" font-size="2.12" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">13</text>
 <text x="359.50" y="183.30" font-size="2.12" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">14</text>
 <text x="354.80" y="179.00" font-size="2.71" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">KA4</text>
-<line x1="358.00" y1="185.00" x2="358.00" y2="193.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="358.00" y1="185.00" x2="358.00" y2="192.15" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="358.00" y1="193.85" x2="358.00" y2="210.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="358.00" cy="193.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="355.80" y="193.00" font-size="2.48" fill="#00838F" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X2:5</text>
-<line x1="358.00" y1="194.00" x2="358.00" y2="210.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="358.00" y1="210.00" x2="358.00" y2="213.50" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <line x1="358.00" y1="220.50" x2="358.00" y2="224.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <rect x="354.00" y="213.50" width="8.00" height="7.00" fill="#FFFFFF" stroke="none"/>
@@ -422,10 +432,10 @@
 <line x1="351.50" y1="214.50" x2="348.50" y2="214.50" stroke="#111111" stroke-width="0.30" stroke-linecap="round"/>
 <text x="347.00" y="215.40" font-size="2.83" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">YV3</text>
 <text x="347.00" y="218.60" font-size="2.24" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">3区电磁阀(18W)</text>
-<line x1="358.00" y1="224.00" x2="358.00" y2="233.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="358.00" y1="224.00" x2="358.00" y2="232.15" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="358.00" y1="233.85" x2="358.00" y2="241.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="358.00" cy="233.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="355.80" y="233.00" font-size="2.48" fill="#00838F" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X2:6</text>
-<line x1="358.00" y1="234.00" x2="358.00" y2="241.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
 <circle cx="358.00" cy="241.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
 <circle cx="358.00" cy="241.00" r="0.29" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
 <line x1="358.00" y1="210.00" x2="368.50" y2="210.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>

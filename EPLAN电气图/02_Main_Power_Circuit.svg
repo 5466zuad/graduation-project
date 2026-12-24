@@ -75,7 +75,7 @@
 <line x1="387.00" y1="292.00" x2="387.00" y2="274.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
 <text x="340.00" y="260.50" font-size="4.01" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">基于PLC和组态王的花园浇灌控制系统设计</text>
 <text x="276.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  名</text>
-<text x="307.00" y="269.50" font-size="3.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">主电路与控制电源配电原理图</text>
+<text x="307.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">主电路与控制电源配电原理图</text>
 <text x="338.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  号</text>
 <text x="382.00" y="269.50" font-size="3.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">EPLAN-02</text>
 <text x="276.00" y="278.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">设  计</text>
@@ -92,147 +92,153 @@
 <text x="38.00" y="32.00" font-size="3.30" fill="#C62828" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">L</text>
 <text x="38.00" y="42.00" font-size="3.30" fill="#1565C0" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">N</text>
 <text x="38.00" y="52.00" font-size="3.30" fill="#2E7D32" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">PE</text>
-<line x1="48.00" y1="32.00" x2="390.00" y2="32.00" stroke="#C62828" stroke-width="0.50" stroke-linecap="round"/>
-<line x1="48.00" y1="42.00" x2="390.00" y2="42.00" stroke="#1565C0" stroke-width="0.50" stroke-linecap="round"/>
-<line x1="48.00" y1="52.00" x2="390.00" y2="52.00" stroke="#2E7D32" stroke-width="0.45" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="48.00" y1="32.00" x2="63.15" y2="32.00" stroke="#C62828" stroke-width="0.50" stroke-linecap="round"/>
+<line x1="64.85" y1="32.00" x2="390.00" y2="32.00" stroke="#C62828" stroke-width="0.50" stroke-linecap="round"/>
+<line x1="48.00" y1="42.00" x2="63.15" y2="42.00" stroke="#1565C0" stroke-width="0.50" stroke-linecap="round"/>
+<line x1="64.85" y1="42.00" x2="390.00" y2="42.00" stroke="#1565C0" stroke-width="0.50" stroke-linecap="round"/>
+<line x1="48.00" y1="52.00" x2="63.15" y2="52.00" stroke="#2E7D32" stroke-width="0.45" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="64.85" y1="52.00" x2="390.00" y2="52.00" stroke="#2E7D32" stroke-width="0.45" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
 <circle cx="64.00" cy="32.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="64.00" y="29.00" font-size="2.48" fill="#00838F" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:L</text>
 <circle cx="64.00" cy="42.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="64.00" y="39.00" font-size="2.48" fill="#00838F" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:N</text>
 <circle cx="64.00" cy="52.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
 <text x="64.00" y="49.00" font-size="2.48" fill="#00838F" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:PE</text>
-<circle cx="108.00" cy="32.00" r="0.65" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
-<circle cx="108.00" cy="32.00" r="0.29" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
-<circle cx="130.00" cy="42.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
-<circle cx="130.00" cy="42.00" r="0.29" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
-<line x1="108.00" y1="32.00" x2="108.00" y2="65.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="130.00" y1="42.00" x2="130.00" y2="65.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
-<line x1="108.00" y1="65.00" x2="108.00" y2="68.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="107.00" y1="67.20" x2="109.00" y2="69.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="109.00" y1="67.20" x2="107.00" y2="69.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="108.00" y1="73.80" x2="105.60" y2="68.20" stroke="#C62828" stroke-width="0.42" stroke-linecap="round"/>
-<line x1="108.00" y1="73.80" x2="108.00" y2="77.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="130.00" y1="65.00" x2="130.00" y2="68.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="129.00" y1="67.20" x2="131.00" y2="69.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="131.00" y1="67.20" x2="129.00" y2="69.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="130.00" y1="73.80" x2="127.60" y2="68.20" stroke="#C62828" stroke-width="0.42" stroke-linecap="round"/>
-<line x1="130.00" y1="73.80" x2="130.00" y2="77.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="106.80" y1="71.00" x2="128.80" y2="71.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<line x1="133.20" y1="75.40" x2="132.72" y2="75.02" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="132.72" y1="75.02" x2="131.30" y2="74.68" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="131.30" y1="74.68" x2="129.04" y2="74.37" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="129.04" y1="74.37" x2="126.10" y2="74.14" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="126.10" y1="74.14" x2="122.68" y2="74.00" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="122.68" y1="74.00" x2="119.00" y2="73.95" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="119.00" y1="73.95" x2="115.32" y2="74.00" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="115.32" y1="74.00" x2="111.90" y2="74.14" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="111.90" y1="74.14" x2="108.96" y2="74.37" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="108.96" y1="74.37" x2="106.70" y2="74.68" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="106.70" y1="74.68" x2="105.28" y2="75.02" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="105.28" y1="75.02" x2="104.80" y2="75.40" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="104.80" y1="75.40" x2="105.28" y2="75.78" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="105.28" y1="75.78" x2="106.70" y2="76.13" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="106.70" y1="76.13" x2="108.96" y2="76.43" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="108.96" y1="76.43" x2="111.90" y2="76.66" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="111.90" y1="76.66" x2="115.32" y2="76.80" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="115.32" y1="76.80" x2="119.00" y2="76.85" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="119.00" y1="76.85" x2="122.68" y2="76.80" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="122.68" y1="76.80" x2="126.10" y2="76.66" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="126.10" y1="76.66" x2="129.04" y2="76.43" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="129.04" y1="76.43" x2="131.30" y2="76.13" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="131.30" y1="76.13" x2="132.72" y2="75.78" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="132.72" y1="75.78" x2="133.20" y2="75.40" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
-<line x1="104.80" y1="75.40" x2="103.50" y2="75.40" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<line x1="103.50" y1="75.40" x2="103.50" y2="71.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<line x1="103.50" y1="71.00" x2="106.80" y2="71.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<text x="102.80" y="69.40" font-size="3.07" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">QF0</text>
-<text x="102.80" y="73.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NXBLE-32 2P C16 30mA</text>
-<line x1="108.00" y1="77.00" x2="108.00" y2="91.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="130.00" y1="77.00" x2="130.00" y2="99.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
-<line x1="108.00" y1="91.00" x2="280.00" y2="91.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="130.00" y1="99.00" x2="302.00" y2="99.00" stroke="#1565C0" stroke-width="0.45" stroke-linecap="round"/>
-<text x="182.00" y="88.50" font-size="2.48" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">L1 (经QF0漏保, BVR 2.5mm²)</text>
-<text x="182.00" y="96.50" font-size="2.48" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">N1 (经QF0漏保, BVR 2.5mm²)</text>
-<circle cx="148.00" cy="91.00" r="0.65" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
-<circle cx="148.00" cy="91.00" r="0.29" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
-<circle cx="174.00" cy="99.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
-<circle cx="174.00" cy="99.00" r="0.29" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
-<line x1="148.00" y1="91.00" x2="148.00" y2="111.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="99.00" x2="174.00" y2="111.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="148.00" y1="111.00" x2="148.00" y2="114.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="147.00" y1="113.20" x2="149.00" y2="115.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="149.00" y1="113.20" x2="147.00" y2="115.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="148.00" y1="119.80" x2="145.60" y2="114.20" stroke="#C62828" stroke-width="0.42" stroke-linecap="round"/>
-<line x1="148.00" y1="119.80" x2="148.00" y2="123.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="111.00" x2="174.00" y2="114.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="173.00" y1="113.20" x2="175.00" y2="115.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="175.00" y1="113.20" x2="173.00" y2="115.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="119.80" x2="171.60" y2="114.20" stroke="#C62828" stroke-width="0.42" stroke-linecap="round"/>
-<line x1="174.00" y1="119.80" x2="174.00" y2="123.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="146.80" y1="117.00" x2="172.80" y2="117.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<text x="142.80" y="115.40" font-size="3.07" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">QF1</text>
-<text x="142.80" y="119.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NXB-63 2P D10 (动力曲线)</text>
-<line x1="148.00" y1="123.00" x2="148.00" y2="139.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="123.00" x2="174.00" y2="139.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<text x="146.00" y="131.00" font-size="2.36" fill="#00838F" text-anchor="end" font-family="Microsoft YaHei, SimHei, sans-serif">L11</text>
-<text x="176.00" y="131.00" font-size="2.36" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">N11</text>
-<line x1="148.00" y1="139.00" x2="148.00" y2="142.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="148.00" y1="147.80" x2="145.70" y2="142.20" stroke="#C62828" stroke-width="0.40" stroke-linecap="round"/>
-<line x1="148.00" y1="147.80" x2="148.00" y2="151.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="139.00" x2="174.00" y2="142.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="147.80" x2="171.70" y2="142.20" stroke="#C62828" stroke-width="0.40" stroke-linecap="round"/>
-<line x1="174.00" y1="147.80" x2="174.00" y2="151.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="146.85" y1="145.00" x2="172.85" y2="145.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<text x="142.80" y="143.40" font-size="3.07" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">KM1</text>
-<text x="142.80" y="147.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NC1-1210Z (DC24V线圈)</text>
-<line x1="148.00" y1="151.00" x2="148.00" y2="167.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="151.00" x2="174.00" y2="167.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<text x="146.00" y="159.00" font-size="2.36" fill="#00838F" text-anchor="end" font-family="Microsoft YaHei, SimHei, sans-serif">L12</text>
-<text x="176.00" y="159.00" font-size="2.36" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">N12</text>
-<line x1="148.00" y1="167.00" x2="148.00" y2="170.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="148.00" y1="170.00" x2="146.20" y2="170.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="146.20" y1="170.00" x2="146.20" y2="172.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="146.20" y1="172.00" x2="149.80" y2="172.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="149.80" y1="172.00" x2="149.80" y2="174.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="149.80" y1="174.00" x2="146.20" y2="174.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="146.20" y1="174.00" x2="146.20" y2="176.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="146.20" y1="176.00" x2="148.00" y2="176.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="148.00" y1="176.00" x2="148.00" y2="179.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="167.00" x2="174.00" y2="170.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="170.00" x2="172.20" y2="170.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="172.20" y1="170.00" x2="172.20" y2="172.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="172.20" y1="172.00" x2="175.80" y2="172.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="175.80" y1="172.00" x2="175.80" y2="174.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="175.80" y1="174.00" x2="172.20" y2="174.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="172.20" y1="174.00" x2="172.20" y2="176.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="172.20" y1="176.00" x2="174.00" y2="176.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="176.00" x2="174.00" y2="179.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="148.00" y1="173.00" x2="174.00" y2="173.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<circle cx="112.00" cy="32.00" r="0.65" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
+<circle cx="112.00" cy="32.00" r="0.29" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
+<circle cx="134.00" cy="42.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
+<circle cx="134.00" cy="42.00" r="0.29" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
+<line x1="112.00" y1="32.00" x2="112.00" y2="65.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="134.00" y1="42.00" x2="134.00" y2="65.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="112.00" y1="65.00" x2="112.00" y2="68.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="111.00" y1="67.20" x2="113.00" y2="69.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="113.00" y1="67.20" x2="111.00" y2="69.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="112.00" y1="73.80" x2="109.60" y2="68.20" stroke="#C62828" stroke-width="0.42" stroke-linecap="round"/>
+<line x1="112.00" y1="73.80" x2="112.00" y2="77.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="134.00" y1="65.00" x2="134.00" y2="68.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="133.00" y1="67.20" x2="135.00" y2="69.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="135.00" y1="67.20" x2="133.00" y2="69.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="134.00" y1="73.80" x2="131.60" y2="68.20" stroke="#C62828" stroke-width="0.42" stroke-linecap="round"/>
+<line x1="134.00" y1="73.80" x2="134.00" y2="77.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="110.80" y1="71.00" x2="132.80" y2="71.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="137.20" y1="75.40" x2="136.72" y2="75.02" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="136.72" y1="75.02" x2="135.30" y2="74.68" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="135.30" y1="74.68" x2="133.04" y2="74.37" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="133.04" y1="74.37" x2="130.10" y2="74.14" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="130.10" y1="74.14" x2="126.68" y2="74.00" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="126.68" y1="74.00" x2="123.00" y2="73.95" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="123.00" y1="73.95" x2="119.32" y2="74.00" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="119.32" y1="74.00" x2="115.90" y2="74.14" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="115.90" y1="74.14" x2="112.96" y2="74.37" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="112.96" y1="74.37" x2="110.70" y2="74.68" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="110.70" y1="74.68" x2="109.28" y2="75.02" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="109.28" y1="75.02" x2="108.80" y2="75.40" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="108.80" y1="75.40" x2="109.28" y2="75.78" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="109.28" y1="75.78" x2="110.70" y2="76.13" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="110.70" y1="76.13" x2="112.96" y2="76.43" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="112.96" y1="76.43" x2="115.90" y2="76.66" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="115.90" y1="76.66" x2="119.32" y2="76.80" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="119.32" y1="76.80" x2="123.00" y2="76.85" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="123.00" y1="76.85" x2="126.68" y2="76.80" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="126.68" y1="76.80" x2="130.10" y2="76.66" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="130.10" y1="76.66" x2="133.04" y2="76.43" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="133.04" y1="76.43" x2="135.30" y2="76.13" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="135.30" y1="76.13" x2="136.72" y2="75.78" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="136.72" y1="75.78" x2="137.20" y2="75.40" stroke="#C62828" stroke-width="0.28" stroke-linecap="round"/>
+<line x1="108.80" y1="75.40" x2="107.50" y2="75.40" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="107.50" y1="75.40" x2="107.50" y2="71.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="107.50" y1="71.00" x2="110.80" y2="71.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<text x="105.80" y="69.40" font-size="3.07" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">QF0</text>
+<text x="105.80" y="73.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NXBLE-32 2P C16 30mA</text>
+<line x1="112.00" y1="77.00" x2="112.00" y2="91.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="134.00" y1="77.00" x2="134.00" y2="99.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="112.00" y1="91.00" x2="280.00" y2="91.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="134.00" y1="99.00" x2="302.00" y2="99.00" stroke="#1565C0" stroke-width="0.45" stroke-linecap="round"/>
+<text x="184.00" y="88.50" font-size="2.48" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">L1 (经QF0漏保, BVR 2.5mm²)</text>
+<text x="184.00" y="96.50" font-size="2.48" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">N1 (经QF0漏保, BVR 2.5mm²)</text>
+<circle cx="150.00" cy="91.00" r="0.65" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
+<circle cx="150.00" cy="91.00" r="0.29" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
+<circle cx="176.00" cy="99.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
+<circle cx="176.00" cy="99.00" r="0.29" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
+<line x1="150.00" y1="91.00" x2="150.00" y2="111.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="99.00" x2="176.00" y2="111.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="150.00" y1="111.00" x2="150.00" y2="114.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="149.00" y1="113.20" x2="151.00" y2="115.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="151.00" y1="113.20" x2="149.00" y2="115.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="150.00" y1="119.80" x2="147.60" y2="114.20" stroke="#C62828" stroke-width="0.42" stroke-linecap="round"/>
+<line x1="150.00" y1="119.80" x2="150.00" y2="123.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="111.00" x2="176.00" y2="114.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="175.00" y1="113.20" x2="177.00" y2="115.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="177.00" y1="113.20" x2="175.00" y2="115.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="119.80" x2="173.60" y2="114.20" stroke="#C62828" stroke-width="0.42" stroke-linecap="round"/>
+<line x1="176.00" y1="119.80" x2="176.00" y2="123.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="148.80" y1="117.00" x2="174.80" y2="117.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<text x="143.80" y="115.40" font-size="3.07" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">QF1</text>
+<text x="143.80" y="119.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NXB-63 2P D10 (动力曲线)</text>
+<line x1="150.00" y1="123.00" x2="150.00" y2="139.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="123.00" x2="176.00" y2="139.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<text x="148.00" y="131.00" font-size="2.36" fill="#00838F" text-anchor="end" font-family="Microsoft YaHei, SimHei, sans-serif">L11</text>
+<text x="178.00" y="131.00" font-size="2.36" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">N11</text>
+<line x1="150.00" y1="139.00" x2="150.00" y2="142.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="150.00" y1="147.80" x2="147.70" y2="142.20" stroke="#C62828" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="150.00" y1="147.80" x2="150.00" y2="151.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="139.00" x2="176.00" y2="142.20" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="147.80" x2="173.70" y2="142.20" stroke="#C62828" stroke-width="0.40" stroke-linecap="round"/>
+<line x1="176.00" y1="147.80" x2="176.00" y2="151.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="148.85" y1="145.00" x2="174.85" y2="145.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<text x="143.80" y="143.40" font-size="3.07" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">KM1</text>
+<text x="143.80" y="147.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NC1-1210Z (DC24V线圈)</text>
+<line x1="150.00" y1="151.00" x2="150.00" y2="167.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="151.00" x2="176.00" y2="167.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<text x="148.00" y="159.00" font-size="2.36" fill="#00838F" text-anchor="end" font-family="Microsoft YaHei, SimHei, sans-serif">L12</text>
+<text x="178.00" y="159.00" font-size="2.36" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">N12</text>
+<line x1="150.00" y1="167.00" x2="150.00" y2="170.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="150.00" y1="170.00" x2="148.20" y2="170.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="148.20" y1="170.00" x2="148.20" y2="172.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="148.20" y1="172.00" x2="151.80" y2="172.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="151.80" y1="172.00" x2="151.80" y2="174.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="151.80" y1="174.00" x2="148.20" y2="174.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="148.20" y1="174.00" x2="148.20" y2="176.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="148.20" y1="176.00" x2="150.00" y2="176.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="150.00" y1="176.00" x2="150.00" y2="179.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="167.00" x2="176.00" y2="170.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="170.00" x2="174.20" y2="170.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="174.20" y1="170.00" x2="174.20" y2="172.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="174.20" y1="172.00" x2="177.80" y2="172.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="177.80" y1="172.00" x2="177.80" y2="174.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="177.80" y1="174.00" x2="174.20" y2="174.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="174.20" y1="174.00" x2="174.20" y2="176.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="174.20" y1="176.00" x2="176.00" y2="176.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="176.00" x2="176.00" y2="179.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="150.00" y1="173.00" x2="176.00" y2="173.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
 <text x="144.00" y="171.50" font-size="3.07" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">FR1</text>
 <text x="144.00" y="175.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NR2-25 (4-6A,整定5.5A)</text>
-<line x1="148.00" y1="179.00" x2="148.00" y2="202.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="179.00" x2="174.00" y2="202.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<circle cx="148.00" cy="195.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
-<text x="145.50" y="195.00" font-size="2.48" fill="#00838F" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:1</text>
-<circle cx="174.00" cy="195.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
-<text x="176.50" y="195.00" font-size="2.48" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:2</text>
-<text x="146.00" y="201.00" font-size="2.48" fill="#00838F" text-anchor="end" font-family="Microsoft YaHei, SimHei, sans-serif">U11</text>
-<text x="176.00" y="201.00" font-size="2.48" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">V11</text>
-<line x1="148.00" y1="202.00" x2="155.00" y2="211.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<line x1="174.00" y1="202.00" x2="167.00" y2="211.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
-<circle cx="161.00" cy="219.00" r="11.00" fill="#FFFFFF" stroke="#111111" stroke-width="0.45"/>
-<text x="161.00" y="216.50" font-size="4.25" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">M1</text>
-<text x="161.00" y="222.50" font-size="2.83" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">1~ AC220V</text>
-<text x="175.00" y="216.00" font-size="3.07" fill="#111111" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">单相增压水泵</text>
-<text x="175.00" y="221.00" font-size="2.71" fill="#111111" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">0.75kW, In≈5.46A</text>
-<text x="175.00" y="226.00" font-size="2.60" fill="#111111" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">H=28m, Q=2.5m³/h</text>
-<line x1="161.00" y1="230.00" x2="161.00" y2="241.00" stroke="#2E7D32" stroke-width="0.30" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<circle cx="161.00" cy="235.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
-<text x="163.50" y="235.00" font-size="2.48" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:PE</text>
-<line x1="161.00" y1="241.00" x2="161.00" y2="244.50" stroke="#2E7D32" stroke-width="0.32" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<line x1="157.80" y1="244.50" x2="164.20" y2="244.50" stroke="#2E7D32" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<line x1="158.90" y1="245.70" x2="163.10" y2="245.70" stroke="#2E7D32" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<line x1="160.00" y1="246.90" x2="162.00" y2="246.90" stroke="#2E7D32" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="150.00" y1="179.00" x2="150.00" y2="194.15" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="150.00" y1="195.85" x2="150.00" y2="202.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="179.00" x2="176.00" y2="194.15" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<line x1="176.00" y1="195.85" x2="176.00" y2="202.00" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<circle cx="150.00" cy="195.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
+<text x="147.50" y="195.00" font-size="2.48" fill="#00838F" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:1</text>
+<circle cx="176.00" cy="195.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
+<text x="178.50" y="195.00" font-size="2.48" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:2</text>
+<text x="148.00" y="201.00" font-size="2.48" fill="#00838F" text-anchor="end" font-family="Microsoft YaHei, SimHei, sans-serif">U11</text>
+<text x="178.00" y="201.00" font-size="2.48" fill="#00838F" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">V11</text>
+<line x1="150.00" y1="202.00" x2="157.00" y2="209.78" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
+<line x1="176.00" y1="202.00" x2="169.00" y2="209.78" stroke="#1565C0" stroke-width="0.30" stroke-linecap="round"/>
+<circle cx="163.00" cy="219.00" r="11.00" fill="#FFFFFF" stroke="#111111" stroke-width="0.45"/>
+<text x="163.00" y="216.50" font-size="4.25" fill="#111111" text-anchor="middle" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">M1</text>
+<text x="163.00" y="222.50" font-size="2.83" fill="#111111" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif">1~ AC220V</text>
+<text x="177.00" y="216.00" font-size="3.07" fill="#111111" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">单相增压水泵</text>
+<text x="177.00" y="221.00" font-size="2.71" fill="#111111" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">0.75kW, In≈5.46A</text>
+<text x="177.00" y="226.00" font-size="2.60" fill="#111111" text-anchor="start" font-family="Microsoft YaHei, SimHei, sans-serif">H=28m, Q=2.5m³/h</text>
+<line x1="163.00" y1="230.00" x2="163.00" y2="234.15" stroke="#2E7D32" stroke-width="0.30" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="163.00" y1="235.85" x2="163.00" y2="241.00" stroke="#2E7D32" stroke-width="0.30" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<circle cx="163.00" cy="235.00" r="0.85" fill="#FFFFFF" stroke="#111111" stroke-width="0.30"/>
+<text x="165.50" y="235.00" font-size="2.48" fill="#00838F" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">X0:PE</text>
+<line x1="163.00" y1="241.00" x2="163.00" y2="244.50" stroke="#2E7D32" stroke-width="0.32" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="159.80" y1="244.50" x2="166.20" y2="244.50" stroke="#2E7D32" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="160.90" y1="245.70" x2="165.10" y2="245.70" stroke="#2E7D32" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
+<line x1="162.00" y1="246.90" x2="164.00" y2="246.90" stroke="#2E7D32" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
 <circle cx="280.00" cy="91.00" r="0.65" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
 <circle cx="280.00" cy="91.00" r="0.29" fill="#C62828" stroke="#C62828" stroke-width="0.30"/>
 <circle cx="302.00" cy="99.00" r="0.65" fill="#1565C0" stroke="#1565C0" stroke-width="0.30"/>
@@ -250,8 +256,8 @@
 <line x1="302.00" y1="119.80" x2="299.60" y2="114.20" stroke="#C62828" stroke-width="0.42" stroke-linecap="round"/>
 <line x1="302.00" y1="119.80" x2="302.00" y2="123.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
 <line x1="278.80" y1="117.00" x2="300.80" y2="117.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<text x="274.80" y="115.40" font-size="3.07" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">QF2</text>
-<text x="274.80" y="119.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NXB-63 2P C6 (控制)</text>
+<text x="273.80" y="115.40" font-size="3.07" fill="#111111" text-anchor="end" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">QF2</text>
+<text x="273.80" y="119.00" font-size="2.36" fill="#111111" text-anchor="end" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">NXB-63 2P C6 (控制)</text>
 <line x1="280.00" y1="123.00" x2="280.00" y2="145.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
 <line x1="302.00" y1="123.00" x2="302.00" y2="145.00" stroke="#C62828" stroke-width="0.45" stroke-linecap="round"/>
 <rect x="262.00" y="145.00" width="76.00" height="34.00" fill="#F8FBFF" stroke="none"/>
