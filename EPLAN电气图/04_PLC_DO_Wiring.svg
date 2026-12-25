@@ -75,7 +75,7 @@
 <line x1="387.00" y1="292.00" x2="387.00" y2="274.00" stroke="#111111" stroke-width="0.25" stroke-linecap="round"/>
 <text x="340.00" y="260.50" font-size="4.01" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">基于PLC和组态王的花园浇灌控制系统设计</text>
 <text x="276.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  名</text>
-<text x="307.00" y="269.50" font-size="2.51" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">PLC 数字量输出 (DO) 及联锁驱动图</text>
+<text x="307.00" y="269.50" font-size="2.30" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">PLC 数字量输出 (DO) 及联锁驱动图</text>
 <text x="338.00" y="269.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">图  号</text>
 <text x="382.00" y="269.50" font-size="3.07" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">EPLAN-04</text>
 <text x="276.00" y="278.50" font-size="2.95" fill="#111111" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei, sans-serif">设  计</text>

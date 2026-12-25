@@ -1,10 +1,16 @@
 // =====================================================================
-//  EPLAN Electric P8 2024 辅助菜单脚本：一键批量导入 6 张 DXF 图纸
-//  加载方法：打开 EPLAN 2024 → 扩展程序(或工具) → 脚本 → 加载 → 选中本文件
-//  加载后，顶部菜单栏会出现【毕设工具】→【批量导入花园浇灌6张DXF】
+//  EPLAN Electric P8 2024 功能区(RibbonBar)脚本：批量导入 6 张 A3 DXF 图纸
+//  适用版本：EPLAN Electric P8 2022 / 2023 / 2024（新版 Ribbon 功能区界面）
+//  使用前提：
+//    1. 先在 EPLAN 2024 中用国标模板 GB_bas001.zw9 新建并打开项目；
+//    2. 在左侧“页导航器”中预先建好第 1 ~ 6 页（页类型：原理图多线，页名 1~6）；
+//    3. 顶部功能区：工具(或扩展程序) → 脚本 → 加载 → 选择本文件 ImportToEplan2024.cs；
+//    4. 顶部功能区右侧会出现【毕设工具】选项卡 → 点击【批量导入6张DXF】。
 // =====================================================================
 
+using System;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 using Eplan.EplApi.ApplicationFramework;
 using Eplan.EplApi.Gui;
@@ -12,16 +18,39 @@ using Eplan.EplApi.Scripting;
 
 public class GardenIrrigationEplanHelper
 {
-    private const string DefaultDxfDir = @"E:\AntigravityWorkspace\毕设_PLC组态王花园浇灌\EPLAN电气图";
+    private const string TabName = "毕设工具";
+    private const string GroupName = "花园浇灌图纸";
+    private const string ActionName = "BatchImportGardenDxf";
 
-    [DeclareMenu]
-    public void CreateMenu()
+    [DeclareRegister]
+    public void RegisterRibbon()
     {
-        Eplan.EplApi.Gui.Menu oMenu = new Eplan.EplApi.Gui.Menu();
-        uint menuId = oMenu.AddMainMenu("毕设工具", "帮助", "一键批量导入6张花园浇灌DXF", "BatchImportGardenDxf", "批量导入全套6张花园浇灌A3电气原理图DXF", 1);
+        UnregisterRibbon();
+        RibbonBar ribbonBar = new RibbonBar();
+        var tab = ribbonBar.AddTab(TabName);
+        if (tab == null)
+        {
+            tab = ribbonBar.Tabs.FirstOrDefault(t => t.Name == TabName);
+        }
+        if (tab != null)
+        {
+            var group = tab.AddCommandGroup(GroupName);
+            group.AddCommand("批量导入6张DXF", ActionName);
+        }
     }
 
-    [DeclareAction("BatchImportGardenDxf")]
+    [DeclareUnregister]
+    public void UnregisterRibbon()
+    {
+        RibbonBar ribbonBar = new RibbonBar();
+        var tab = ribbonBar.Tabs.FirstOrDefault(t => t.Name == TabName);
+        if (tab != null)
+        {
+            tab.Remove();
+        }
+    }
+
+    [DeclareAction(ActionName)]
     public void BatchImportDxf()
     {
         string[] files = new string[]
@@ -34,8 +63,15 @@ public class GardenIrrigationEplanHelper
             "06_Cabinet_Layout.dxf"
         };
 
-        string dxfDir = DefaultDxfDir;
-        if (!Directory.Exists(dxfDir))
+        string[] candidateDirs = new string[]
+        {
+            @"D:\Work\graduation-project\EPLAN电气图",
+            @"E:\BS_Irrigation\EPLAN电气图",
+            @"E:\AntigravityWorkspace\毕设_PLC组态王花园浇灌\EPLAN电气图"
+        };
+
+        string dxfDir = candidateDirs.FirstOrDefault(d => Directory.Exists(d) && File.Exists(Path.Combine(d, files[0])));
+        if (string.IsNullOrEmpty(dxfDir))
         {
             using (FolderBrowserDialog dlg = new FolderBrowserDialog())
             {
@@ -56,27 +92,49 @@ public class GardenIrrigationEplanHelper
             string fullPath = Path.Combine(dxfDir, files[i]);
             if (!File.Exists(fullPath)) continue;
 
-            string pageName = "=" + (i + 1).ToString();
-            // 先新建一页空白多线原理图 (页号 1..6)
-            ActionCallingContext pageCtx = new ActionCallingContext();
-            pageCtx.AddParameter("PAGENAME", (i + 1).ToString());
-            pageCtx.AddParameter("PAGETYPE", "1");
-            oCLI.Execute("XGedCreatePageAction", pageCtx);
+            string pageNo = (i + 1).ToString();
+            // 依次尝试常见页全名格式（无结构前缀 / 斜杠页号 / GB_bas001 默认高层+位置结构）
+            string[] pageCandidates = new string[]
+            {
+                pageNo,
+                "/" + pageNo,
+                "=CA1+A1/" + pageNo,
+                "=1+1/" + pageNo
+            };
 
-            // EPLAN P8 标准 DXF 页面导入参数 TYPE=DXFDWGPAGE
-            ActionCallingContext impCtx = new ActionCallingContext();
-            impCtx.AddParameter("TYPE", "DXFDWGPAGE");
-            impCtx.AddParameter("FILENAME", fullPath);
-            impCtx.AddParameter("DESTINATIONPAGE", (i + 1).ToString());
-            if (oCLI.Execute("import", impCtx))
+            bool imported = false;
+            foreach (string destPage in pageCandidates)
+            {
+                try
+                {
+                    ActionCallingContext impCtx = new ActionCallingContext();
+                    impCtx.AddParameter("TYPE", "DXFDWGPAGE");
+                    impCtx.AddParameter("FILENAME", fullPath);
+                    impCtx.AddParameter("DESTINATIONPAGE", destPage);
+                    if (oCLI.Execute("import", impCtx))
+                    {
+                        imported = true;
+                        break;
+                    }
+                }
+                catch
+                {
+                    // 尝试下一种页结构标识格式
+                }
+            }
+
+            if (imported)
             {
                 ok++;
             }
         }
 
         MessageBox.Show(
-            "脚本执行完成！已处理 " + ok + " 张图纸。\n如个别页因项目结构未打开而跳过，请先打开基于 GB_bas001.zw9 创建的项目，或按《09_硬件选型计算与EPLAN制图手册.md》执行菜单导入。",
-            "花园浇灌毕设辅助工具",
+            "DXF 批量导入执行完毕：成功导入 " + ok + " / " + files.Length + " 页。\n\n" +
+            "若成功页数为 0，请确认：\n" +
+            "1) 已在页导航器中提前新建页号 1~6（多线原理图）；\n" +
+            "2) 或直接按《09_硬件选型计算与EPLAN制图手册.md》路线 A：打开对应页 → 页 → 导入 → DXF/DWG（放置点 0,0）。",
+            "花园浇灌 EPLAN 2024 辅助工具",
             MessageBoxButtons.OK,
             MessageBoxIcon.Information
         );

@@ -17,16 +17,16 @@
   <rect x="0" y="0" width="1280" height="64" fill="url(#hdrGrad4)"/>
   <rect x="0" y="62" width="1280" height="2" fill="#38BDF8"/>
   <text x="24" y="29" font-size="20" font-weight="bold" fill="#FFFFFF">基于 PLC 和组态王的花园浇灌控制系统</text>
-  <text x="24" y="50" font-size="12" fill="#93C5FD">画面 04：故障光字牌、实时报警窗与历史报警查询（大端字节序：bit0~7 绑 DB1.67.0~7，bit8~10 绑 DB1.66.0~2）</text>
+  <text x="24" y="50" font-size="11.5" fill="#93C5FD">画面 04：故障光字牌与报警查询（大端序：bit0~7 绑 DB1.67.0~7，bit8~10 绑 DB1.66.0~2）</text>
 
-  <rect x="640" y="15" width="118" height="34" rx="5" fill="#64748B" stroke="#CBD5E1"/>
-  <text x="699" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">系统运行: 0</text>
-  <rect x="768" y="15" width="118" height="34" rx="5" fill="#0284C7" stroke="#7DD3FC"/>
-  <text x="827" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">自动模式: 自动</text>
-  <rect x="896" y="15" width="126" height="34" rx="5" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.5"/>
-  <text x="959" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">● 有报警触发</text>
-  <text x="1040" y="27" font-size="13" fill="#E2E8F0">日期: \\本站点\$日期  \\本站点\$时间</text>
-  <text x="1040" y="48" font-size="12" fill="#FCD34D">当前用户: \\本站点\$用户名 (Lv.\\本站点\$访问权限)</text>
+  <rect x="576" y="15" width="114" height="34" rx="5" fill="#64748B" stroke="#CBD5E1"/>
+  <text x="633" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">系统运行: 0</text>
+  <rect x="698" y="15" width="116" height="34" rx="5" fill="#0284C7" stroke="#7DD3FC"/>
+  <text x="756" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">自动模式: 自动</text>
+  <rect x="822" y="15" width="122" height="34" rx="5" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="883" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">● 有报警触发</text>
+  <text x="1258" y="27" font-size="12.5" fill="#E2E8F0" text-anchor="end">日期: \\本站点\$日期  \\本站点\$时间</text>
+  <text x="1258" y="48" font-size="12" fill="#FCD34D" text-anchor="end">用户: \\本站点\$用户名 (权限: \\本站点\$访问权限)</text>
 
   <!-- ==================== 顶部区域：11 路安全联锁光字牌矩阵 (X=24, Y=78, W=1232, H=166) ==================== -->
   <rect x="24" y="78" width="1232" height="166" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>

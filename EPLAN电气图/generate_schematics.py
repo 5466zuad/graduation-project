@@ -233,7 +233,7 @@ class Canvas:
 
         self.text(tx + 75, ty + 31.5, '基于PLC和组态王的花园浇灌控制系统设计', h=3.4, align='C', valign='M', bold=True)
         self.text(tx + 11, ty + 22.5, '图  名', h=2.5, align='C', valign='M')
-        title_h = min(2.5, round(35.0 / self._measure_text_w(self.title, 1.0), 2))
+        title_h = min(2.5, round(30.5 / self._measure_text_w(self.title, 1.0), 2))
         self.text(tx + 42, ty + 22.5, self.title, h=title_h, align='C', valign='M', bold=True)
         self.text(tx + 73, ty + 22.5, '图  号', h=2.5, align='C', valign='M')
         self.text(tx + 117, ty + 22.5, self.drawing_no, h=2.6, align='C', valign='M')
@@ -528,7 +528,7 @@ def draw_page1():
     c = Canvas(1, '系统总体拓扑与网络架构图', 'EPLAN-01')
     # 三层分区框
     c.rect(35, 212, 370, 68, '8_DASH', dashed=True, fill='#F4F8FB')
-    c.text(40, 274, '一、上位机监控层 (组态王 KingView，后期联调扩展)', h=3.4, bold=True, color='#1565C0')
+    c.text(40, 274, '一、上位机监控层 (组态王 KingView 7.5，52点数据监控)', h=3.4, bold=True, color='#1565C0')
 
     c.rect(35, 118, 370, 82, '8_DASH', dashed=True, fill='#F8FAF4')
     c.text(40, 194, '二、PLC 控制与低压配电层 (核心控制柜)', h=3.4, bold=True, color='#2E7D32')

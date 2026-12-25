@@ -93,7 +93,7 @@
 <line x1="405.00" y1="85.00" x2="405.00" y2="17.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
 <line x1="405.00" y1="17.00" x2="35.00" y2="17.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
 <line x1="35.00" y1="17.00" x2="35.00" y2="85.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
-<text x="40.00" y="23.00" font-size="4.01" fill="#1565C0" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">一、上位机监控层 (组态王 KingView，后期联调扩展)</text>
+<text x="40.00" y="23.00" font-size="4.01" fill="#1565C0" text-anchor="start" font-weight="bold" font-family="Microsoft YaHei, SimHei, sans-serif">一、上位机监控层 (组态王 KingView 7.5，52点数据监控)</text>
 <rect x="35.00" y="97.00" width="370.00" height="82.00" fill="#F8FAF4" stroke="none"/>
 <line x1="35.00" y1="179.00" x2="405.00" y2="179.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
 <line x1="405.00" y1="179.00" x2="405.00" y2="97.00" stroke="#555555" stroke-width="0.22" stroke-linecap="round" stroke-dasharray="2.5,1.5"/>
